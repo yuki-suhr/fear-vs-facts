@@ -1,6 +1,6 @@
 # SQL results
 
-_Auto-generated 2026-12-05 23:34 UTC by scripts/run_sql.py_
+_Auto-generated 2026-12-05 23:49 UTC by scripts/run_sql.py_
 
 
 ## Q1. Is flying getting safer? Average per year by 5-year period
@@ -86,11 +86,11 @@ GROUP BY operator ORDER BY accidents DESC LIMIT 10
 |:------------------------|------------:|---------:|
 | Southwest Airlines      |          68 |        1 |
 | Delta Air Lines         |          65 |        0 |
-| United Airlines         |          62 |        0 |
+| United Airlines         |          63 |        0 |
 | American Airlines       |          49 |        0 |
 | JetBlue Airways         |          11 |        0 |
 | Spirit Airlines         |          10 |        0 |
-| US Airways              |           8 |        0 |
 | Frontier Airlines       |           8 |        0 |
+| US Airways              |           8 |        0 |
 | American Eagle Airlines |           7 |        0 |
-| Skywest Airlines        |           6 |        0 |
+| UPS                     |           6 |       16 |

@@ -5,7 +5,7 @@
    "date": "2026-11-14",
    "time": "15:45 UTC",
    "place": "Miami, FL",
-   "operator": "Copa Airlines / UPS Airlines",
+   "operator": "Copa Airlines / UPS",
    "aircraft": "BOEING 737 / BOEING 767-34AF",
    "deaths": 0,
    "cause": ""
@@ -1735,7 +1735,7 @@
    "date": "2019-10-18",
    "time": "02:40 UTC",
    "place": "Unalaska, AK",
-   "operator": "Peninsula AviationServices Inc., (as PenAir)",
+   "operator": "Peninsula AviationServices (as PenAir)",
    "aircraft": "Saab 2000",
    "deaths": 1,
    "cause": "The landing gear manufacturer\u2019s incorrect wiring of the wheel speed transducer harnesses on the left main landing gear during overhaul. The incorrect wiring caused the antiskid system not to function as intended, resulting in the failure of the left outboard tire and a significant loss of the airplane\u2019s braking ability, which led to the runway overrun. Contributing to the accident were (1) Saab\u2019s design of the wheel speed transducer wire harnesses, which did not consider and protect against human error during maintenance; (2) the Federal Aviation Administration\u2019s lack of consideration of the r"
@@ -3745,7 +3745,7 @@
    "date": "2012-02-24",
    "time": "21:00 UTC",
    "place": "Millville, NJ",
-   "operator": "U.S Airways Inc.,",
+   "operator": "U.S Airways",
    "aircraft": "AIRBUS A321",
    "deaths": 0,
    "cause": "an encounter with convective turbulence that resulted in injury to a passenger who was not seated when the seatbelt sign was illuminated."
@@ -4375,7 +4375,7 @@
    "date": "2009-11-19",
    "time": "00:30 UTC",
    "place": "New Market, VA",
-   "operator": "United Airlines Inc.,",
+   "operator": "United Airlines",
    "aircraft": "BOEING 777-200",
    "deaths": 0,
    "cause": "The flight crew\u2019s inadvertent encounter with a small area of cumulous clouds at night that resulted in moderate to severe convectively induced turbulence."
@@ -4455,7 +4455,7 @@
    "date": "2009-07-27",
    "time": "20:30 UTC",
    "place": "Norfolk, VA",
-   "operator": "Republic Airlines Inc.,",
+   "operator": "Republic Airlines",
    "aircraft": "EMBRAER EMB170",
    "deaths": 0,
    "cause": "an inadvertent encounter with convective turbulence that resulted in serious injuries to a flight attendant."
@@ -4605,7 +4605,7 @@
    "date": "2008-12-31",
    "time": "17:59 UTC",
    "place": "New York, NY",
-   "operator": "Freedom Airlines Inc., (as Delta Connection)",
+   "operator": "Freedom Airlines (as Delta Connection)",
    "aircraft": "EMBRAER EMB145",
    "deaths": 0,
    "cause": "The tug driver's failure to comply with ramp safety procedures."
@@ -12354,5 +12354,5 @@
    "source": "WSJ"
   }
  ],
- "updated": "2026-12-05 23:34 UTC"
+ "updated": "2026-12-05 23:49 UTC"
 }
