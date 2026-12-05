@@ -21,7 +21,12 @@ def nice_name(x):
     x = re.sub(r"[,.]?\s+(INC|INCORPORATED|LLC|CO|CORP|CORPORATION|LTD|DBA)\.?$", "", x.strip(), flags=re.I)
     if x.isupper() or x.islower():
         x = " ".join(w if w in KEEP_UPPER else w.capitalize() for w in x.upper().split())
-    return x
+    return ALIASES.get(x, x)
+ALIASES = {"United Air Lines": "United Airlines", "Jetblue Airways": "JetBlue Airways", "Delta Airlines": "Delta Air Lines"}
+# Older NTSB records with a blank operator field: filled from the NTSB case reports
+KNOWN_OPERATORS = {"DCA02MA001": "American Airlines (flight 587)", "DCA96MA070": "Trans World Airlines (TWA flight 800)",
+    "DCA96MA054": "ValuJet (flight 592)", "DCA99MA060": "American Airlines (flight 1420)", "DCA96MA068": "Delta Air Lines (flight 1288)",
+    "DCA98MA015": "United Airlines (flight 826)", "DCA00MA026": "Emery Worldwide (flight 17)", "DCA06MA009": "Southwest Airlines (flight 1248)"}
 KEEP_UPPER = {"UPS", "FedEx".upper(), "ATA", "USA", "US", "DHL", "ABX", "PSA", "ATI", "DOD", "II"}
 
 def ntsb_from_mdb(zip_id):
@@ -61,7 +66,7 @@ def ntsb_from_mdb(zip_id):
         "ntsb_no": col(ev, "ntsb_no"),
         "time": ((t.str[:2] + ":" + t.str[2:]).where(t.str.match(r"^\d{4}$"), "") + " " + col(ev, "ev_tmzn")).str.strip(),
         "place": (col(ev, "ev_city") + ", " + col(ev, "ev_state")).str.strip(", "),
-        "operator": ev["ev_id"].map(oper).fillna(""),
+        "operator": ev["ev_id"].map(oper).fillna("").where(lambda o: o != "", col(ev, "ntsb_no").map(KNOWN_OPERATORS)).fillna(""),
         "aircraft": ev["ev_id"].map(plane).fillna(""),
         "cause": ev["ev_id"].map(cause).fillna("").str.slice(0, 600),
     })
