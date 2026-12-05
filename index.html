@@ -110,7 +110,7 @@ function view(v){us.hidden=v!=="us";world.hidden=v!=="world";bUS.classList.toggl
 const B="#257de0",O="#f47230",grid={color:"#eee"};
 Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.color="#666";
 const tbl=(rows,cols,labels)=>"<table><tr>"+labels.map(l=>`<th>${l}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td>${c==="year"?r[c]:(r[c]??"").toLocaleString()}</td>`).join("")+"</tr>").join("")+"</table>";
-fetch("data/site_data.json").then(r=>r.json()).then(d=>{
+fetch("data/site_data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   const thisYear=new Date().getFullYear(), y=d.yearly.filter(r=>r.year<thisYear), yrs=y.map(r=>r.year);
   const f=y[0], l=y[y.length-1], pct=(a,b)=>Math.round((b/a-1)*100);
   document.getElementById("tiles").innerHTML=[
