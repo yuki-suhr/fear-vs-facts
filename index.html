@@ -123,15 +123,15 @@ fetch("data/site_data.json").then(r=>r.json()).then(d=>{
     const near=d.news.filter(n=>{const nd=new Date(n.date.slice(0,4)+"-"+n.date.slice(4,6)+"-"+n.date.slice(6,8));return Math.abs(nd-dt)<8*864e5});
     dlgBody.innerHTML=`<h2 style="margin-top:0">${title(e)}</h2>
     <table class="kv"><tr><td>Date</td><td>${dt.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}</td></tr>
-    <tr><td>Time</td><td>${esc(e.time)||"—"} <small>(local)</small></td></tr><tr><td>Where</td><td>${esc(e.place)||"—"}</td></tr>
+    <tr><td>Time</td><td>${esc(e.time)||"—"}</td></tr><tr><td>Where</td><td>${esc(e.place)||"—"}</td></tr>
     <tr><td>Airline</td><td>${esc(e.operator)||"—"}</td></tr><tr><td>Aircraft</td><td>${esc(e.aircraft)||"—"}</td></tr>
-    <tr><td>Deaths</td><td><b>${e.deaths}</b></td></tr><tr><td>NTSB case</td><td>${esc(e.ntsb_no)}</td></tr>
+    <tr><td>Deaths</td><td><b>${e.deaths}</b> <small>(aboard + on the ground)</small></td></tr><tr><td>NTSB case</td><td>${esc(e.ntsb_no)}</td></tr>
     ${e.cause?`<tr><td>NTSB cause</td><td>${esc(e.cause)}</td></tr>`:""}</table>
     <div class="links"><a target="_blank" rel="noopener" href="https://data.ntsb.gov/Docket/?NTSBNumber=${encodeURIComponent(e.ntsb_no)}">📁 NTSB docket (files, photos)</a>
     ${/MA\d/.test(e.ntsb_no)?`<a target="_blank" rel="noopener" href="https://www.ntsb.gov/investigations/Pages/${encodeURIComponent(e.ntsb_no)}.aspx">🔎 NTSB investigation page</a>`:""}
     <a target="_blank" rel="noopener" href="https://news.google.com/search?q=${q}">📰 News articles</a></div>
     ${near.length?"<h4>Headlines from that week</h4><ul>"+near.slice(0,5).map(n=>`<li><a target="_blank" rel="noopener" href="${esc(n.url)}">${esc(n.title)}</a></li>`).join("")+"</ul>":""}
-    <p class="sub" style="font-size:.8rem">Older cases may not have a docket online. Times before 2008 are UTC.</p>`;
+    <p class="sub" style="font-size:.8rem">Older cases may not have a docket online.</p>`;
     dlg.showModal();};
   window.showYear=yr=>{const list=E.map((e,i)=>[e,i]).filter(([e])=>e.date.startsWith(yr)).sort((a,b)=>b[0].deaths-a[0].deaths);
     dlgBody.innerHTML=`<h2 style="margin-top:0">US airline accidents in ${yr}</h2><p class="sub">${list.length} accidents · ${list.reduce((s,[e])=>s+e.deaths,0)} deaths. Click one for details.</p>`+(list.map(([e,i])=>row(e,i)).join("")||"<p>None recorded.</p>");

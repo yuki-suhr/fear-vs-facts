@@ -42,10 +42,11 @@ def ntsb_from_mdb():
     return pd.DataFrame({
         "date": pd.to_datetime(ev["ev_date"], errors="coerce"),
         "type": ev["ev_type"].str.upper(),
-        "fatal": pd.to_numeric(ev["inj_tot_f"], errors="coerce").fillna(0),
+        # deaths aboard + deaths on the ground (e.g. UPS 2976 in Louisville)
+        "fatal": pd.to_numeric(ev["inj_tot_f"], errors="coerce").fillna(0) + pd.to_numeric(col(ev, "inj_f_grnd"), errors="coerce").fillna(0),
         "airline": ev["ev_id"].map(far).fillna("").map(is_airline),
         "ntsb_no": col(ev, "ntsb_no"),
-        "time": (t.str[:2] + ":" + t.str[2:]).where(t.str.match(r"^\d{4}$"), ""),
+        "time": ((t.str[:2] + ":" + t.str[2:]).where(t.str.match(r"^\d{4}$"), "") + " " + col(ev, "ev_tmzn")).str.strip(),
         "place": (col(ev, "ev_city") + ", " + col(ev, "ev_state")).str.strip(", "),
         "operator": ev["ev_id"].map(oper).fillna(""),
         "aircraft": ev["ev_id"].map(plane).fillna(""),
@@ -62,7 +63,7 @@ def ntsb_from_csv(path):
         "fatal": pd.to_numeric(d["FatalInjuryCount"], errors="coerce").fillna(0),
         "airline": d["FAR"].fillna("").map(is_airline),
         "ntsb_no": d["NtsbNo"].fillna(""),
-        "time": pd.to_datetime(d["EventDate"], errors="coerce", utc=True).dt.strftime("%H:%M").fillna(""),
+        "time": pd.to_datetime(d["EventDate"], errors="coerce", utc=True).dt.strftime("%H:%M UTC").fillna(""),
         "place": "", "operator": "", "cause": "",
         "aircraft": (d["Make"].fillna("") + " " + d["Model"].fillna("")).str.strip(),
     })
