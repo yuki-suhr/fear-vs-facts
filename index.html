@@ -22,6 +22,8 @@
  dialog .x{float:right;border:none;background:none;font-size:1.2rem;cursor:pointer} .kv td{text-align:left;padding:4px 10px 4px 0;border:none;vertical-align:top} .kv td:first-child{color:var(--muted);white-space:nowrap}
  .links a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border-radius:16px;background:var(--card);text-decoration:none}
  .findings{background:#f4f8fe;border-radius:10px;padding:4px 20px 8px} .findings li{margin:6px 0}
+ .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0} .chips button{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:16px;border:1px solid #ccc;background:#fff;cursor:pointer}
+ .chips button.on{background:var(--blue);color:#fff;border-color:var(--blue)} .chips button.more{border-style:dashed;color:var(--muted)}
  .note{background:#fff7ef;border-left:4px solid var(--orange);padding:10px 14px;border-radius:6px}
 </style>
 </head>
@@ -43,8 +45,10 @@
 <p class="sub">👆 <b>Click any bar</b> to see every airline accident that year.</p>
 <div class="chart"><canvas id="c2"></canvas></div>
 <details><summary>Show the numbers</summary><div id="t2"></div></details>
-<h3>Every fatal US airline crash since 1996</h3>
-<p class="sub">Click a row for details: airline, exact time, deaths, NTSB files, news.</p>
+<h3>US airline crashes since 1996</h3>
+<p class="sub">Filter by airline, then click a row for details: exact time, deaths, NTSB files, news.</p>
+<div class="chips" id="chips"></div>
+<label class="sub"><input type="checkbox" id="fatalOnly" checked> Fatal crashes only</label> <span class="sub" id="count"></span>
 <div id="fatalList"></div>
 
 <h2>3. Risk per flight: US airline accidents per million flights</h2>
@@ -160,7 +164,20 @@ fetch("data/site_data.json").then(r=>r.json()).then(d=>{
   window.showYear=yr=>{const list=E.map((e,i)=>[e,i]).filter(([e])=>e.date.startsWith(yr)).sort((a,b)=>b[0].deaths-a[0].deaths);
     dlgBody.innerHTML=`<h2 style="margin-top:0">US airline accidents in ${yr}</h2><p class="sub">${list.length} accidents · ${list.reduce((s,[e])=>s+e.deaths,0)} deaths. Click one for details.</p>`+(list.map(([e,i])=>row(e,i)).join("")||"<p>None recorded.</p>");
     dlg.showModal();};
-  fatalList.innerHTML=E.map((e,i)=>[e,i]).filter(([e])=>e.deaths>0).map(([e,i])=>row(e,i)).join("");
+  // ---- airline filter ----
+  const airl=o=>(o||"").split(" / ")[0].split(" (")[0].trim();
+  const MAIN=["American Airlines","Delta Air Lines","United Airlines","Southwest Airlines"];
+  const counts={}; E.forEach(e=>(e.operator||"").split(" / ").forEach(o=>{const b=airl(o);if(b&&!/army|navy|air force|defense|private/i.test(b))counts[b]=(counts[b]||0)+1}));
+  const others=Object.keys(counts).filter(a=>!MAIN.includes(a)&&counts[a]>=1).sort((a,b)=>counts[b]-counts[a]);
+  let pick="All", more=false;
+  const match=e=>pick==="All"||(e.operator||"").toLowerCase().includes(pick.toLowerCase());
+  window.drawList=()=>{const fo=fatalOnly.checked, list=E.map((e,i)=>[e,i]).filter(([e])=>(!fo||e.deaths>0)&&match(e));
+    const chip=a=>`<button class="${a===pick?"on":""}" onclick='setPick(${JSON.stringify(a)})'>${esc(a)}${a!=="All"?` <small>${counts[a]||0}</small>`:""}</button>`;
+    chips.innerHTML=["All",...MAIN].map(chip).join("")+(more?others.map(chip).join(""):"")+`<button class="more" onclick="toggleMore()">${more?"Show less":`Show more (${others.length})`}</button>`;
+    count.textContent=`· ${list.length} ${fo?"fatal crashes":"accidents"} · ${list.reduce((s,[e])=>s+e.deaths,0)} deaths`;
+    fatalList.innerHTML=list.map(([e,i])=>row(e,i)).join("")||`<p class="sub">No ${fo?"fatal crashes":"accidents"} for ${esc(pick)}. Try unticking "Fatal crashes only".</p>`;};
+  window.setPick=a=>{pick=a;drawList()}; window.toggleMore=()=>{more=!more;drawList()};
+  fatalOnly.onchange=drawList; drawList();
   upd.textContent=d.updated;
 });
 </script>

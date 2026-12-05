@@ -22,7 +22,7 @@ def nice_name(x):
     if x.isupper() or x.islower():
         x = " ".join(w if w in KEEP_UPPER else w.capitalize() for w in x.upper().split())
     return ALIASES.get(x, x)
-ALIASES = {"United Air Lines": "United Airlines", "Jetblue Airways": "JetBlue Airways", "Delta Airlines": "Delta Air Lines"}
+ALIASES = {"United Air Lines": "United Airlines", "Federal Express": "FedEx", "United Parcel Service": "UPS", "Jetblue Airways": "JetBlue Airways", "Delta Airlines": "Delta Air Lines"}
 # Older NTSB records with a blank operator field: filled from the NTSB case reports
 KNOWN_OPERATORS = {"DCA02MA001": "American Airlines (flight 587)", "DCA96MA070": "Trans World Airlines (TWA flight 800)",
     "DCA96MA054": "ValuJet (flight 592)", "DCA99MA060": "American Airlines (flight 1420)", "DCA96MA068": "Delta Air Lines (flight 1288)",
