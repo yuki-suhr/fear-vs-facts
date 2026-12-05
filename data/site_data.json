@@ -85,7 +85,7 @@
    "date": "2026-07-06",
    "time": "23:30 UTC",
    "place": "Somerset, CO",
-   "operator": "Jetblue Airways",
+   "operator": "JetBlue Airways",
    "aircraft": "AIRBUS A321-231",
    "deaths": 0,
    "cause": ""
@@ -135,7 +135,7 @@
    "date": "2026-03-19",
    "time": "09:28 UTC",
    "place": "Atlantic Ocean, AO",
-   "operator": "Jetblue Airways",
+   "operator": "JetBlue Airways",
    "aircraft": "AIRBUS A320-232",
    "deaths": 0,
    "cause": "The airplane\u2019s encounter with turbulence resulted in serious injuries to a flight attendant who was not seated due to completion of arrival compliance checks."
@@ -155,7 +155,7 @@
    "date": "2026-02-09",
    "time": "21:51 UTC",
    "place": "San Francisco, CA",
-   "operator": "Jetblue Airways",
+   "operator": "JetBlue Airways",
    "aircraft": "AIRBUS A321-271NX",
    "deaths": 0,
    "cause": "The first officer\u2019s excessive aft sidestick input combined with decaying airspeed during initiation of a go-around, resulting in an increase in the airplane pitch attitude and subsequent lower fuselage contacting the runway."
@@ -215,7 +215,7 @@
    "date": "2025-10-16",
    "time": "12:43 UTC",
    "place": "Moab, UT",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "BOEING 737",
    "deaths": 0,
    "cause": ""
@@ -795,7 +795,7 @@
    "date": "2024-02-08",
    "time": "11:37 UTC",
    "place": "Boston, MA",
-   "operator": "Jetblue Airways",
+   "operator": "JetBlue Airways",
    "aircraft": "AIRBUS A321-231 / AIRBUS A321",
    "deaths": 0,
    "cause": "The \u201cfollow me\u201d driver stopping the airplane (flight 551) about 35 feet from the normal stopping point due to a difficulty in seeing the yellow \u201cT\u201d-bar because of the dark night conditions and the presence of de-icing fluid on the ground. The \u201cfollow me\u201d driver stopping the airplane (flight 551) about 35 feet from the normal stopping point due to a difficulty in seeing the yellow \u201cT\u201d-bar because of the dark night conditions and the presence of de-icing fluid on the ground."
@@ -865,7 +865,7 @@
    "date": "2023-09-25",
    "time": "03:36",
    "place": "Caribbean Sea, AO",
-   "operator": "Jetblue Airways",
+   "operator": "JetBlue Airways",
    "aircraft": "AIRBUS A320-232",
    "deaths": 0,
    "cause": "An inadvertent encounter with convectively induced turbulence during cruise that was not depicted by the airplane\u2019s weather radar system."
@@ -1065,7 +1065,7 @@
    "date": "2023-02-25",
    "time": "01:30 UTC",
    "place": "New York, NY",
-   "operator": "Jetblue Airways",
+   "operator": "JetBlue Airways",
    "aircraft": "EMBRAER ERJ 190-100 IGW",
    "deaths": 0,
    "cause": "Electrical sparking caused by a faulty connection between the aircraft and ground power unit resulting in a serious injury to a ground service agent."
@@ -1295,7 +1295,7 @@
    "date": "2022-01-22",
    "time": "18:57 UTC",
    "place": "Hayden, CO",
-   "operator": "Jetblue Airways",
+   "operator": "JetBlue Airways",
    "aircraft": "AIRBUS A320-232",
    "deaths": 0,
    "cause": "The captain\u2019s rotation of the airplane pitch before the rotation speed on takeoff due to his surprise about encountering head on landing traffic, which resulted in an exceedance of the airplane\u2019s pitch limit and a subsequent tail strike. \nContributing to the accident was the flight crew\u2019s expectation bias that the incoming aircraft was landing on the same runway as they were departing from, and the conflicting traffic\u2019s nonstandard use of phraseology when making position calls on the common traffic advisory frequency."
@@ -1555,7 +1555,7 @@
    "date": "2020-09-30",
    "time": "19:00 UTC",
    "place": "Anchorage, AK",
-   "operator": "Delta Airlines",
+   "operator": "Delta Air Lines",
    "aircraft": "BOEING 777",
    "deaths": 0,
    "cause": "The airplane\u2019s encounter with severe turbulence while flying over a mountain range during cruise. \n"
@@ -1785,7 +1785,7 @@
    "date": "2019-08-08",
    "time": "20:30 UTC",
    "place": "Charlottesville, VA",
-   "operator": "Jetblue Airways (as Jetblue)",
+   "operator": "JetBlue Airways (as Jetblue)",
    "aircraft": "Airbus A320",
    "deaths": 0,
    "cause": "an inadvertent encounter with clear air turbulence.\n"
@@ -1805,7 +1805,7 @@
    "date": "2019-08-06",
    "time": "06:00 UTC",
    "place": "SFO International Airport, CA",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "Boeing 737 / Airbus A320",
    "deaths": 0,
    "cause": "the ramp controller directing a Boeing 737 to hold in a location that was marked for a regional jet. \n the ramp controller directing a Boeing 737 to hold in a location that was marked for a regional jet. \n"
@@ -1835,7 +1835,7 @@
    "date": "2019-07-22",
    "time": "07:17 UTC",
    "place": "San Juan, PR",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "Boeing 767",
    "deaths": 0,
    "cause": "An encounter with convective turbulence during cruise flight.\n"
@@ -1865,7 +1865,7 @@
    "date": "2019-06-09",
    "time": "21:55 UTC",
    "place": "Denver, CO",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "Boeing 737",
    "deaths": 0,
    "cause": "the early initiation of the landing flare that resulted in a high pitch attitude and tailstrike. \n"
@@ -1875,7 +1875,7 @@
    "date": "2019-05-28",
    "time": "18:00 UTC",
    "place": "Fort Lauderdale, FL",
-   "operator": "Jetblue Airways",
+   "operator": "JetBlue Airways",
    "aircraft": "Airbus A320",
    "deaths": 0,
    "cause": "A buildup of pressure in the coffee filter package resulting in the release of hot coffee and grounds when the pot locking lever was raised.\n"
@@ -2705,7 +2705,7 @@
    "date": "2016-06-26",
    "time": "18:00 UTC",
    "place": "New Orleans, LA",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "BOEING 737",
    "deaths": 0,
    "cause": "the improper placement of the coffee pot on the beverage cart and failure to use a safe-pour lid."
@@ -2915,7 +2915,7 @@
    "date": "2015-11-07",
    "time": "11:00 UTC",
    "place": "Beaumont, TX",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "BOEING 787",
    "deaths": 0,
    "cause": "An inadvertent encounter with convective turbulence resulting in serious injury to a flight attendant."
@@ -2935,7 +2935,7 @@
    "date": "2015-10-24",
    "time": "14:35 UTC",
    "place": "Plevna, KS",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "BOEING 737-924ER",
    "deaths": 0,
    "cause": "An inadvertent encounter with clear air turbulence resulting in a serious injury to a flight attendant."
@@ -3095,7 +3095,7 @@
    "date": "2015-02-15",
    "time": "01:03 UTC",
    "place": "HONOLULU, PO",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "BOEING 767",
    "deaths": 0,
    "cause": "an encounter with convective turbulence associated with a forecasted area of thunderstorms."
@@ -3135,7 +3135,7 @@
    "date": "2014-11-24",
    "time": "19:20 UTC",
    "place": "Valdosta, GA",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "BOEING 737 824",
    "deaths": 0,
    "cause": "an inadvertent encounter with clear air turbulence while the flight attendants were returning to their seats."
@@ -3265,7 +3265,7 @@
    "date": "2014-06-17",
    "time": "21:08",
    "place": "Newark, NJ",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "BOEING 767 424ER",
    "deaths": 0,
    "cause": "A hot liquid splashed from a meal box onto the flight attendant's hand, resulting in a 2nd degree burn."
@@ -3355,7 +3355,7 @@
    "date": "2014-01-31",
    "time": "13:30 UTC",
    "place": "Atlanta, GA",
-   "operator": "Delta Airlines",
+   "operator": "Delta Air Lines",
    "aircraft": "MCDONNELL DOUGLAS AIRCRAFT CO MD 88",
    "deaths": 0,
    "cause": "Inattention by ground crew personnel which resulted in the airplane being substantially damaged."
@@ -3655,7 +3655,7 @@
    "date": "2012-06-13",
    "time": "01:17 UTC",
    "place": "Winnie, TX",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "BOEING 737-724",
    "deaths": 0,
    "cause": "the flight crew's penetration of a rapidly developing thunderstorm cell in an area of forecasted convective activity. The serious injuries were the result of a misunderstanding between the captain and cabin crew regarding the potential for turbulence."
@@ -3855,7 +3855,7 @@
    "date": "2011-10-07",
    "time": "11:26 UTC",
    "place": "Atlanta, GA",
-   "operator": "Delta Air Lines (as Delta Airlines)",
+   "operator": "Delta Air Lines",
    "aircraft": "MCDONNELL DOUGLAS AIRCRAFT CO MD-88",
    "deaths": 0,
    "cause": "The tug driver's inadequate control of the tug while maneuvering the airplane during pushback."
@@ -3905,7 +3905,7 @@
    "date": "2011-06-12",
    "time": "00:58 UTC",
    "place": "San Fransico, CA",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "BOEING 757-222",
    "deaths": 0,
    "cause": "The ramp personnel's failure to visually verify the position of the jetway before beginning the airplane pushback."
@@ -3935,7 +3935,7 @@
    "date": "2011-05-23",
    "time": "19:20 UTC",
    "place": "Boone, NC",
-   "operator": "Delta Airlines",
+   "operator": "Delta Air Lines",
    "aircraft": "BOEING 757",
    "deaths": 0,
    "cause": "Inadvertant encounter with convective turbulence while in cruise.  Contributing to the severity of the accident was the unrestrained status of the passenger, contrary to the lighted seat belt sign."
@@ -3955,7 +3955,7 @@
    "date": "2011-05-12",
    "time": "22:05 UTC",
    "place": "Atlanta, GA",
-   "operator": "Delta Airlines / Delta Air Lines",
+   "operator": "Delta Air Lines",
    "aircraft": "BOEING 737-732 / BOEING 737-832",
    "deaths": 0,
    "cause": "The B737-700 pilot did not maintain adequate wing tip clearance while taxiing around the stopped B-737-800. The B737-700 pilot did not maintain adequate wing tip clearance while taxiing around the stopped B-737-800."
@@ -3985,7 +3985,7 @@
    "date": "2011-04-25",
    "time": "20:25 UTC",
    "place": "New York, NY",
-   "operator": "Delta Airlines",
+   "operator": "Delta Air Lines",
    "aircraft": "AIRBUS A330-323",
    "deaths": 0,
    "cause": "The flight attendant's inadvertent fall, which resulted in a serious injury."
@@ -4085,7 +4085,7 @@
    "date": "2011-02-19",
    "time": "23:43 UTC",
    "place": "North Fayston, VT",
-   "operator": "Jetblue Airways",
+   "operator": "JetBlue Airways",
    "aircraft": "AIRBUS A320-232",
    "deaths": 0,
    "cause": "The airplane's inadvertent encounter with turbulence during the approach, which resulted in serious injury to a flight attendant."
@@ -4235,7 +4235,7 @@
    "date": "2010-07-15",
    "time": "02:00 UTC",
    "place": "Pacific Ocean, PO",
-   "operator": "Delta Airlines",
+   "operator": "Delta Air Lines",
    "aircraft": "BOEING 767",
    "deaths": 0,
    "cause": "an inadvertent encounter with clear air turbulence."
@@ -4345,7 +4345,7 @@
    "date": "2010-02-19",
    "time": "23:58 UTC",
    "place": "Anchorage, AK",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "BOEING 747",
    "deaths": 0,
    "cause": "an inadvertent encounter with clear air turbulence."
@@ -4485,7 +4485,7 @@
    "date": "2009-07-10",
    "time": "20:08 UTC",
    "place": "Fort Myers, FL",
-   "operator": "Jetblue Airways",
+   "operator": "JetBlue Airways",
    "aircraft": "AIRBUS A320-232",
    "deaths": 0,
    "cause": "An inadvertent in-flight encounter with turbulence during approach. Contributing to the accident was the passengers' failure to follow the instructions of the illuminated seatbelt sign."
@@ -5415,7 +5415,7 @@
    "date": "2005-12-09",
    "time": "01:15 UTC",
    "place": "Chicago, IL",
-   "operator": "",
+   "operator": "Southwest Airlines (flight 1248)",
    "aircraft": "Boeing 737-700",
    "deaths": 1,
    "cause": "The pilots' failure to use available reverse thrust in a timely manner to safely slow or stop the airplane after landing, which resulted in a runway overrun.  This failure occurred because the pilots' first experience and lack of familiarity with the airplane's autobrake system distracted them from thrust reverser usage during the challenging landing.\n\nContributing to the accident were Southwest Airline's 1) failure to provide its pilots with clear and consistent guidance and training regarding company policies and procedures related to arrival landing distance calculations; 2) programming and"
@@ -6055,7 +6055,7 @@
    "date": "2003-11-14",
    "time": "20:50 UTC",
    "place": "San Francisco, CA",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "Boeing 747-422",
    "deaths": 0,
    "cause": "a tail strike due to a combination of the wind shifting from a headwind to a tailwind during rotation, and the pilot's control inputs for the crosswind condition."
@@ -6075,7 +6075,7 @@
    "date": "2003-11-01",
    "time": "19:15 UTC",
    "place": "Denver, CO",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "Boeing 737-500",
    "deaths": 0,
    "cause": "the in-flight encounter with heavy to moderate turbulence."
@@ -6675,7 +6675,7 @@
    "date": "2002-07-02",
    "time": "14:22 UTC",
    "place": "HOUSTON, TX",
-   "operator": "Delta Airlines",
+   "operator": "Delta Air Lines",
    "aircraft": "McDonnell Douglas MD-88",
    "deaths": 0,
    "cause": "The pilot's failure to maintain clearance with the parked vehicles.  Factors contributing to the accident were the airport's failure to properly identify the construction area, their failure to publish a notice to airmen."
@@ -6735,7 +6735,7 @@
    "date": "2002-05-29",
    "time": "17:08 UTC",
    "place": "Atlanta, GA",
-   "operator": "Delta Air Lines (as Delta Airlines)",
+   "operator": "Delta Air Lines",
    "aircraft": "Boeing 757-200",
    "deaths": 0,
    "cause": "In-flight encounter with turbulence during descent, that resulted in an serious injury to the flight attendant."
@@ -6955,7 +6955,7 @@
    "date": "2001-11-12",
    "time": "14:16 UTC",
    "place": "Belle Harbor, NY",
-   "operator": "",
+   "operator": "American Airlines (flight 587)",
    "aircraft": "Airbus Industrie A300B4-605R",
    "deaths": 265,
    "cause": "the in-flight separation of the vertical stabilizer as a result of the loads beyond ultimate design that were created by the first officer's unnecessary and excessive rudder pedal inputs. Contributing to these rudder pedal inputs were characteristics of the Airbus A300-600 rudder system design and elements of the American Airlines Advanced Aircraft Maneuvering Program."
@@ -7335,7 +7335,7 @@
    "date": "2001-02-03",
    "time": "17:25 UTC",
    "place": "Boston, MA",
-   "operator": "Delta Airlines / US Airways",
+   "operator": "Delta Air Lines / US Airways",
    "aircraft": "Boeing B-737-832 / McDonnell Douglas MD-81",
    "deaths": 0,
    "cause": "The inadequate visual lookout by the MD-81's tug driver during the pushback operation. The inadequate visual lookout by theMD-81's tug driver during the pushback operation."
@@ -7505,7 +7505,7 @@
    "date": "2000-09-20",
    "time": "21:45 UTC",
    "place": "ATLANTA, GA",
-   "operator": "Delta Airlines",
+   "operator": "Delta Air Lines",
    "aircraft": "Boeing 767-332ER",
    "deaths": 0,
    "cause": "an in-flight encounter with turbulence in clouds during a normal descent, resulting in serious injuries. "
@@ -7805,7 +7805,7 @@
    "date": "2000-02-17",
    "time": "03:51 UTC",
    "place": "RANCHO CORDOVA, CA",
-   "operator": "",
+   "operator": "Emery Worldwide (flight 17)",
    "aircraft": "Douglas DC-8-71F",
    "deaths": 3,
    "cause": "A loss of pitch control resulting from the disconnection of the right elevator control tab.  The disconnection was caused by the failure to properly secure and inspect the attachment bolt.\n"
@@ -7935,7 +7935,7 @@
    "date": "1999-09-27",
    "time": "19:30 UTC",
    "place": "ATLANTA, GA",
-   "operator": "Delta Airlines",
+   "operator": "Delta Air Lines",
    "aircraft": "Boeing 767-332",
    "deaths": 0,
    "cause": "FAA approach/departure controller's improper service and failure to coordinate and resolve a conflict between aircraft prior to effecting a frequency change, and the improper application of visual separation rules to a flight in the clouds, resulting the crew being required to make an abrupt maneuver to avoid the traffic, causing serious injury to a flight attendant. "
@@ -8125,7 +8125,7 @@
    "date": "1999-06-02",
    "time": "04:51 UTC",
    "place": "LITTLE ROCK, AR",
-   "operator": "",
+   "operator": "American Airlines (flight 1420)",
    "aircraft": "McDonnell Douglas MD-82",
    "deaths": 11,
    "cause": "The flight crew's failure to discontinue the approach when severe thunderstorms and their associated hazards to flight operations had moved into the airport area and the crew's failure to ensure that the spoilers had extended after touchdown.\n\nContributing to the accident were the flight crew's (1) impaired performance resulting from fatigue and the situational stress associated with the intent to land under the circumstances, (2) continuation of the approach to a landing when the company's maximum crosswind component was exceeded, and (3) use of reverse thrust greater than 1.3 engine pressure"
@@ -8295,7 +8295,7 @@
    "date": "1998-12-27",
    "time": "01:40 UTC",
    "place": "DFW AIRPORT, TX",
-   "operator": "Delta Airlines",
+   "operator": "Delta Air Lines",
    "aircraft": "McDonnell Douglas MD-88",
    "deaths": 0,
    "cause": "A passenger sustained a hairline fracture during an emergency evacuation of the airplane. "
@@ -8375,7 +8375,7 @@
    "date": "1998-11-03",
    "time": "20:45 UTC",
    "place": "COVINGTON, KY",
-   "operator": "Delta Airlines",
+   "operator": "Delta Air Lines",
    "aircraft": "McDonnell Douglas MD-88",
    "deaths": 0,
    "cause": "The driver's failure to maintain control of the belt loader.  A factor in the accident was the precipitation which may have contributed to the driver's foot slipping off the brake and onto the accelerator, as he approached the airplane. "
@@ -8735,7 +8735,7 @@
    "date": "1997-12-28",
    "time": "14:10",
    "place": "PACIFIC OCEAN, PO",
-   "operator": "",
+   "operator": "United Airlines (flight 826)",
    "aircraft": "Boeing 747-122",
    "deaths": 1,
    "cause": "The pilot-in-command's inadvertent flight into adverse weather conditions, and the difficulty of obtaining adequate weather forecasts of over-ocean turbulence.  Factors contributing to the accident include the presence of clear air turbulence, and the failure of the flight attendant to issue a safety advisory. "
@@ -9225,7 +9225,7 @@
    "date": "1996-11-19",
    "time": "01:49 UTC",
    "place": "GRAND RAPIDS, MI",
-   "operator": "United Air Lines",
+   "operator": "United Airlines",
    "aircraft": "Boeing 737-222",
    "deaths": 0,
    "cause": "a passenger sustained a fractured ankle during an emergency evacuation for undetermined reasons. "
@@ -9305,7 +9305,7 @@
    "date": "1996-07-18",
    "time": "00:31 UTC",
    "place": "EAST MORICHES, NY",
-   "operator": "",
+   "operator": "Trans World Airlines (TWA flight 800)",
    "aircraft": "Boeing 747-131",
    "deaths": 230,
    "cause": "An explosion of the center wing fuel tank (CWT), resulting from ignition of the flammable fuel/air mixture in the tank.  The source of ignition energy for the explosion could not be determined with certainty, but, of the sources evaluated by the investigation, the most likely was a short circuit outside of the CWT that allowed excessive voltage to enter it through electrical wiring associated with the fuel quantity indication system.      Contributing factors to the accident were the design and certification concept that fuel tank explosions could be prevented solely by precluding all ignition"
@@ -9345,7 +9345,7 @@
    "date": "1996-07-06",
    "time": "19:24 UTC",
    "place": "PENSACOLA, FL",
-   "operator": "",
+   "operator": "Delta Air Lines (flight 1288)",
    "aircraft": "McDonnell Douglas MD-88",
    "deaths": 2,
    "cause": "the fracture of the left engine's front compressor fan hub, which resulted from the failure of Delta Air Lines' fluorescent penetrant inspection process to detect a detectable fatigue crack initiating from an area of altered microstructure that was created during the drilling process by Volvo for Pratt & Whitney and that went undetected at the time of manufacture. Contributing to the accident was the lack of sufficient redundancy in the in-service inspection program. (NTSB Report AAR-98/01)"
@@ -9395,7 +9395,7 @@
    "date": "1996-05-11",
    "time": "18:13 UTC",
    "place": "MIAMI, FL",
-   "operator": "",
+   "operator": "ValuJet (flight 592)",
    "aircraft": "Douglas DC-9-32",
    "deaths": 110,
    "cause": "which resulted from a fire in the airplane's class D cargo compartment that was initiated by the actuation of one or more oxygen generators being improperly carried as cargo, were (1) the failure of SabreTech to properly prepare, package, and identify unexpended chemical oxygen generators before presenting them to ValuJet for carriage; (2) the failure of ValuJet to properly oversee its contract maintenance program to ensure compliance with maintenance, maintenance training, and hazardous materials requirements and practices; and (3) the failure of the Federal Aviation Administration (FAA) to r"
@@ -9465,7 +9465,7 @@
    "date": "1996-02-20",
    "time": "04:02 UTC",
    "place": "FAIRBANKS, AK",
-   "operator": "Delta Airlines",
+   "operator": "Delta Air Lines",
    "aircraft": "BOEING 757-232 / BOEING 757-222",
    "deaths": 0,
    "cause": "inadequate visual lookout by the flightcrew of the Delta Boeing 757, N622DL, and their failure to follow procedures and directives by not closely following the ramp marshals' signals.  inadequate visual lookout by the flightcrew of the Delta Boeing 757, N622DL, and their failure to follow procedures and directives by not closely following the ramp marshals' signals. "
@@ -12354,5 +12354,5 @@
    "source": "WSJ"
   }
  ],
- "updated": "2026-12-05 23:24 UTC"
+ "updated": "2026-12-05 23:31 UTC"
 }

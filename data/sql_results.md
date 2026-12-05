@@ -1,6 +1,6 @@
 # SQL results
 
-_Auto-generated 2026-12-05 23:24 UTC by scripts/run_sql.py_
+_Auto-generated 2026-12-05 23:31 UTC by scripts/run_sql.py_
 
 
 ## Q1. Is flying getting safer? Average per year by 5-year period
@@ -37,9 +37,9 @@ ORDER BY deaths DESC LIMIT 10
 
 | date       | operator                                                                     | aircraft                                   | place               |   deaths |
 |:-----------|:-----------------------------------------------------------------------------|:-------------------------------------------|:--------------------|---------:|
-| 2001-11-12 |                                                                              | Airbus Industrie A300B4-605R               | Belle Harbor, NY    |      265 |
-| 1996-07-18 |                                                                              | Boeing 747-131                             | EAST MORICHES, NY   |      230 |
-| 1996-05-11 |                                                                              | Douglas DC-9-32                            | MIAMI, FL           |      110 |
+| 2001-11-12 | American Airlines (flight 587)                                               | Airbus Industrie A300B4-605R               | Belle Harbor, NY    |      265 |
+| 1996-07-18 | Trans World Airlines (TWA flight 800)                                        | Boeing 747-131                             | EAST MORICHES, NY   |      230 |
+| 1996-05-11 | ValuJet (flight 592)                                                         | Douglas DC-9-32                            | MIAMI, FL           |      110 |
 | 2001-09-11 | American Airlines                                                            | Boeing 767-200ER                           | New York City, NY   |       92 |
 | 2000-02-01 | Alaska Airlines                                                              | Douglas MD-83                              | Port Hueneme, CA    |       88 |
 | 2025-01-30 | PSA Airlines (as American Airlines flight 5342) / Army Department of Defense | BOMBARDIER INC CL-600-2C10 / SIKORSKY UH60 | Washington, DC      |       67 |
@@ -85,12 +85,12 @@ GROUP BY operator ORDER BY accidents DESC LIMIT 10
 | operator                |   accidents |   deaths |
 |:------------------------|------------:|---------:|
 | Southwest Airlines      |          68 |        1 |
-| Delta Air Lines         |          58 |        0 |
+| Delta Air Lines         |          65 |        0 |
+| United Airlines         |          62 |        0 |
 | American Airlines       |          49 |        0 |
-| United Airlines         |          49 |        0 |
-| United Air Lines        |          13 |        0 |
+| JetBlue Airways         |          11 |        0 |
 | Spirit Airlines         |          10 |        0 |
-| Jetblue Airways         |          10 |        0 |
-| Frontier Airlines       |           8 |        0 |
 | US Airways              |           8 |        0 |
+| Frontier Airlines       |           8 |        0 |
 | American Eagle Airlines |           7 |        0 |
+| United Parcel Service   |           6 |       16 |
