@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fear vs. Facts: Is flying getting more dangerous?</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+ :root{--ink:#191919;--muted:#666;--line:#eee;--blue:#257de0;--orange:#f47230;--bg:#fff;--card:#fafafa}
+ body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+ main{max-width:960px;margin:0 auto;padding:32px 20px}
+ h1{font-size:2rem;margin:0 0 4px} h2{margin:40px 0 4px;font-size:1.3rem} .sub{color:var(--muted);margin:0 0 16px}
+ .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0}
+ .tile{background:var(--card);border-radius:10px;padding:16px} .tile b{display:block;font-size:1.8rem} .tile span{color:var(--muted);font-size:.9rem}
+ .chart{position:relative;height:320px} details{margin:8px 0 0} summary{cursor:pointer;color:var(--blue)}
+ table{border-collapse:collapse;font-size:.85rem;margin-top:8px} td,th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:right} th{color:var(--muted)}
+ .news li{margin:6px 0} .news small{color:var(--muted)} footer{color:var(--muted);font-size:.8rem;margin-top:48px}
+ .note{background:#fff7ef;border-left:4px solid var(--orange);padding:10px 14px;border-radius:6px}
+</style>
+</head>
+<body><main>
+<h1>✈️ Fear vs. Facts</h1>
+<p class="sub">Is US flying actually getting more dangerous, or are we just hearing about it more? 30 years of NTSB data vs. public attention. Updated automatically every week.</p>
+<div class="tiles" id="tiles"></div>
+
+<h2>1. All US aviation accidents per year</h2>
+<p class="sub">Every civil aircraft (airlines, private planes, helicopters). Source: NTSB.</p>
+<div class="chart"><canvas id="c1"></canvas></div>
+<details><summary>Show the numbers</summary><div id="t1"></div></details>
+
+<h2>2. US airline (Part 121) deaths per year</h2>
+<p class="sub">Rare, but spiky. 2001 includes the four 9/11 hijacked flights (counts people aboard).</p>
+<div class="chart"><canvas id="c2"></canvas></div>
+<details><summary>Show the numbers</summary><div id="t2"></div></details>
+
+<h2>3. Attention vs. reality</h2>
+<p class="sub">Orange: monthly views of Wikipedia's airline-accident list (public attention). Blue: US airline accidents + incidents reported to NTSB that month.</p>
+<div class="chart"><canvas id="c3a"></canvas></div>
+<div class="chart" style="height:220px"><canvas id="c3b"></canvas></div>
+
+<h2>Fact check: the DCA midair collision (Jan 29, 2025)</h2>
+<p class="note">Right after the crash, President Trump blamed FAA diversity (DEI) hiring <a href="https://www.axios.com/2025/01/30/trump-gop-american-airlines-crash-dei">without evidence</a>. The NTSB's final finding (Jan 27, 2026): the helicopter crew was qualified and rested; the probable cause included an FAA helicopter route placed too close to the runway approach and air traffic control failures. NTSB called it "100% preventable." <a href="https://www.cbsnews.com/news/ntsb-finds-series-systemic-failures-led-to-dc-midair-crash-reagan-airport/">CBS News</a></p>
+
+<h2>📰 Latest airline-incident headlines</h2>
+<p class="sub">Pulled weekly from US news via the GDELT news index.</p>
+<ul class="news" id="news"></ul>
+
+<footer>Built by Yuki · Python, pandas, GitHub Actions, Chart.js · Data: <a href="https://data.ntsb.gov/avdata/">NTSB</a>, <a href="https://wikimedia.org/api/rest_v1/">Wikimedia</a>, <a href="https://www.gdeltproject.org/">GDELT</a> · Last updated: <span id="upd"></span><br>
+Note: recent months undercount because NTSB adds reports with a delay. Counts, not rates per flight.</footer>
+</main>
+<script>
+const B="#257de0",O="#f47230",grid={color:"#eee"};
+Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.color="#666";
+const tbl=(rows,cols,labels)=>"<table><tr>"+labels.map(l=>`<th>${l}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td>${(r[c]??"").toLocaleString()}</td>`).join("")+"</tr>").join("")+"</table>";
+fetch("data/site_data.json").then(r=>r.json()).then(d=>{
+  const thisYear=new Date().getFullYear(), y=d.yearly.filter(r=>r.year<thisYear), yrs=y.map(r=>r.year);
+  const f=y[0], l=y[y.length-1], pct=(a,b)=>Math.round((b/a-1)*100);
+  document.getElementById("tiles").innerHTML=[
+    [pct(f.all_accidents,l.all_accidents)+"%",`all accidents, ${f.year}→${l.year}`],
+    [pct(f.fatal_accidents,l.fatal_accidents)+"%",`fatal accidents, ${f.year}→${l.year}`],
+    [l.airline_deaths,`US airline deaths in ${l.year}`],
+    [y.filter(r=>r.airline_deaths==0).length,`years with zero airline deaths (of ${y.length})`]
+  ].map(([a,b])=>`<div class="tile"><b>${a}</b><span>${b}</span></div>`).join("");
+  const opts={maintainAspectRatio:false,interaction:{mode:"index",intersect:false},scales:{y:{beginAtZero:true,grid},x:{grid:{display:false}}}};
+  new Chart(c1,{type:"line",data:{labels:yrs,datasets:[{label:"All accidents",data:y.map(r=>r.all_accidents),borderColor:B,backgroundColor:B,borderWidth:2,pointRadius:2},{label:"Fatal accidents",data:y.map(r=>r.fatal_accidents),borderColor:O,backgroundColor:O,borderWidth:2,pointRadius:2}]},options:opts});
+  new Chart(c2,{type:"bar",data:{labels:yrs,datasets:[{label:"Deaths",data:y.map(r=>r.airline_deaths),backgroundColor:B,borderRadius:4}]},options:{...opts,plugins:{legend:{display:false}}}});
+  t1.innerHTML=tbl(y,["year","all_accidents","fatal_accidents"],["Year","All accidents","Fatal"]);
+  t2.innerHTML=tbl(y,["year","airline_accidents","airline_deaths"],["Year","Airline accidents","Airline deaths"]);
+  const a=d.attention, months=a.map(r=>r.month), ev=Object.fromEntries(d.monthly.map(r=>[r.month,r.airline_events]));
+  const lastEv=d.ntsb_last_event.slice(0,7);
+  new Chart(c3a,{type:"line",data:{labels:months,datasets:[{label:"Wikipedia views",data:a.map(r=>r.views),borderColor:O,backgroundColor:O,borderWidth:2,pointRadius:0}]},options:{...opts,plugins:{legend:{display:false},title:{display:true,text:"Public attention (views / month)",align:"start"}}}});
+  new Chart(c3b,{type:"bar",data:{labels:months,datasets:[{label:"Airline events",data:months.map(m=>m<=lastEv?(ev[m]||0):null),backgroundColor:B,borderRadius:2}]},options:{...opts,plugins:{legend:{display:false},title:{display:true,text:"US airline accidents + incidents / month (NTSB)",align:"start"}}}});
+  news.innerHTML=(d.news.length?d.news.slice(0,25).map(n=>`<li><a href="${n.url}" target="_blank" rel="noopener">${n.title.replace(/</g,"&lt;")}</a> <small>${n.source} · ${n.date.slice(0,4)}-${n.date.slice(4,6)}-${n.date.slice(6,8)}</small></li>`).join(""):"<li>Headlines appear after the first weekly update.</li>");
+  upd.textContent=d.updated;
+});
+</script>
+</body></html>

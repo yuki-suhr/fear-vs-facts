@@ -1,0 +1,2176 @@
+{
+ "yearly": [
+  {
+   "year": 1996,
+   "all_accidents": 2013,
+   "fatal_accidents": 374,
+   "airline_accidents": 34,
+   "airline_deaths": 346
+  },
+  {
+   "year": 1997,
+   "all_accidents": 1945,
+   "fatal_accidents": 360,
+   "airline_accidents": 39,
+   "airline_deaths": 6
+  },
+  {
+   "year": 1998,
+   "all_accidents": 2006,
+   "fatal_accidents": 371,
+   "airline_accidents": 41,
+   "airline_deaths": 1
+  },
+  {
+   "year": 1999,
+   "all_accidents": 2000,
+   "fatal_accidents": 344,
+   "airline_accidents": 41,
+   "airline_deaths": 12
+  },
+  {
+   "year": 2000,
+   "all_accidents": 1951,
+   "fatal_accidents": 363,
+   "airline_accidents": 50,
+   "airline_deaths": 92
+  },
+  {
+   "year": 2001,
+   "all_accidents": 1832,
+   "fatal_accidents": 345,
+   "airline_accidents": 44,
+   "airline_deaths": 531
+  },
+  {
+   "year": 2002,
+   "all_accidents": 1815,
+   "fatal_accidents": 357,
+   "airline_accidents": 35,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2003,
+   "all_accidents": 1869,
+   "fatal_accidents": 369,
+   "airline_accidents": 51,
+   "airline_deaths": 22
+  },
+  {
+   "year": 2004,
+   "all_accidents": 1721,
+   "fatal_accidents": 342,
+   "airline_accidents": 26,
+   "airline_deaths": 14
+  },
+  {
+   "year": 2005,
+   "all_accidents": 1781,
+   "fatal_accidents": 329,
+   "airline_accidents": 37,
+   "airline_deaths": 22
+  },
+  {
+   "year": 2006,
+   "all_accidents": 1596,
+   "fatal_accidents": 316,
+   "airline_accidents": 29,
+   "airline_deaths": 50
+  },
+  {
+   "year": 2007,
+   "all_accidents": 1742,
+   "fatal_accidents": 298,
+   "airline_accidents": 26,
+   "airline_deaths": 1
+  },
+  {
+   "year": 2008,
+   "all_accidents": 1641,
+   "fatal_accidents": 283,
+   "airline_accidents": 23,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2009,
+   "all_accidents": 1549,
+   "fatal_accidents": 268,
+   "airline_accidents": 24,
+   "airline_deaths": 50
+  },
+  {
+   "year": 2010,
+   "all_accidents": 1494,
+   "fatal_accidents": 265,
+   "airline_accidents": 25,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2011,
+   "all_accidents": 1550,
+   "fatal_accidents": 278,
+   "airline_accidents": 30,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2012,
+   "all_accidents": 1533,
+   "fatal_accidents": 270,
+   "airline_accidents": 23,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2013,
+   "all_accidents": 1282,
+   "fatal_accidents": 220,
+   "airline_accidents": 18,
+   "airline_deaths": 2
+  },
+  {
+   "year": 2014,
+   "all_accidents": 1282,
+   "fatal_accidents": 254,
+   "airline_accidents": 28,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2015,
+   "all_accidents": 1288,
+   "fatal_accidents": 234,
+   "airline_accidents": 26,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2016,
+   "all_accidents": 1318,
+   "fatal_accidents": 210,
+   "airline_accidents": 26,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2017,
+   "all_accidents": 1310,
+   "fatal_accidents": 205,
+   "airline_accidents": 29,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2018,
+   "all_accidents": 1337,
+   "fatal_accidents": 224,
+   "airline_accidents": 26,
+   "airline_deaths": 1
+  },
+  {
+   "year": 2019,
+   "all_accidents": 1296,
+   "fatal_accidents": 239,
+   "airline_accidents": 39,
+   "airline_deaths": 4
+  },
+  {
+   "year": 2020,
+   "all_accidents": 1132,
+   "fatal_accidents": 201,
+   "airline_accidents": 12,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2021,
+   "all_accidents": 1207,
+   "fatal_accidents": 214,
+   "airline_accidents": 23,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2022,
+   "all_accidents": 1260,
+   "fatal_accidents": 204,
+   "airline_accidents": 19,
+   "airline_deaths": 1
+  },
+  {
+   "year": 2023,
+   "all_accidents": 1194,
+   "fatal_accidents": 195,
+   "airline_accidents": 29,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2024,
+   "all_accidents": 1174,
+   "fatal_accidents": 180,
+   "airline_accidents": 27,
+   "airline_deaths": 0
+  },
+  {
+   "year": 2025,
+   "all_accidents": 1156,
+   "fatal_accidents": 166,
+   "airline_accidents": 35,
+   "airline_deaths": 81
+  },
+  {
+   "year": 2026,
+   "all_accidents": 269,
+   "fatal_accidents": 36,
+   "airline_accidents": 9,
+   "airline_deaths": 0
+  }
+ ],
+ "monthly": [
+  {
+   "month": "1996-01",
+   "airline_events": 2
+  },
+  {
+   "month": "1996-02",
+   "airline_events": 11
+  },
+  {
+   "month": "1996-03",
+   "airline_events": 5
+  },
+  {
+   "month": "1996-04",
+   "airline_events": 3
+  },
+  {
+   "month": "1996-05",
+   "airline_events": 8
+  },
+  {
+   "month": "1996-06",
+   "airline_events": 11
+  },
+  {
+   "month": "1996-07",
+   "airline_events": 7
+  },
+  {
+   "month": "1996-08",
+   "airline_events": 5
+  },
+  {
+   "month": "1996-09",
+   "airline_events": 2
+  },
+  {
+   "month": "1996-10",
+   "airline_events": 2
+  },
+  {
+   "month": "1996-11",
+   "airline_events": 7
+  },
+  {
+   "month": "1996-12",
+   "airline_events": 9
+  },
+  {
+   "month": "1997-01",
+   "airline_events": 5
+  },
+  {
+   "month": "1997-02",
+   "airline_events": 6
+  },
+  {
+   "month": "1997-03",
+   "airline_events": 9
+  },
+  {
+   "month": "1997-04",
+   "airline_events": 11
+  },
+  {
+   "month": "1997-05",
+   "airline_events": 8
+  },
+  {
+   "month": "1997-06",
+   "airline_events": 7
+  },
+  {
+   "month": "1997-07",
+   "airline_events": 8
+  },
+  {
+   "month": "1997-08",
+   "airline_events": 6
+  },
+  {
+   "month": "1997-09",
+   "airline_events": 7
+  },
+  {
+   "month": "1997-10",
+   "airline_events": 7
+  },
+  {
+   "month": "1997-11",
+   "airline_events": 3
+  },
+  {
+   "month": "1997-12",
+   "airline_events": 5
+  },
+  {
+   "month": "1998-01",
+   "airline_events": 4
+  },
+  {
+   "month": "1998-02",
+   "airline_events": 5
+  },
+  {
+   "month": "1998-03",
+   "airline_events": 7
+  },
+  {
+   "month": "1998-04",
+   "airline_events": 5
+  },
+  {
+   "month": "1998-05",
+   "airline_events": 7
+  },
+  {
+   "month": "1998-06",
+   "airline_events": 2
+  },
+  {
+   "month": "1998-07",
+   "airline_events": 5
+  },
+  {
+   "month": "1998-08",
+   "airline_events": 6
+  },
+  {
+   "month": "1998-09",
+   "airline_events": 4
+  },
+  {
+   "month": "1998-10",
+   "airline_events": 3
+  },
+  {
+   "month": "1998-11",
+   "airline_events": 7
+  },
+  {
+   "month": "1998-12",
+   "airline_events": 7
+  },
+  {
+   "month": "1999-01",
+   "airline_events": 4
+  },
+  {
+   "month": "1999-02",
+   "airline_events": 8
+  },
+  {
+   "month": "1999-03",
+   "airline_events": 6
+  },
+  {
+   "month": "1999-04",
+   "airline_events": 2
+  },
+  {
+   "month": "1999-05",
+   "airline_events": 6
+  },
+  {
+   "month": "1999-06",
+   "airline_events": 6
+  },
+  {
+   "month": "1999-07",
+   "airline_events": 5
+  },
+  {
+   "month": "1999-08",
+   "airline_events": 6
+  },
+  {
+   "month": "1999-09",
+   "airline_events": 9
+  },
+  {
+   "month": "1999-10",
+   "airline_events": 5
+  },
+  {
+   "month": "1999-11",
+   "airline_events": 5
+  },
+  {
+   "month": "1999-12",
+   "airline_events": 4
+  },
+  {
+   "month": "2000-01",
+   "airline_events": 4
+  },
+  {
+   "month": "2000-02",
+   "airline_events": 8
+  },
+  {
+   "month": "2000-03",
+   "airline_events": 14
+  },
+  {
+   "month": "2000-04",
+   "airline_events": 7
+  },
+  {
+   "month": "2000-05",
+   "airline_events": 5
+  },
+  {
+   "month": "2000-06",
+   "airline_events": 7
+  },
+  {
+   "month": "2000-07",
+   "airline_events": 6
+  },
+  {
+   "month": "2000-08",
+   "airline_events": 6
+  },
+  {
+   "month": "2000-09",
+   "airline_events": 8
+  },
+  {
+   "month": "2000-10",
+   "airline_events": 6
+  },
+  {
+   "month": "2000-11",
+   "airline_events": 8
+  },
+  {
+   "month": "2000-12",
+   "airline_events": 10
+  },
+  {
+   "month": "2001-01",
+   "airline_events": 7
+  },
+  {
+   "month": "2001-02",
+   "airline_events": 5
+  },
+  {
+   "month": "2001-03",
+   "airline_events": 8
+  },
+  {
+   "month": "2001-04",
+   "airline_events": 7
+  },
+  {
+   "month": "2001-05",
+   "airline_events": 5
+  },
+  {
+   "month": "2001-06",
+   "airline_events": 3
+  },
+  {
+   "month": "2001-07",
+   "airline_events": 5
+  },
+  {
+   "month": "2001-08",
+   "airline_events": 8
+  },
+  {
+   "month": "2001-09",
+   "airline_events": 6
+  },
+  {
+   "month": "2001-10",
+   "airline_events": 5
+  },
+  {
+   "month": "2001-11",
+   "airline_events": 5
+  },
+  {
+   "month": "2001-12",
+   "airline_events": 5
+  },
+  {
+   "month": "2002-01",
+   "airline_events": 3
+  },
+  {
+   "month": "2002-02",
+   "airline_events": 3
+  },
+  {
+   "month": "2002-03",
+   "airline_events": 8
+  },
+  {
+   "month": "2002-04",
+   "airline_events": 3
+  },
+  {
+   "month": "2002-05",
+   "airline_events": 8
+  },
+  {
+   "month": "2002-06",
+   "airline_events": 8
+  },
+  {
+   "month": "2002-07",
+   "airline_events": 6
+  },
+  {
+   "month": "2002-08",
+   "airline_events": 3
+  },
+  {
+   "month": "2002-09",
+   "airline_events": 6
+  },
+  {
+   "month": "2002-10",
+   "airline_events": 4
+  },
+  {
+   "month": "2002-11",
+   "airline_events": 5
+  },
+  {
+   "month": "2003-01",
+   "airline_events": 8
+  },
+  {
+   "month": "2003-02",
+   "airline_events": 2
+  },
+  {
+   "month": "2003-03",
+   "airline_events": 6
+  },
+  {
+   "month": "2003-04",
+   "airline_events": 11
+  },
+  {
+   "month": "2003-05",
+   "airline_events": 7
+  },
+  {
+   "month": "2003-06",
+   "airline_events": 10
+  },
+  {
+   "month": "2003-07",
+   "airline_events": 2
+  },
+  {
+   "month": "2003-08",
+   "airline_events": 8
+  },
+  {
+   "month": "2003-09",
+   "airline_events": 7
+  },
+  {
+   "month": "2003-10",
+   "airline_events": 4
+  },
+  {
+   "month": "2003-11",
+   "airline_events": 5
+  },
+  {
+   "month": "2003-12",
+   "airline_events": 3
+  },
+  {
+   "month": "2004-01",
+   "airline_events": 2
+  },
+  {
+   "month": "2004-02",
+   "airline_events": 3
+  },
+  {
+   "month": "2004-03",
+   "airline_events": 5
+  },
+  {
+   "month": "2004-04",
+   "airline_events": 5
+  },
+  {
+   "month": "2004-05",
+   "airline_events": 4
+  },
+  {
+   "month": "2004-06",
+   "airline_events": 3
+  },
+  {
+   "month": "2004-07",
+   "airline_events": 6
+  },
+  {
+   "month": "2004-08",
+   "airline_events": 5
+  },
+  {
+   "month": "2004-09",
+   "airline_events": 3
+  },
+  {
+   "month": "2004-10",
+   "airline_events": 4
+  },
+  {
+   "month": "2004-11",
+   "airline_events": 2
+  },
+  {
+   "month": "2004-12",
+   "airline_events": 3
+  },
+  {
+   "month": "2005-01",
+   "airline_events": 5
+  },
+  {
+   "month": "2005-02",
+   "airline_events": 1
+  },
+  {
+   "month": "2005-03",
+   "airline_events": 4
+  },
+  {
+   "month": "2005-04",
+   "airline_events": 3
+  },
+  {
+   "month": "2005-05",
+   "airline_events": 8
+  },
+  {
+   "month": "2005-06",
+   "airline_events": 13
+  },
+  {
+   "month": "2005-07",
+   "airline_events": 2
+  },
+  {
+   "month": "2005-08",
+   "airline_events": 6
+  },
+  {
+   "month": "2005-09",
+   "airline_events": 3
+  },
+  {
+   "month": "2005-10",
+   "airline_events": 7
+  },
+  {
+   "month": "2005-11",
+   "airline_events": 5
+  },
+  {
+   "month": "2005-12",
+   "airline_events": 6
+  },
+  {
+   "month": "2006-01",
+   "airline_events": 4
+  },
+  {
+   "month": "2006-02",
+   "airline_events": 2
+  },
+  {
+   "month": "2006-03",
+   "airline_events": 5
+  },
+  {
+   "month": "2006-04",
+   "airline_events": 3
+  },
+  {
+   "month": "2006-05",
+   "airline_events": 6
+  },
+  {
+   "month": "2006-06",
+   "airline_events": 4
+  },
+  {
+   "month": "2006-07",
+   "airline_events": 5
+  },
+  {
+   "month": "2006-08",
+   "airline_events": 4
+  },
+  {
+   "month": "2006-09",
+   "airline_events": 3
+  },
+  {
+   "month": "2006-10",
+   "airline_events": 5
+  },
+  {
+   "month": "2006-11",
+   "airline_events": 3
+  },
+  {
+   "month": "2006-12",
+   "airline_events": 3
+  },
+  {
+   "month": "2007-01",
+   "airline_events": 3
+  },
+  {
+   "month": "2007-02",
+   "airline_events": 6
+  },
+  {
+   "month": "2007-03",
+   "airline_events": 3
+  },
+  {
+   "month": "2007-04",
+   "airline_events": 7
+  },
+  {
+   "month": "2007-05",
+   "airline_events": 3
+  },
+  {
+   "month": "2007-06",
+   "airline_events": 5
+  },
+  {
+   "month": "2007-07",
+   "airline_events": 5
+  },
+  {
+   "month": "2007-08",
+   "airline_events": 2
+  },
+  {
+   "month": "2007-09",
+   "airline_events": 1
+  },
+  {
+   "month": "2007-10",
+   "airline_events": 4
+  },
+  {
+   "month": "2007-11",
+   "airline_events": 3
+  },
+  {
+   "month": "2007-12",
+   "airline_events": 7
+  },
+  {
+   "month": "2008-01",
+   "airline_events": 6
+  },
+  {
+   "month": "2008-02",
+   "airline_events": 8
+  },
+  {
+   "month": "2008-03",
+   "airline_events": 4
+  },
+  {
+   "month": "2008-04",
+   "airline_events": 3
+  },
+  {
+   "month": "2008-05",
+   "airline_events": 2
+  },
+  {
+   "month": "2008-06",
+   "airline_events": 4
+  },
+  {
+   "month": "2008-07",
+   "airline_events": 4
+  },
+  {
+   "month": "2008-08",
+   "airline_events": 3
+  },
+  {
+   "month": "2008-09",
+   "airline_events": 3
+  },
+  {
+   "month": "2008-10",
+   "airline_events": 2
+  },
+  {
+   "month": "2008-11",
+   "airline_events": 4
+  },
+  {
+   "month": "2008-12",
+   "airline_events": 12
+  },
+  {
+   "month": "2009-01",
+   "airline_events": 3
+  },
+  {
+   "month": "2009-02",
+   "airline_events": 4
+  },
+  {
+   "month": "2009-03",
+   "airline_events": 1
+  },
+  {
+   "month": "2009-04",
+   "airline_events": 2
+  },
+  {
+   "month": "2009-05",
+   "airline_events": 5
+  },
+  {
+   "month": "2009-06",
+   "airline_events": 6
+  },
+  {
+   "month": "2009-07",
+   "airline_events": 6
+  },
+  {
+   "month": "2009-08",
+   "airline_events": 4
+  },
+  {
+   "month": "2009-09",
+   "airline_events": 2
+  },
+  {
+   "month": "2009-10",
+   "airline_events": 4
+  },
+  {
+   "month": "2009-11",
+   "airline_events": 3
+  },
+  {
+   "month": "2009-12",
+   "airline_events": 4
+  },
+  {
+   "month": "2010-01",
+   "airline_events": 4
+  },
+  {
+   "month": "2010-02",
+   "airline_events": 3
+  },
+  {
+   "month": "2010-03",
+   "airline_events": 5
+  },
+  {
+   "month": "2010-04",
+   "airline_events": 11
+  },
+  {
+   "month": "2010-05",
+   "airline_events": 4
+  },
+  {
+   "month": "2010-06",
+   "airline_events": 3
+  },
+  {
+   "month": "2010-07",
+   "airline_events": 1
+  },
+  {
+   "month": "2010-08",
+   "airline_events": 4
+  },
+  {
+   "month": "2010-09",
+   "airline_events": 4
+  },
+  {
+   "month": "2010-10",
+   "airline_events": 3
+  },
+  {
+   "month": "2010-11",
+   "airline_events": 8
+  },
+  {
+   "month": "2010-12",
+   "airline_events": 6
+  },
+  {
+   "month": "2011-01",
+   "airline_events": 3
+  },
+  {
+   "month": "2011-02",
+   "airline_events": 5
+  },
+  {
+   "month": "2011-03",
+   "airline_events": 8
+  },
+  {
+   "month": "2011-04",
+   "airline_events": 9
+  },
+  {
+   "month": "2011-05",
+   "airline_events": 8
+  },
+  {
+   "month": "2011-06",
+   "airline_events": 8
+  },
+  {
+   "month": "2011-07",
+   "airline_events": 1
+  },
+  {
+   "month": "2011-08",
+   "airline_events": 3
+  },
+  {
+   "month": "2011-09",
+   "airline_events": 4
+  },
+  {
+   "month": "2011-10",
+   "airline_events": 5
+  },
+  {
+   "month": "2011-11",
+   "airline_events": 1
+  },
+  {
+   "month": "2011-12",
+   "airline_events": 6
+  },
+  {
+   "month": "2012-01",
+   "airline_events": 2
+  },
+  {
+   "month": "2012-02",
+   "airline_events": 8
+  },
+  {
+   "month": "2012-03",
+   "airline_events": 3
+  },
+  {
+   "month": "2012-04",
+   "airline_events": 3
+  },
+  {
+   "month": "2012-05",
+   "airline_events": 2
+  },
+  {
+   "month": "2012-06",
+   "airline_events": 4
+  },
+  {
+   "month": "2012-07",
+   "airline_events": 3
+  },
+  {
+   "month": "2012-08",
+   "airline_events": 1
+  },
+  {
+   "month": "2012-09",
+   "airline_events": 2
+  },
+  {
+   "month": "2012-10",
+   "airline_events": 2
+  },
+  {
+   "month": "2012-11",
+   "airline_events": 1
+  },
+  {
+   "month": "2012-12",
+   "airline_events": 3
+  },
+  {
+   "month": "2013-01",
+   "airline_events": 1
+  },
+  {
+   "month": "2013-02",
+   "airline_events": 2
+  },
+  {
+   "month": "2013-03",
+   "airline_events": 2
+  },
+  {
+   "month": "2013-04",
+   "airline_events": 1
+  },
+  {
+   "month": "2013-05",
+   "airline_events": 5
+  },
+  {
+   "month": "2013-06",
+   "airline_events": 1
+  },
+  {
+   "month": "2013-07",
+   "airline_events": 2
+  },
+  {
+   "month": "2013-08",
+   "airline_events": 1
+  },
+  {
+   "month": "2013-09",
+   "airline_events": 2
+  },
+  {
+   "month": "2013-10",
+   "airline_events": 3
+  },
+  {
+   "month": "2013-11",
+   "airline_events": 3
+  },
+  {
+   "month": "2013-12",
+   "airline_events": 1
+  },
+  {
+   "month": "2014-01",
+   "airline_events": 5
+  },
+  {
+   "month": "2014-02",
+   "airline_events": 3
+  },
+  {
+   "month": "2014-03",
+   "airline_events": 3
+  },
+  {
+   "month": "2014-04",
+   "airline_events": 2
+  },
+  {
+   "month": "2014-05",
+   "airline_events": 2
+  },
+  {
+   "month": "2014-06",
+   "airline_events": 2
+  },
+  {
+   "month": "2014-07",
+   "airline_events": 2
+  },
+  {
+   "month": "2014-08",
+   "airline_events": 6
+  },
+  {
+   "month": "2014-09",
+   "airline_events": 4
+  },
+  {
+   "month": "2014-10",
+   "airline_events": 3
+  },
+  {
+   "month": "2014-11",
+   "airline_events": 2
+  },
+  {
+   "month": "2014-12",
+   "airline_events": 2
+  },
+  {
+   "month": "2015-02",
+   "airline_events": 4
+  },
+  {
+   "month": "2015-03",
+   "airline_events": 3
+  },
+  {
+   "month": "2015-04",
+   "airline_events": 1
+  },
+  {
+   "month": "2015-05",
+   "airline_events": 3
+  },
+  {
+   "month": "2015-06",
+   "airline_events": 6
+  },
+  {
+   "month": "2015-08",
+   "airline_events": 5
+  },
+  {
+   "month": "2015-10",
+   "airline_events": 4
+  },
+  {
+   "month": "2015-11",
+   "airline_events": 3
+  },
+  {
+   "month": "2015-12",
+   "airline_events": 5
+  },
+  {
+   "month": "2016-01",
+   "airline_events": 5
+  },
+  {
+   "month": "2016-02",
+   "airline_events": 4
+  },
+  {
+   "month": "2016-03",
+   "airline_events": 2
+  },
+  {
+   "month": "2016-04",
+   "airline_events": 3
+  },
+  {
+   "month": "2016-05",
+   "airline_events": 1
+  },
+  {
+   "month": "2016-06",
+   "airline_events": 3
+  },
+  {
+   "month": "2016-07",
+   "airline_events": 3
+  },
+  {
+   "month": "2016-08",
+   "airline_events": 5
+  },
+  {
+   "month": "2016-09",
+   "airline_events": 1
+  },
+  {
+   "month": "2016-10",
+   "airline_events": 6
+  },
+  {
+   "month": "2016-11",
+   "airline_events": 2
+  },
+  {
+   "month": "2016-12",
+   "airline_events": 3
+  },
+  {
+   "month": "2017-01",
+   "airline_events": 1
+  },
+  {
+   "month": "2017-02",
+   "airline_events": 4
+  },
+  {
+   "month": "2017-03",
+   "airline_events": 4
+  },
+  {
+   "month": "2017-04",
+   "airline_events": 1
+  },
+  {
+   "month": "2017-05",
+   "airline_events": 3
+  },
+  {
+   "month": "2017-06",
+   "airline_events": 4
+  },
+  {
+   "month": "2017-07",
+   "airline_events": 2
+  },
+  {
+   "month": "2017-08",
+   "airline_events": 3
+  },
+  {
+   "month": "2017-09",
+   "airline_events": 6
+  },
+  {
+   "month": "2017-10",
+   "airline_events": 1
+  },
+  {
+   "month": "2017-11",
+   "airline_events": 3
+  },
+  {
+   "month": "2017-12",
+   "airline_events": 7
+  },
+  {
+   "month": "2018-02",
+   "airline_events": 2
+  },
+  {
+   "month": "2018-04",
+   "airline_events": 3
+  },
+  {
+   "month": "2018-05",
+   "airline_events": 3
+  },
+  {
+   "month": "2018-06",
+   "airline_events": 4
+  },
+  {
+   "month": "2018-07",
+   "airline_events": 4
+  },
+  {
+   "month": "2018-08",
+   "airline_events": 1
+  },
+  {
+   "month": "2018-09",
+   "airline_events": 5
+  },
+  {
+   "month": "2018-10",
+   "airline_events": 4
+  },
+  {
+   "month": "2018-12",
+   "airline_events": 5
+  },
+  {
+   "month": "2019-01",
+   "airline_events": 2
+  },
+  {
+   "month": "2019-02",
+   "airline_events": 6
+  },
+  {
+   "month": "2019-03",
+   "airline_events": 4
+  },
+  {
+   "month": "2019-04",
+   "airline_events": 3
+  },
+  {
+   "month": "2019-05",
+   "airline_events": 3
+  },
+  {
+   "month": "2019-06",
+   "airline_events": 3
+  },
+  {
+   "month": "2019-07",
+   "airline_events": 2
+  },
+  {
+   "month": "2019-08",
+   "airline_events": 6
+  },
+  {
+   "month": "2019-09",
+   "airline_events": 2
+  },
+  {
+   "month": "2019-10",
+   "airline_events": 2
+  },
+  {
+   "month": "2019-11",
+   "airline_events": 2
+  },
+  {
+   "month": "2019-12",
+   "airline_events": 6
+  },
+  {
+   "month": "2020-01",
+   "airline_events": 2
+  },
+  {
+   "month": "2020-02",
+   "airline_events": 3
+  },
+  {
+   "month": "2020-03",
+   "airline_events": 1
+  },
+  {
+   "month": "2020-05",
+   "airline_events": 1
+  },
+  {
+   "month": "2020-07",
+   "airline_events": 3
+  },
+  {
+   "month": "2020-08",
+   "airline_events": 1
+  },
+  {
+   "month": "2020-09",
+   "airline_events": 1
+  },
+  {
+   "month": "2020-11",
+   "airline_events": 1
+  },
+  {
+   "month": "2020-12",
+   "airline_events": 1
+  },
+  {
+   "month": "2021-02",
+   "airline_events": 2
+  },
+  {
+   "month": "2021-03",
+   "airline_events": 4
+  },
+  {
+   "month": "2021-04",
+   "airline_events": 1
+  },
+  {
+   "month": "2021-05",
+   "airline_events": 2
+  },
+  {
+   "month": "2021-06",
+   "airline_events": 2
+  },
+  {
+   "month": "2021-07",
+   "airline_events": 3
+  },
+  {
+   "month": "2021-08",
+   "airline_events": 3
+  },
+  {
+   "month": "2021-09",
+   "airline_events": 4
+  },
+  {
+   "month": "2021-10",
+   "airline_events": 4
+  },
+  {
+   "month": "2021-11",
+   "airline_events": 1
+  },
+  {
+   "month": "2021-12",
+   "airline_events": 2
+  },
+  {
+   "month": "2022-01",
+   "airline_events": 1
+  },
+  {
+   "month": "2022-02",
+   "airline_events": 1
+  },
+  {
+   "month": "2022-05",
+   "airline_events": 3
+  },
+  {
+   "month": "2022-06",
+   "airline_events": 2
+  },
+  {
+   "month": "2022-07",
+   "airline_events": 2
+  },
+  {
+   "month": "2022-08",
+   "airline_events": 3
+  },
+  {
+   "month": "2022-09",
+   "airline_events": 5
+  },
+  {
+   "month": "2022-10",
+   "airline_events": 1
+  },
+  {
+   "month": "2022-11",
+   "airline_events": 4
+  },
+  {
+   "month": "2022-12",
+   "airline_events": 5
+  },
+  {
+   "month": "2023-01",
+   "airline_events": 3
+  },
+  {
+   "month": "2023-02",
+   "airline_events": 8
+  },
+  {
+   "month": "2023-03",
+   "airline_events": 3
+  },
+  {
+   "month": "2023-04",
+   "airline_events": 1
+  },
+  {
+   "month": "2023-05",
+   "airline_events": 1
+  },
+  {
+   "month": "2023-06",
+   "airline_events": 4
+  },
+  {
+   "month": "2023-07",
+   "airline_events": 5
+  },
+  {
+   "month": "2023-08",
+   "airline_events": 7
+  },
+  {
+   "month": "2023-09",
+   "airline_events": 4
+  },
+  {
+   "month": "2023-10",
+   "airline_events": 3
+  },
+  {
+   "month": "2023-11",
+   "airline_events": 1
+  },
+  {
+   "month": "2023-12",
+   "airline_events": 2
+  },
+  {
+   "month": "2024-01",
+   "airline_events": 3
+  },
+  {
+   "month": "2024-02",
+   "airline_events": 4
+  },
+  {
+   "month": "2024-03",
+   "airline_events": 4
+  },
+  {
+   "month": "2024-04",
+   "airline_events": 3
+  },
+  {
+   "month": "2024-05",
+   "airline_events": 2
+  },
+  {
+   "month": "2024-06",
+   "airline_events": 1
+  },
+  {
+   "month": "2024-07",
+   "airline_events": 2
+  },
+  {
+   "month": "2024-08",
+   "airline_events": 5
+  },
+  {
+   "month": "2024-09",
+   "airline_events": 4
+  },
+  {
+   "month": "2024-10",
+   "airline_events": 5
+  },
+  {
+   "month": "2024-11",
+   "airline_events": 2
+  },
+  {
+   "month": "2024-12",
+   "airline_events": 3
+  },
+  {
+   "month": "2025-01",
+   "airline_events": 3
+  },
+  {
+   "month": "2025-02",
+   "airline_events": 6
+  },
+  {
+   "month": "2025-03",
+   "airline_events": 5
+  },
+  {
+   "month": "2025-04",
+   "airline_events": 4
+  },
+  {
+   "month": "2025-05",
+   "airline_events": 2
+  },
+  {
+   "month": "2025-06",
+   "airline_events": 6
+  },
+  {
+   "month": "2025-07",
+   "airline_events": 12
+  },
+  {
+   "month": "2025-08",
+   "airline_events": 3
+  },
+  {
+   "month": "2025-09",
+   "airline_events": 3
+  },
+  {
+   "month": "2025-10",
+   "airline_events": 3
+  },
+  {
+   "month": "2025-11",
+   "airline_events": 3
+  },
+  {
+   "month": "2026-01",
+   "airline_events": 3
+  },
+  {
+   "month": "2026-02",
+   "airline_events": 3
+  },
+  {
+   "month": "2026-03",
+   "airline_events": 6
+  },
+  {
+   "month": "2026-04",
+   "airline_events": 1
+  }
+ ],
+ "ntsb_last_event": "2026-04-22",
+ "attention": [
+  {
+   "month": "2015-07",
+   "views": 62691
+  },
+  {
+   "month": "2015-08",
+   "views": 83038
+  },
+  {
+   "month": "2015-09",
+   "views": 57877
+  },
+  {
+   "month": "2015-10",
+   "views": 66962
+  },
+  {
+   "month": "2015-11",
+   "views": 93889
+  },
+  {
+   "month": "2015-12",
+   "views": 61994
+  },
+  {
+   "month": "2016-01",
+   "views": 64552
+  },
+  {
+   "month": "2016-02",
+   "views": 68601
+  },
+  {
+   "month": "2016-03",
+   "views": 82860
+  },
+  {
+   "month": "2016-04",
+   "views": 64252
+  },
+  {
+   "month": "2016-05",
+   "views": 106561
+  },
+  {
+   "month": "2016-06",
+   "views": 69882
+  },
+  {
+   "month": "2016-07",
+   "views": 68127
+  },
+  {
+   "month": "2016-08",
+   "views": 77372
+  },
+  {
+   "month": "2016-09",
+   "views": 73931
+  },
+  {
+   "month": "2016-10",
+   "views": 65575
+  },
+  {
+   "month": "2016-11",
+   "views": 80260
+  },
+  {
+   "month": "2016-12",
+   "views": 113274
+  },
+  {
+   "month": "2017-01",
+   "views": 89544
+  },
+  {
+   "month": "2017-02",
+   "views": 68465
+  },
+  {
+   "month": "2017-03",
+   "views": 73230
+  },
+  {
+   "month": "2017-04",
+   "views": 59340
+  },
+  {
+   "month": "2017-05",
+   "views": 62293
+  },
+  {
+   "month": "2017-06",
+   "views": 58011
+  },
+  {
+   "month": "2017-07",
+   "views": 60666
+  },
+  {
+   "month": "2017-08",
+   "views": 61811
+  },
+  {
+   "month": "2017-09",
+   "views": 52720
+  },
+  {
+   "month": "2017-10",
+   "views": 59217
+  },
+  {
+   "month": "2017-11",
+   "views": 59626
+  },
+  {
+   "month": "2017-12",
+   "views": 61910
+  },
+  {
+   "month": "2018-01",
+   "views": 84136
+  },
+  {
+   "month": "2018-02",
+   "views": 70570
+  },
+  {
+   "month": "2018-03",
+   "views": 71833
+  },
+  {
+   "month": "2018-04",
+   "views": 80698
+  },
+  {
+   "month": "2018-05",
+   "views": 67787
+  },
+  {
+   "month": "2018-06",
+   "views": 51941
+  },
+  {
+   "month": "2018-07",
+   "views": 58392
+  },
+  {
+   "month": "2018-08",
+   "views": 65364
+  },
+  {
+   "month": "2018-09",
+   "views": 57822
+  },
+  {
+   "month": "2018-10",
+   "views": 86143
+  },
+  {
+   "month": "2018-11",
+   "views": 79717
+  },
+  {
+   "month": "2018-12",
+   "views": 64269
+  },
+  {
+   "month": "2019-01",
+   "views": 75862
+  },
+  {
+   "month": "2019-02",
+   "views": 67292
+  },
+  {
+   "month": "2019-03",
+   "views": 153373
+  },
+  {
+   "month": "2019-04",
+   "views": 67038
+  },
+  {
+   "month": "2019-05",
+   "views": 71781
+  },
+  {
+   "month": "2019-06",
+   "views": 59718
+  },
+  {
+   "month": "2019-07",
+   "views": 63843
+  },
+  {
+   "month": "2019-08",
+   "views": 64864
+  },
+  {
+   "month": "2019-09",
+   "views": 58815
+  },
+  {
+   "month": "2019-10",
+   "views": 63414
+  },
+  {
+   "month": "2019-11",
+   "views": 60366
+  },
+  {
+   "month": "2019-12",
+   "views": 65930
+  },
+  {
+   "month": "2020-01",
+   "views": 107913
+  },
+  {
+   "month": "2020-02",
+   "views": 67607
+  },
+  {
+   "month": "2020-03",
+   "views": 50442
+  },
+  {
+   "month": "2020-04",
+   "views": 47778
+  },
+  {
+   "month": "2020-05",
+   "views": 68098
+  },
+  {
+   "month": "2020-06",
+   "views": 44353
+  },
+  {
+   "month": "2020-07",
+   "views": 46185
+  },
+  {
+   "month": "2020-08",
+   "views": 56272
+  },
+  {
+   "month": "2020-09",
+   "views": 48195
+  },
+  {
+   "month": "2020-10",
+   "views": 44878
+  },
+  {
+   "month": "2020-11",
+   "views": 44507
+  },
+  {
+   "month": "2020-12",
+   "views": 47445
+  },
+  {
+   "month": "2021-01",
+   "views": 80059
+  },
+  {
+   "month": "2021-02",
+   "views": 58562
+  },
+  {
+   "month": "2021-03",
+   "views": 74968
+  },
+  {
+   "month": "2021-04",
+   "views": 71740
+  },
+  {
+   "month": "2021-05",
+   "views": 76882
+  },
+  {
+   "month": "2021-06",
+   "views": 66853
+  },
+  {
+   "month": "2021-07",
+   "views": 80098
+  },
+  {
+   "month": "2021-08",
+   "views": 74194
+  },
+  {
+   "month": "2021-09",
+   "views": 70961
+  },
+  {
+   "month": "2021-10",
+   "views": 72356
+  },
+  {
+   "month": "2021-11",
+   "views": 63588
+  },
+  {
+   "month": "2021-12",
+   "views": 64377
+  },
+  {
+   "month": "2022-01",
+   "views": 65909
+  },
+  {
+   "month": "2022-02",
+   "views": 68226
+  },
+  {
+   "month": "2022-03",
+   "views": 105857
+  },
+  {
+   "month": "2022-04",
+   "views": 73302
+  },
+  {
+   "month": "2022-05",
+   "views": 70658
+  },
+  {
+   "month": "2022-06",
+   "views": 65169
+  },
+  {
+   "month": "2022-07",
+   "views": 68104
+  },
+  {
+   "month": "2022-08",
+   "views": 68289
+  },
+  {
+   "month": "2022-09",
+   "views": 61704
+  },
+  {
+   "month": "2022-10",
+   "views": 64777
+  },
+  {
+   "month": "2022-11",
+   "views": 74412
+  },
+  {
+   "month": "2022-12",
+   "views": 67721
+  },
+  {
+   "month": "2023-01",
+   "views": 114984
+  },
+  {
+   "month": "2023-02",
+   "views": 74298
+  },
+  {
+   "month": "2023-03",
+   "views": 100412
+  },
+  {
+   "month": "2023-04",
+   "views": 67223
+  },
+  {
+   "month": "2023-05",
+   "views": 71809
+  },
+  {
+   "month": "2023-06",
+   "views": 84911
+  },
+  {
+   "month": "2023-07",
+   "views": 89611
+  },
+  {
+   "month": "2023-08",
+   "views": 84524
+  },
+  {
+   "month": "2023-09",
+   "views": 79584
+  },
+  {
+   "month": "2023-10",
+   "views": 75023
+  },
+  {
+   "month": "2023-11",
+   "views": 71505
+  },
+  {
+   "month": "2023-12",
+   "views": 80425
+  },
+  {
+   "month": "2024-01",
+   "views": 142569
+  },
+  {
+   "month": "2024-02",
+   "views": 82105
+  },
+  {
+   "month": "2024-03",
+   "views": 104772
+  },
+  {
+   "month": "2024-04",
+   "views": 93633
+  },
+  {
+   "month": "2024-05",
+   "views": 99423
+  },
+  {
+   "month": "2024-06",
+   "views": 84214
+  },
+  {
+   "month": "2024-07",
+   "views": 89327
+  },
+  {
+   "month": "2024-08",
+   "views": 111029
+  },
+  {
+   "month": "2024-09",
+   "views": 78696
+  },
+  {
+   "month": "2024-10",
+   "views": 75237
+  },
+  {
+   "month": "2024-11",
+   "views": 77707
+  },
+  {
+   "month": "2024-12",
+   "views": 200307
+  },
+  {
+   "month": "2025-01",
+   "views": 209944
+  },
+  {
+   "month": "2025-02",
+   "views": 328852
+  },
+  {
+   "month": "2025-03",
+   "views": 106334
+  },
+  {
+   "month": "2025-04",
+   "views": 78254
+  },
+  {
+   "month": "2025-05",
+   "views": 74880
+  },
+  {
+   "month": "2025-06",
+   "views": 296335
+  },
+  {
+   "month": "2025-07",
+   "views": 104436
+  },
+  {
+   "month": "2025-08",
+   "views": 78187
+  },
+  {
+   "month": "2025-09",
+   "views": 60234
+  },
+  {
+   "month": "2025-10",
+   "views": 61647
+  },
+  {
+   "month": "2025-11",
+   "views": 95391
+  },
+  {
+   "month": "2025-12",
+   "views": 73692
+  },
+  {
+   "month": "2026-01",
+   "views": 83113
+  },
+  {
+   "month": "2026-02",
+   "views": 67859
+  },
+  {
+   "month": "2026-03",
+   "views": 72168
+  },
+  {
+   "month": "2026-04",
+   "views": 57125
+  },
+  {
+   "month": "2026-05",
+   "views": 61050
+  },
+  {
+   "month": "2026-06",
+   "views": 52455
+  },
+  {
+   "month": "2026-07",
+   "views": 58732
+  },
+  {
+   "month": "2026-08",
+   "views": 59575
+  },
+  {
+   "month": "2026-09",
+   "views": 51245
+  },
+  {
+   "month": "2026-10",
+   "views": 65034
+  },
+  {
+   "month": "2026-11",
+   "views": 56064
+  }
+ ],
+ "news": [],
+ "updated": "2026-12-05 08:09 UTC"
+}
