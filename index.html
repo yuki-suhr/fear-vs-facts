@@ -16,6 +16,11 @@
  table{border-collapse:collapse;font-size:.85rem;margin-top:8px} td,th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:right} th{color:var(--muted)}
  .news li{margin:6px 0} .news small{color:var(--muted)} footer{color:var(--muted);font-size:.8rem;margin-top:48px}
  .toggle{display:flex;gap:8px;margin:20px 0 0} .toggle button{font:inherit;padding:8px 16px;border-radius:20px;border:1px solid #ccc;background:#fff;cursor:pointer} .toggle button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+ .row{display:grid;grid-template-columns:100px 1fr 70px;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;align-items:center} .row:hover{background:var(--card)}
+ .row b.d{color:#c0392b;text-align:right} .row small{color:var(--muted);display:block}
+ dialog{max-width:640px;width:92%;border:none;border-radius:12px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.25)} dialog::backdrop{background:rgba(0,0,0,.4)}
+ dialog .x{float:right;border:none;background:none;font-size:1.2rem;cursor:pointer} .kv td{text-align:left;padding:4px 10px 4px 0;border:none;vertical-align:top} .kv td:first-child{color:var(--muted);white-space:nowrap}
+ .links a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border-radius:16px;background:var(--card);text-decoration:none}
  .note{background:#fff7ef;border-left:4px solid var(--orange);padding:10px 14px;border-radius:6px}
 </style>
 </head>
@@ -33,8 +38,12 @@
 
 <h2>2. US airline (Part 121) deaths per year</h2>
 <p class="sub">Rare, but spiky. 2001 includes the four 9/11 hijacked flights (counts people aboard).</p>
+<p class="sub">👆 <b>Click any bar</b> to see every airline accident that year.</p>
 <div class="chart"><canvas id="c2"></canvas></div>
 <details><summary>Show the numbers</summary><div id="t2"></div></details>
+<h3>Every fatal US airline crash since 1996</h3>
+<p class="sub">Click a row for details: airline, exact time, deaths, NTSB files, news.</p>
+<div id="fatalList"></div>
 
 <h2>3. Attention vs. reality</h2>
 <p class="sub">Orange: monthly views of Wikipedia's airline-accident list (public attention). Blue: US airline accidents + incidents reported to NTSB that month.</p>
@@ -74,6 +83,7 @@
 <footer>Built by Yuki · Python, pandas, GitHub Actions, Chart.js · Data: <a href="https://data.ntsb.gov/avdata/">NTSB</a>, <a href="https://wikimedia.org/api/rest_v1/">Wikimedia</a>, <a href="https://www.gdeltproject.org/">GDELT</a> · Last updated: <span id="upd"></span><br>
 Note: recent months undercount because NTSB adds reports with a delay. Counts, not rates per flight.</footer>
 </main>
+<dialog id="dlg"><button class="x" onclick="dlg.close()">✕</button><div id="dlgBody"></div></dialog>
 <script>
 function view(v){us.hidden=v!=="us";world.hidden=v!=="world";bUS.classList.toggle("on",v==="us");bW.classList.toggle("on",v==="world")}
 const B="#257de0",O="#f47230",grid={color:"#eee"};
@@ -90,7 +100,7 @@ fetch("data/site_data.json").then(r=>r.json()).then(d=>{
   ].map(([a,b])=>`<div class="tile"><b>${a}</b><span>${b}</span></div>`).join("");
   const opts={maintainAspectRatio:false,interaction:{mode:"index",intersect:false},scales:{y:{beginAtZero:true,grid},x:{grid:{display:false}}}};
   new Chart(c1,{type:"line",data:{labels:yrs,datasets:[{label:"All accidents",data:y.map(r=>r.all_accidents),borderColor:B,backgroundColor:B,borderWidth:2,pointRadius:2},{label:"Fatal accidents",data:y.map(r=>r.fatal_accidents),borderColor:O,backgroundColor:O,borderWidth:2,pointRadius:2}]},options:opts});
-  new Chart(c2,{type:"bar",data:{labels:yrs,datasets:[{label:"Deaths",data:y.map(r=>r.airline_deaths),backgroundColor:B,borderRadius:4}]},options:{...opts,plugins:{legend:{display:false}}}});
+  new Chart(c2,{type:"bar",data:{labels:yrs,datasets:[{label:"Deaths",data:y.map(r=>r.airline_deaths),backgroundColor:B,borderRadius:4}]},options:{...opts,onClick:(ev,els)=>{if(els.length)showYear(String(yrs[els[0].index]))},onHover:(ev,els)=>{ev.native.target.style.cursor=els.length?"pointer":"default"},plugins:{legend:{display:false}}}});
   t1.innerHTML=tbl(y,["year","all_accidents","fatal_accidents"],["Year","All accidents","Fatal"]);
   t2.innerHTML=tbl(y,["year","airline_accidents","airline_deaths"],["Year","Airline accidents","Airline deaths"]);
   const a=d.attention, months=a.map(r=>r.month), ev=Object.fromEntries(d.monthly.map(r=>[r.month,r.airline_events]));
@@ -104,6 +114,29 @@ fetch("data/site_data.json").then(r=>r.json()).then(d=>{
   new Chart(w1,{type:"line",data:{labels:wy,datasets:[{label:"Fatal accidents per million flights",data:w.map(r=>r.fatal_accidents_per_m_flights),borderColor:B,backgroundColor:B,borderWidth:2,pointRadius:2}]},options:{...opts,plugins:{legend:{display:false}}}});
   new Chart(w2,{type:"bar",data:{labels:wy,datasets:[{label:"Deaths per million passengers",data:w.map(r=>r.deaths_per_m_passengers),backgroundColor:O,borderRadius:4}]},options:{...opts,plugins:{legend:{display:false}}}});
   wt.innerHTML=tbl(w,["year","fatal_accidents_per_m_flights","deaths_per_m_passengers"],["Year","Fatal accidents / M flights","Deaths / M passengers"]);}
+  // ---- clickable crashes ----
+  const E=d.airline_events||[], esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const title=e=>esc(e.operator||e.aircraft||"Airline accident");
+  const row=(e,i)=>`<div class="row" onclick="show(${i})"><span>${e.date}</span><span>${title(e)}<small>${esc(e.place||e.aircraft)}</small></span><b class="d">${e.deaths?e.deaths+" ☠":""}</b></div>`;
+  window.show=i=>{const e=E[i], dt=new Date(e.date+"T00:00"), mon=dt.toLocaleString("en-US",{month:"long",year:"numeric"});
+    const q=encodeURIComponent(`${e.operator||e.aircraft} plane ${e.place||""} ${mon}`.replace(/\s+/g," "));
+    const near=d.news.filter(n=>{const nd=new Date(n.date.slice(0,4)+"-"+n.date.slice(4,6)+"-"+n.date.slice(6,8));return Math.abs(nd-dt)<8*864e5});
+    dlgBody.innerHTML=`<h2 style="margin-top:0">${title(e)}</h2>
+    <table class="kv"><tr><td>Date</td><td>${dt.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}</td></tr>
+    <tr><td>Time</td><td>${esc(e.time)||"—"} <small>(local)</small></td></tr><tr><td>Where</td><td>${esc(e.place)||"—"}</td></tr>
+    <tr><td>Airline</td><td>${esc(e.operator)||"—"}</td></tr><tr><td>Aircraft</td><td>${esc(e.aircraft)||"—"}</td></tr>
+    <tr><td>Deaths</td><td><b>${e.deaths}</b></td></tr><tr><td>NTSB case</td><td>${esc(e.ntsb_no)}</td></tr>
+    ${e.cause?`<tr><td>NTSB cause</td><td>${esc(e.cause)}</td></tr>`:""}</table>
+    <div class="links"><a target="_blank" rel="noopener" href="https://data.ntsb.gov/Docket/?NTSBNumber=${encodeURIComponent(e.ntsb_no)}">📁 NTSB docket (files, photos)</a>
+    ${/MA\d/.test(e.ntsb_no)?`<a target="_blank" rel="noopener" href="https://www.ntsb.gov/investigations/Pages/${encodeURIComponent(e.ntsb_no)}.aspx">🔎 NTSB investigation page</a>`:""}
+    <a target="_blank" rel="noopener" href="https://news.google.com/search?q=${q}">📰 News articles</a></div>
+    ${near.length?"<h4>Headlines from that week</h4><ul>"+near.slice(0,5).map(n=>`<li><a target="_blank" rel="noopener" href="${esc(n.url)}">${esc(n.title)}</a></li>`).join("")+"</ul>":""}
+    <p class="sub" style="font-size:.8rem">Older cases may not have a docket online. Times before 2008 are UTC.</p>`;
+    dlg.showModal();};
+  window.showYear=yr=>{const list=E.map((e,i)=>[e,i]).filter(([e])=>e.date.startsWith(yr)).sort((a,b)=>b[0].deaths-a[0].deaths);
+    dlgBody.innerHTML=`<h2 style="margin-top:0">US airline accidents in ${yr}</h2><p class="sub">${list.length} accidents · ${list.reduce((s,[e])=>s+e.deaths,0)} deaths. Click one for details.</p>`+(list.map(([e,i])=>row(e,i)).join("")||"<p>None recorded.</p>");
+    dlg.showModal();};
+  fatalList.innerHTML=E.map((e,i)=>[e,i]).filter(([e])=>e.deaths>0).map(([e,i])=>row(e,i)).join("");
   upd.textContent=d.updated;
 });
 </script>

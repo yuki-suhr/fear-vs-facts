@@ -21,13 +21,35 @@ def ntsb_from_mdb():
         out = subprocess.run(["mdb-export", "-D", "%Y-%m-%d", "/tmp/ntsb/avall.mdb", name], capture_output=True, text=True, check=True).stdout
         t = pd.read_csv(io.StringIO(out), dtype=str); t.columns = t.columns.str.lower(); return t
     ev, ac = table("events"), table("aircraft")
+    print("events cols:", list(ev.columns)); print("aircraft cols:", list(ac.columns))
+    def col(t, *names):
+        for n in names:
+            if n in t.columns: return t[n].fillna("").astype(str).str.strip()
+        return pd.Series("", index=t.index)
     far = ac.groupby("ev_id")["far_part"].apply(lambda s: ",".join(s.dropna().astype(str)))
+    ac["oper"] = col(ac, "oper_name", "oper_dba", "operator")
+    ac["plane"] = (col(ac, "acft_make") + " " + col(ac, "acft_model")).str.strip()
+    oper = ac.groupby("ev_id")["oper"].apply(lambda s: " / ".join(x for x in dict.fromkeys(s) if x))
+    plane = ac.groupby("ev_id")["plane"].apply(lambda s: " / ".join(x for x in dict.fromkeys(s) if x))
+    cause = pd.Series(dtype=str)
+    try:
+        nr = table("narratives")
+        cause = nr.groupby("ev_id")["narr_cause"].apply(lambda s: " ".join(s.dropna().astype(str)))
+    except Exception as e:
+        print("narratives skipped:", e, file=sys.stderr)
     ev = ev[ev["ev_country"].fillna("USA").str.upper().isin(["USA", "US"])]
+    t = col(ev, "ev_time").str.zfill(4)
     return pd.DataFrame({
         "date": pd.to_datetime(ev["ev_date"], errors="coerce"),
         "type": ev["ev_type"].str.upper(),
         "fatal": pd.to_numeric(ev["inj_tot_f"], errors="coerce").fillna(0),
         "airline": ev["ev_id"].map(far).fillna("").map(is_airline),
+        "ntsb_no": col(ev, "ntsb_no"),
+        "time": (t.str[:2] + ":" + t.str[2:]).where(t.str.match(r"^\d{4}$"), ""),
+        "place": (col(ev, "ev_city") + ", " + col(ev, "ev_state")).str.strip(", "),
+        "operator": ev["ev_id"].map(oper).fillna(""),
+        "aircraft": ev["ev_id"].map(plane).fillna(""),
+        "cause": ev["ev_id"].map(cause).fillna("").str.slice(0, 600),
     })
 
 def ntsb_from_csv(path):
@@ -39,6 +61,10 @@ def ntsb_from_csv(path):
         "type": d["EventType"].str.upper(),
         "fatal": pd.to_numeric(d["FatalInjuryCount"], errors="coerce").fillna(0),
         "airline": d["FAR"].fillna("").map(is_airline),
+        "ntsb_no": d["NtsbNo"].fillna(""),
+        "time": pd.to_datetime(d["EventDate"], errors="coerce", utc=True).dt.strftime("%H:%M").fillna(""),
+        "place": "", "operator": "", "cause": "",
+        "aircraft": (d["Make"].fillna("") + " " + d["Model"].fillna("")).str.strip(),
     })
 
 def build_ntsb():
@@ -62,7 +88,11 @@ def build_ntsb():
     }).fillna(0).astype(int).reset_index()
     al = df[df["airline"]]
     monthly = al.groupby(al["date"].dt.strftime("%Y-%m")).size().rename("airline_events").reset_index().rename(columns={"date": "month"})
-    return yearly, monthly, df["date"].max().strftime("%Y-%m-%d")
+    ev = acc[acc["airline"]].sort_values("date", ascending=False)
+    events = [{"ntsb_no": r.ntsb_no, "date": r.date.strftime("%Y-%m-%d"), "time": r.time, "place": r.place,
+               "operator": r.operator, "aircraft": r.aircraft, "deaths": int(r.fatal), "cause": r.cause}
+              for r in ev.itertuples()]
+    return yearly, monthly, df["date"].max().strftime("%Y-%m-%d"), events
 
 # ---------- 2. Public attention (Wikipedia page views, since mid-2015) ----------
 def build_attention():
@@ -122,7 +152,8 @@ def build_news(old):
 import urllib.parse
 if __name__ == "__main__":
     out = {}
-    yearly, monthly, last = build_ntsb()
+    yearly, monthly, last, events = build_ntsb()
+    out["airline_events"] = events
     out["yearly"] = yearly.to_dict("records"); out["monthly"] = monthly.to_dict("records"); out["ntsb_last_event"] = last
     for name, fn in [("attention", build_attention), ("world", build_world)]:
         try: out[name] = fn()
