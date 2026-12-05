@@ -1,6 +1,6 @@
 """Builds the website's data files from official NTSB data + public attention + news.
 Run weekly by GitHub Actions (.github/workflows/update.yml)."""
-import io, json, os, subprocess, sys, urllib.request, zipfile, datetime as dt
+import io, json, os, re, subprocess, sys, urllib.request, zipfile, datetime as dt
 import pandas as pd
 
 DATA = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -14,11 +14,23 @@ def is_airline(far):
     return any(x.strip().lstrip("0").upper() == "121" for x in str(far).split(","))
 
 # ---------- 1. NTSB accidents ----------
-def ntsb_from_mdb():
-    """Official NTSB database (2008-today). Needs mdbtools (apt-get install mdbtools)."""
-    zipfile.ZipFile(io.BytesIO(get("https://data.ntsb.gov/avdata/FileDirectory/DownloadFile?fileID=avall.zip", 600))).extractall("/tmp/ntsb")
+def nice_name(x):
+    """'AMERICAN AIRLINES INC' -> 'American Airlines'"""
+    parts = re.split(r"\s+d/?b/?a\s+", x.strip(), flags=re.I)
+    if len(parts) == 2: return nice_name(parts[0]) + " (as " + nice_name(parts[1]) + ")"
+    x = re.sub(r"[,.]?\s+(INC|INCORPORATED|LLC|CO|CORP|CORPORATION|LTD|DBA)\.?$", "", x.strip(), flags=re.I)
+    if x.isupper() or x.islower():
+        x = " ".join(w if w in KEEP_UPPER else w.capitalize() for w in x.upper().split())
+    return x
+KEEP_UPPER = {"UPS", "FedEx".upper(), "ATA", "USA", "US", "DHL", "ABX", "PSA", "ATI", "DOD", "II"}
+
+def ntsb_from_mdb(zip_id):
+    """Official NTSB database. avall.zip = 2008-today, Pre2008.zip = 1982-2007. Needs mdbtools."""
+    folder = f"/tmp/ntsb_{zip_id}"
+    zipfile.ZipFile(io.BytesIO(get(f"https://data.ntsb.gov/avdata/FileDirectory/DownloadFile?fileID={zip_id}.zip", 900))).extractall(folder)
+    mdb = next(os.path.join(folder, f) for f in os.listdir(folder) if f.lower().endswith(".mdb"))
     def table(name):
-        out = subprocess.run(["mdb-export", "-D", "%Y-%m-%d", "/tmp/ntsb/avall.mdb", name], capture_output=True, text=True, check=True).stdout
+        out = subprocess.run(["mdb-export", "-D", "%Y-%m-%d", mdb, name], capture_output=True, text=True, check=True).stdout
         t = pd.read_csv(io.StringIO(out), dtype=str); t.columns = t.columns.str.lower(); return t
     ev, ac = table("events"), table("aircraft")
     print("events cols:", list(ev.columns)); print("aircraft cols:", list(ac.columns))
@@ -27,7 +39,8 @@ def ntsb_from_mdb():
             if n in t.columns: return t[n].fillna("").astype(str).str.strip()
         return pd.Series("", index=t.index)
     far = ac.groupby("ev_id")["far_part"].apply(lambda s: ",".join(s.dropna().astype(str)))
-    ac["oper"] = col(ac, "oper_name", "oper_dba", "operator")
+    name, dba = col(ac, "oper_name").map(nice_name), col(ac, "oper_dba").map(nice_name)
+    ac["oper"] = name.where(~((dba != "") & (dba.str.lower() != name.str.lower())), name + " (as " + dba + ")").where(name != "", dba)
     ac["plane"] = (col(ac, "acft_make") + " " + col(ac, "acft_model")).str.strip()
     oper = ac.groupby("ev_id")["oper"].apply(lambda s: " / ".join(x for x in dict.fromkeys(s) if x))
     plane = ac.groupby("ev_id")["plane"].apply(lambda s: " / ".join(x for x in dict.fromkeys(s) if x))
@@ -71,10 +84,17 @@ def ntsb_from_csv(path):
 def build_ntsb():
     hist = ntsb_from_csv(os.path.join(DATA, "ntsb_history.csv"))
     try:
-        new = ntsb_from_mdb()
+        new = ntsb_from_mdb("avall")
+        print("NTSB: official 2008+ database loaded, rows", len(new))
         cut = new["date"].min()
-        df = pd.concat([hist[hist["date"] < cut], new])
-        print("NTSB: official database loaded, rows", len(new))
+        try:
+            old = ntsb_from_mdb("Pre2008")
+            print("NTSB: official pre-2008 database loaded, rows", len(old))
+            old = old[old["date"] < cut]
+        except Exception as e:
+            print("Pre2008 failed, using history file:", e, file=sys.stderr)
+            old = hist[hist["date"] < cut]
+        df = pd.concat([old, new])
     except Exception as e:  # keep the site working if NTSB is down
         print("NTSB download failed, using history file only:", e, file=sys.stderr)
         df = hist
@@ -87,6 +107,12 @@ def build_ntsb():
         "airline_accidents": acc[acc["airline"]].groupby("year").size(),
         "airline_deaths": acc[acc["airline"]].groupby("year")["fatal"].sum(),
     }).fillna(0).astype(int).reset_index()
+    dep = us_departures()
+    yearly["us_departures"] = yearly["year"].map(dep)
+    yearly["departures_estimated"] = yearly["us_departures"].isna()
+    yearly["us_departures"] = yearly["us_departures"].ffill()
+    yearly["airline_accidents_per_m_flights"] = (yearly["airline_accidents"] / yearly["us_departures"] * 1e6).round(2)
+    yearly["airline_deaths_per_m_flights"] = (yearly["airline_deaths"] / yearly["us_departures"] * 1e6).round(2)
     al = df[df["airline"]]
     monthly = al.groupby(al["date"].dt.strftime("%Y-%m")).size().rename("airline_events").reset_index().rename(columns={"date": "month"})
     ev = acc[acc["airline"]].sort_values("date", ascending=False)
@@ -94,6 +120,19 @@ def build_ntsb():
                "operator": r.operator, "aircraft": r.aircraft, "deaths": int(r.fatal), "cause": r.cause}
               for r in ev.itertuples()]
     return yearly, monthly, df["date"].max().strftime("%Y-%m-%d"), events
+
+# ---------- 1b. US airline flights per year (World Bank / ICAO) for rates ----------
+FALLBACK_DEP = {1996: 8031800, 1997: 7942900, 1998: 7824400, 1999: 8511400, 2000: 8820878, 2001: 8535240, 2002: 8038761,
+    2003: 7789108, 2004: 9566226, 2005: 9969599, 2006: 9738983, 2007: 9815504, 2008: 9054478, 2009: 9182363, 2010: 10095197,
+    2011: 10057768, 2012: 9864360, 2013: 9745498, 2014: 9556324, 2015: 9498668, 2016: 9640591, 2017: 9639096, 2018: 9880509,
+    2019: 10099031, 2020: 6175504, 2021: 8005775, 2022: 8843778, 2023: 9267193}
+def us_departures():
+    try:
+        rows = json.loads(get("https://api.worldbank.org/v2/country/USA/indicator/IS.AIR.DPRT?format=json&per_page=100"))[1]
+        dep = {int(r["date"]): r["value"] for r in rows if r["value"]}
+        return {**FALLBACK_DEP, **dep}
+    except Exception as e:
+        print("World Bank failed, using saved departures:", e, file=sys.stderr); return FALLBACK_DEP
 
 # ---------- 2. Public attention (Wikipedia page views, since mid-2015) ----------
 def build_attention():

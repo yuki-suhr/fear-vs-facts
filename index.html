@@ -21,6 +21,7 @@
  dialog{max-width:640px;width:92%;border:none;border-radius:12px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.25)} dialog::backdrop{background:rgba(0,0,0,.4)}
  dialog .x{float:right;border:none;background:none;font-size:1.2rem;cursor:pointer} .kv td{text-align:left;padding:4px 10px 4px 0;border:none;vertical-align:top} .kv td:first-child{color:var(--muted);white-space:nowrap}
  .links a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border-radius:16px;background:var(--card);text-decoration:none}
+ .findings{background:#f4f8fe;border-radius:10px;padding:4px 20px 8px} .findings li{margin:6px 0}
  .note{background:#fff7ef;border-left:4px solid var(--orange);padding:10px 14px;border-radius:6px}
 </style>
 </head>
@@ -30,6 +31,7 @@
 <div class="toggle"><button id="bUS" class="on" onclick="view('us')">🇺🇸 US only</button><button id="bW" onclick="view('world')">🌍 Worldwide</button></div>
 <div id="us">
 <div class="tiles" id="tiles"></div>
+<div class="findings"><h3>🔑 Key findings</h3><ul id="findings"></ul></div>
 
 <h2>1. All US aviation accidents per year</h2>
 <p class="sub">Every civil aircraft (airlines, private planes, helicopters). Source: NTSB.</p>
@@ -45,7 +47,12 @@
 <p class="sub">Click a row for details: airline, exact time, deaths, NTSB files, news.</p>
 <div id="fatalList"></div>
 
-<h2>3. Attention vs. reality</h2>
+<h2>3. Risk per flight: US airline accidents per million flights</h2>
+<p class="sub">Counts can mislead because flying grows. This divides airline accidents by US airline departures (World Bank / ICAO). Most airline "accidents" are injuries like severe turbulence, not crashes.</p>
+<div class="chart"><canvas id="c4"></canvas></div>
+<details><summary>Show the numbers</summary><div id="t4"></div></details>
+
+<h2>4. Attention vs. reality</h2>
 <p class="sub">Orange: monthly views of Wikipedia's airline-accident list (public attention). Blue: US airline accidents + incidents reported to NTSB that month.</p>
 <div class="chart"><canvas id="c3a"></canvas></div>
 <div class="chart" style="height:220px"><canvas id="c3b"></canvas></div>
@@ -61,6 +68,9 @@
 <div class="chart"><canvas id="w2"></canvas></div>
 <details><summary>Show the numbers</summary><div id="wt"></div></details>
 </div>
+
+<h2>✈️ From the cabin: O'Hare, summer 2026</h2>
+<p class="note" style="border-color:var(--blue);background:#eef5fd">I worked as a flight attendant at Chicago O'Hare this summer, when several American Airlines jets blew tires on the ground (<a href="https://abc7chicago.com/post/emergency-response-seen-chicago-ohare-airport-live/19740311/">ABC7</a>). Every one made national news, and passengers asked me if flying was safe anymore. Events like these are usually NTSB "incidents", not accidents: no one is hurt and they rarely change the safety statistics. What changed was how much coverage they got after the DCA crash. That gap between what people feel and what the data says is why I built this.</p>
 
 <h2>Fact check: the DCA midair collision (Jan 29, 2025)</h2>
 <p class="note">Right after the crash, President Trump blamed FAA diversity (DEI) hiring <a href="https://www.axios.com/2025/01/30/trump-gop-american-airlines-crash-dei">without evidence</a>. The NTSB's final finding (Jan 27, 2026): the helicopter crew was qualified and rested; the probable cause included an FAA helicopter route placed too close to the runway approach and air traffic control failures. NTSB called it "100% preventable." <a href="https://www.cbsnews.com/news/ntsb-finds-series-systemic-failures-led-to-dc-midair-crash-reagan-airport/">CBS News</a></p>
@@ -80,6 +90,10 @@
 <p class="sub">Pulled weekly from US news (GDELT news index + Google News).</p>
 <ul class="news" id="news"></ul>
 
+<h2>👋 About me</h2>
+<p>I'm Yuki, a former flight attendant moving into data analytics. I built this end-to-end: Python data pipeline, SQL analysis, automated weekly updates, and this interactive site.</p>
+<div class="links"><a href="#" id="resume">📄 Resume</a> <a href="https://www.linkedin.com/" id="linkedin">💼 LinkedIn</a> <a href="https://github.com/yuki-suhr/fear-vs-facts">💻 Code on GitHub</a> <a href="https://github.com/yuki-suhr/fear-vs-facts/blob/main/data/sql_results.md">🧮 SQL analysis</a></div>
+
 <footer>Built by Yuki · Python, pandas, GitHub Actions, Chart.js · Data: <a href="https://data.ntsb.gov/avdata/">NTSB</a>, <a href="https://wikimedia.org/api/rest_v1/">Wikimedia</a>, <a href="https://www.gdeltproject.org/">GDELT</a> · Last updated: <span id="upd"></span><br>
 Note: recent months undercount because NTSB adds reports with a delay. Counts, not rates per flight.</footer>
 </main>
@@ -88,7 +102,7 @@ Note: recent months undercount because NTSB adds reports with a delay. Counts, n
 function view(v){us.hidden=v!=="us";world.hidden=v!=="world";bUS.classList.toggle("on",v==="us");bW.classList.toggle("on",v==="world")}
 const B="#257de0",O="#f47230",grid={color:"#eee"};
 Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.color="#666";
-const tbl=(rows,cols,labels)=>"<table><tr>"+labels.map(l=>`<th>${l}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td>${(r[c]??"").toLocaleString()}</td>`).join("")+"</tr>").join("")+"</table>";
+const tbl=(rows,cols,labels)=>"<table><tr>"+labels.map(l=>`<th>${l}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td>${c==="year"?r[c]:(r[c]??"").toLocaleString()}</td>`).join("")+"</tr>").join("")+"</table>";
 fetch("data/site_data.json").then(r=>r.json()).then(d=>{
   const thisYear=new Date().getFullYear(), y=d.yearly.filter(r=>r.year<thisYear), yrs=y.map(r=>r.year);
   const f=y[0], l=y[y.length-1], pct=(a,b)=>Math.round((b/a-1)*100);
@@ -100,7 +114,17 @@ fetch("data/site_data.json").then(r=>r.json()).then(d=>{
   ].map(([a,b])=>`<div class="tile"><b>${a}</b><span>${b}</span></div>`).join("");
   const opts={maintainAspectRatio:false,interaction:{mode:"index",intersect:false},scales:{y:{beginAtZero:true,grid},x:{grid:{display:false}}}};
   new Chart(c1,{type:"line",data:{labels:yrs,datasets:[{label:"All accidents",data:y.map(r=>r.all_accidents),borderColor:B,backgroundColor:B,borderWidth:2,pointRadius:2},{label:"Fatal accidents",data:y.map(r=>r.fatal_accidents),borderColor:O,backgroundColor:O,borderWidth:2,pointRadius:2}]},options:opts});
-  new Chart(c2,{type:"bar",data:{labels:yrs,datasets:[{label:"Deaths",data:y.map(r=>r.airline_deaths),backgroundColor:B,borderRadius:4}]},options:{...opts,onClick:(ev,els)=>{if(els.length)showYear(String(yrs[els[0].index]))},onHover:(ev,els)=>{ev.native.target.style.cursor=els.length?"pointer":"default"},plugins:{legend:{display:false}}}});
+  const EV=d.airline_events||[], who=yr=>EV.filter(e=>e.date.startsWith(yr)&&e.deaths>0).map(e=>`${e.operator||e.aircraft}: ${e.deaths}`);
+  new Chart(c2,{type:"bar",data:{labels:yrs,datasets:[{label:"Deaths",data:y.map(r=>r.airline_deaths),backgroundColor:B,borderRadius:4}]},options:{...opts,plugins:{legend:{display:false},tooltip:{callbacks:{afterBody:it=>who(String(it[0].label)).slice(0,6).concat(["Click for every accident"])}}},onClick:(ev,els)=>{if(els.length)showYear(String(yrs[els[0].index]))},onHover:(ev,els)=>{ev.native.target.style.cursor=els.length?"pointer":"default"}}});
+  new Chart(c4,{type:"line",data:{labels:yrs,datasets:[{label:"Airline accidents per million flights",data:y.map(r=>r.airline_accidents_per_m_flights),borderColor:B,backgroundColor:B,borderWidth:2,pointRadius:y.map(r=>r.departures_estimated?4:2),pointStyle:y.map(r=>r.departures_estimated?"rectRot":"circle")}]},options:{...opts,plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:it=>y[it.dataIndex].departures_estimated?"(flights estimated from latest year)":""}}}}});
+  t4.innerHTML=tbl(y,["year","us_departures","airline_accidents","airline_accidents_per_m_flights","airline_deaths_per_m_flights"],["Year","US airline flights","Airline accidents","Accidents / M flights","Deaths / M flights"]);
+  const atn=d.attention||[], base=atn.filter(r=>r.month<"2024-12").slice(-12), avg=base.reduce((s,r)=>s+r.views,0)/Math.max(base.length,1), peak=atn.reduce((m,r)=>r.views>m.views?r:m,{views:0});
+  const p2=y.find(r=>r.year==2024)||{}, z=y.filter(r=>r.airline_deaths==0).length;
+  findings.innerHTML=[
+    `<b>Flying keeps getting safer.</b> US aviation accidents fell ${-pct(f.all_accidents,l.all_accidents)}% and fatal ones ${-pct(f.fatal_accidents,l.fatal_accidents)}% from ${f.year} to ${l.year}. ${z} of ${y.length} years had zero US airline deaths.`,
+    `<b>${l.year}:</b> ${l.airline_deaths} US airline deaths${l.year==2025?" (DCA midair + UPS 2976)":""}${(()=>{const prev=y.filter(r=>r.year<l.year&&r.airline_deaths>=l.airline_deaths).pop();return l.airline_deaths>0&&prev?`, the most since ${prev.year}`:""})()}. Per million flights: ${l.airline_accidents_per_m_flights} airline accidents, vs ${p2.airline_accidents_per_m_flights} in 2024 and ${f.airline_accidents_per_m_flights} in ${f.year}.`,
+    `<b>Fear grew faster than risk.</b> Public attention to airline crashes peaked at ${(peak.views/avg).toFixed(1)}x normal (${peak.month}), while US airline accidents rose ${pct(p2.airline_accidents,l.airline_accidents)}% (${p2.airline_accidents} → ${l.airline_accidents}).`
+  ].map(t=>`<li>${t}</li>`).join("");
   t1.innerHTML=tbl(y,["year","all_accidents","fatal_accidents"],["Year","All accidents","Fatal"]);
   t2.innerHTML=tbl(y,["year","airline_accidents","airline_deaths"],["Year","Airline accidents","Airline deaths"]);
   const a=d.attention, months=a.map(r=>r.month), ev=Object.fromEntries(d.monthly.map(r=>[r.month,r.airline_events]));
