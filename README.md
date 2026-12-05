@@ -18,6 +18,15 @@ After the January 2025 DCA midair collision, air-safety news and public attentio
 ## Fact check: "DEI pilots" caused the DCA crash?
 No. The NTSB (Jan 2026) found the crew qualified and rested. Probable cause included an FAA helicopter route too close to the runway approach and air traffic control failures.
 
+## Global mysteries (outside NTSB's US data)
+| Year | Flight | Deaths | Status |
+|---|---|---|---|
+| 2014 | Malaysia MH370 | 239 | Never found (latest search ended Mar 2026) |
+| 2014 | Malaysia MH17 | 298 | Shot down (Russian Buk missile) |
+| 2016 | EgyptAir 804 | 66 | Cause disputed: fire vs bomb |
+| 2022 | China Eastern 5735 | 132 | No final report; fuel cut off in cruise |
+| 2025 | Air India 171 | 260 | Fuel switches cut off after takeoff; final report pending |
+
 ## How it works
 | Step | Tool |
 |---|---|
