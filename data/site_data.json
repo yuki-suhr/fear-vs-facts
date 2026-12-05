@@ -2340,6 +2340,367 @@
    "deaths_per_m_passengers": 0.07
   }
  ],
- "news": [],
- "updated": "2026-12-05 22:59 UTC"
+ "news": [
+  {
+   "date": "20261205",
+   "title": "Alaska charter flight crash kills 8 - DW.com",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE43eVR2Tk81bWNSMWk3WGItUHJ1WXdOZGZTekdROGwyY1FEbHZCcUN0RF9nc1BoYUpnUXVBVWV5NUJYcFB6dHhGSUNyd1FfLXBwSFRGbnQ1cTBXSjhUUVdUNllPVUlVQ21hT3lIbk5aU0pUbVo0QTMw0gF3QVVfeXFMUHVDTEc2U2U2cmhqV0VzYU4wdzFfcHVtTl9OanNXRVVZdWlMX241MVJCTUNTOWl0T3FSdWtXX0JsTF9mUXJDN0ZqVkNjb0ZLcEJhZVp0ZXFBbmxiQnh5RHJuX2RMbjFjTnNKd3FYN2w5Yk5USW1HS2s?oc=5",
+   "source": "DW.com"
+  },
+  {
+   "date": "20261205",
+   "title": "NTSB releases initial Grand Canyon plane crash report - AZ Family",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQX2RkV3N5bTVQVTRxX2xIelhpcVBaUEcwSnFqMXQ4YnhZNWNvSW15Q0xicFZ5UUI4NVhZdUp3Rjd0UFJlcjVhYUE5aWt2VU5jQXpjZXBJb0J3VU1qR29qbWtGalVCNS1Pc3lGdExoa0liRnIyVUVxeEFHYUNKdHFMUTYtUFN5NUZveXhXOWcyRGhlMVJMSGhqcXlBang?oc=5",
+   "source": "AZ Family"
+  },
+  {
+   "date": "20261205",
+   "title": "Wing Bird Aviation Says It Is 'Heartbroken' After Fatal Plane Crash Into Home in Kaufman County, Texas - Avi-Go",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA3Qm5fQlI5X0N3djhYNUtzY0RNbzlCUlNxU29SakY2VkM3QVBmTlRiR1JwVXhPdlYtSmRWeTM5MUYzdGlkWVloVnJ2cG9HaXFHUEhIUWJQMkJ4UjBnZDJLUTFlUl9pcHB2Ym05TTBmVkVQd1k?oc=5",
+   "source": "Avi-Go"
+  },
+  {
+   "date": "20261205",
+   "title": "NTSB: Learjet crew reported ice, turbulence before deadly Greenacres crash - The National News Desk",
+   "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxNSlRtb1lMbFdoNEx3M3p2NFAtSG14VldsNl9ScHNSM0NRYk1udGlRNlRBT2V1TlZGSWtRN19qTVl4Y29zR1JUdEJOOS10Y1JQMEwwdFdpdGk2MUEtUzVfaXBwUVJaUGlRVlF5UzhTOFVMWUIwWW91MGotQTFxSXU2dmtSOTlycG1jSDBqWGNKYktfOEo2NVZmQWQxemlvVldHdmxmd0Q5TnZ3X28zM0pfa1g4MEcwYWtHWHJNeks5TDhJc2hiRHFoTHNRTmxNR2Z2M3R5LVQtYUQ2SEZxaWxNYUFuaHQwOFVhU2haUWcwZUtZWUsza2NFRndnbWk1UFRQWlVJaFRtVkU4WHpMQU56dkZvM21McnI0Vmlsd19md0hQR2Z2NGdaekZnVmhXWmNyLU5wWm5aZHFaYlQtbVFuN3lLNWQ4Qk9HYTZTTldKSkFaeWp5bGZ3VVVmMHd6UXBia0ZkQmY1NGw4QWZoYmpOZzcyWFZpelU?oc=5",
+   "source": "The National News Desk"
+  },
+  {
+   "date": "20261205",
+   "title": "NTSB releases initial Grand Canyon plane crash report - NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWW5NMHdTT3lETFZSeFFBOVMzNWhhZ3F1SEFwTjN3c1dLM1ZaTTZQdS1BWlVZaVNCazNEQlo3aDFoM3BfbzdUeWJETlAyN1JZVHl2azJ5V0tOQVVQMjR3RzF4VEg5ODJHaHVyWWpCQmR0NkhOMlo2dUxXc0w4T29zZWxMYkpLMlg3NnNtX2tpYTlHYUVoQWxrSXprYWMwQ1RVNVR1bEtBR2VKcXpHblBIeXhzRkRlckR4?oc=5",
+   "source": "NewsBreak: Local News & Alerts"
+  },
+  {
+   "date": "20261205",
+   "title": "Crash with one injured outside fire station Houston TX - NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZkJiQWQxOGZGcm9ZMUFEU0hmTFlvT2pfUmtCRmF5T05SYjgwakhHTmRUbTF2Wi05Y3NEamhsNHNFNEFPYV85cGJrS2ZiaXJnZkpSeEJqcTZYRzQtS1phbTR1UW4zVFhYYnE1LWhPYW5sQkJvdzMzYXlzdlZ5TW9VTnVPNE9mb2FIZl9PZG1fUExTdGFRTGtkUlZHUWNubVNuakZMZzZWdmdKeUllakEwdVd3?oc=5",
+   "source": "NewsBreak: Local News & Alerts"
+  },
+  {
+   "date": "20261204",
+   "title": "Deadly LaGuardia Airport crash: Runway safety system 'did not alert,' NTSB says - ABC News - Breaking News, Latest News and Videos",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNSEdpQm8xTTBZbVpFREtESG5QZjB0UC1Pcno2ZEhSZVVWVk5RU2VkZUc3Z183OFY3cG03N0hMUzZwU1NLN0pCMEtJM05nb2lETWxPZ29BaWhvT3o5ZTlFZ1dndDRiMGRwX01FUGxRNTViQ1ppMlZxQVlfWEVaOVV2WU54cXlBajdfZXhqTmlobHUtUlE3SzlZdmFR0gGfAUFVX3lxTE1YQXhObjFNcjNybWQwTVotTWFIdEpuQVhScXZRRlc0cGNBODNzQWlHdkxnc0ZRZWZXbjNaeUo2SURQS0ZmTGdrcTJRMnVRSl9VRUlsMW85Unk1cUFndUU3akFvdVRkTGtjM1VBNkF6VXdkdk9VaUc0Ukt5b2Jfd1g1QnB2Nmd2S3FLYWdkTjdGaWw4ZG5SUXUxZEJnbU1vMA?oc=5",
+   "source": "ABC News - Breaking News, Latest News and Videos"
+  },
+  {
+   "date": "20261204",
+   "title": "Scurry, Texas crash: Small plane crashes into home, killing 2 on board; no one on ground injured, FAA says - ABC7 Bay Area",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSG9tUXBDUFNTdmxOUk5fbno4b2pVTHV5cjFKOTRnc0V6NnhjMHRNdDlvUTFKS2Vnck83R3Y3Z3pnQ1dYNUJfUk5MVW5xTGFvc3ZxTlNfU1haWVpKWkVudU91amZpVWlJZkRya1FUaXJQcFRFX081cEFOWGZ3RV9HcGwyRklHSVcwYmpwV2RvYTFvY211aVZES1ZZbE4xUGpWa3RBQ3QwWkJBdERnYkRoUzRzdFZqbTNxWXR6M1pmTdIBxAFBVV95cUxNdDlGa3F5M3IwQkZOWEdmclRWODRsdGh4ekNpM3RjVXlvSjJCZFlyeHlnNk9PdG5vaUJ5Ykk4ajgxZmhDcV9LTTQ1V3pEOWdZY2EzR29vLXEzVlVFUEJIYUV5NFltdjFxcWxtWGVqekp3VmIyZkhIV1ZvaTVsb0N5SDh6NHhKRXFDbkptZGx0RU92S2V6cU1DNGc1ejhHaWVWdHZFMmxDQThHTXU0WnllNnFuWGMwVkhWbVQ3aUFRMjFaQnUz?oc=5",
+   "source": "ABC7 Bay Area"
+  },
+  {
+   "date": "20261204",
+   "title": "Plane took off from Phoenix-area airport before deadly Grand Canyon crash, NTSB says - AZ Family",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMDBHNGZHMzZIUy1sdzh4MGN4c3RYRUtLWWVxbjFwSWk1U2NpS2Z5Unl6M09yM21qa1pXTzY5UE5EZWxhSXppMWd3WHVoM0hiQzFjYVRHMkNBcGhnVGh2bmZLRXU1aWgwYmNpMjZNUWZRUkpoQ3BZZGxtdjNPUDQxMkluUW1kNEozdTBuTGFwM0NUeFowYXd1ckE5VWczWmFNUXNVVUppdXU4Q2JMY29MLUpTTEpId9IBygFBVV95cUxPcU83RzVJVkl5SWp2ejMyN3RrdnVXcFZlV3hIUHFaTXRfWUFZRXlRdzZkQXJzU1J0SHdsd0czbFFxaDJuaGdSOE5VSWxQS0lNNzVDM0lVWTdrWUdUal95c2RFUFpORFBWMEVBVXRlTGVrNFhPSWNyektQek5GTDZDcFo2X2FfUGNYMDNEdDI5bDZIbWdCaWlKM0hnZG84eFI4aHF3TGprd0FGT3ZaT2VTcy03VmtCb3I3Qzh2eF9LZzFFU0FfMnRmYzdR?oc=5",
+   "source": "AZ Family"
+  },
+  {
+   "date": "20261204",
+   "title": "Former NTSB investigator says Kaufman County plane crash may have involved training exercise - cbs19.tv",
+   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNenVXckpQSDdTb3JRaDlnSUFwRUxYVUFRR0NnWHgwaWhzaE5oYVZmRG53S2lOb0tSSUhNMDhwZVRuQWg1dGZneHVXaDBOZVlUOVA0TW1GZVpsRTlqdzNNTmJtaDRFckhPajd6dHVVekR5OHh4SklKYko1WmM0YlhacTJ0Y3FOUjFPdkdaajVSbjhlWkhSal9DeExyRVVrMWJja19iM3g0cHZ4THpiU3dpXy1lV0NvbVBlb0tjN0V2OERXaUJkWUtSMWlBWlBIdjMzM19Jc01fY1pwaHNvV1JYaEt2VmtiRmdYamlTWWlaX2d6TzhJcm1KZjlzM2Q4Z3Z1?oc=5",
+   "source": "cbs19.tv"
+  },
+  {
+   "date": "20261204",
+   "title": "NTSB, FAA open investigation following plane crash in Upper Mount Bethel Twp. - WFMZ.com",
+   "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxPNl9hdFpya3hzZmFiU0Rtd1A0Zm0wQi11T0NXbWFuZ1pwYXhPTnpJTmlZTDA5cGFwNWpOczBGYldkZjhKQUtYMFRfWnEtdHRlNk1NWGRhLVhHRWk3RGY2alJ5Z0dtMnNSazcyRnhNbEdwOFhsT3JqRXp3NG5OQURQXzdSRUZveXlxNVlQNXdNZ1VrY1JfTkEtdnE4bHR4S2RlUHNFcy01MFNPUFZXTkFTdjBlQmIxaEpIdEp2SEJwUXpEcjE1LVkyODdUdmVCUTVvY0swLV9zNHBUMkFfMGxqenZPaEMwRU92azh2a2hrWGtvMDNKeV92WG1zT2E4VEdXdkQzdU8wUEx5MlgxVzNCWXctdXVCc0tuRUJCY2lRd3EyVEcyVFE?oc=5",
+   "source": "WFMZ.com"
+  },
+  {
+   "date": "20261204",
+   "title": "Midday Update: FAA report on helicopter crash, Highland games to end, & more - WTXL ABC 27",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONUhia0VidWFTOHNpa0s5cmh5MllkYVg2bUtXQzVjZy1JdGFkT2RkU0JRWk9XSTFiZ1JPdDdWSWRhaDQwb1A4aGxHb3RPQVZxX0NSTWRpckhIX1N0d0UtQnlSMlFTa2VkcWlzc1I3SGNSUzBpT0tFNlRRVWNDMzM0dFNUbmtLektWNjhUUXZFcTFfLXhNbGRZN2huY0pLZmk2ZTJEQllIdF94YzFs?oc=5",
+   "source": "WTXL ABC 27"
+  },
+  {
+   "date": "20261204",
+   "title": "A timeline of the deadly LaGuardia Airport collision - ABC News - Breaking News, Latest News and Videos",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcWFJOFA3Z2dvRFpfZ3RjdGdFNDBBaEpwUElrQlBOcnpmcGtyZU9rTmlOVk1HN3MwWDhuY09yVjBmeHRxbW5rWXFaY1pLZVpnMjVrdWlwM1ZRRXdLeHd4LTY3c1FsWXItUE1zdHM0SWR3MHFFc0JLMWNSQ3JIODRQYzNIRXZXbTYzVUxNSWxB0gGTAUFVX3lxTE5pSEJoeHpvckdicTFpVTBBTGd1bHJzV0JOenhQVWZJYTdMMUZ4eE55OC1XV0g4R2hxYzljU1R1dUFVVk5rUmlUS0o0U2JSb1JzdldNM19EaERuXzZoOWNTeGRsY2U4UWFNTGlFRF9KRFZSQU9CWXFZdFI4dkozNHZKSnh6aWMwWDNlakl4cFRPalN5UQ?oc=5",
+   "source": "ABC News - Breaking News, Latest News and Videos"
+  },
+  {
+   "date": "20261204",
+   "title": "Deadly Greenacres plane crash: NTSB recovers key wreckage as excavation continues - WPEC",
+   "url": "https://news.google.com/rss/articles/CBMirANBVV95cUxNMjVncDR6Nnc0WUtuRVZ3Yk1IaEFvejItRVN4SmRYZG9vZnFRTWVjUHhWWlBCSXFBQmpoTXhnVTM2QmFaeVhWUHlSUW1ac0JyM1I4Uzk2dUtZbUVvWGRNNXdqMnM1XzdNNjRZWDBNNkRBUklNUU1EaEZXWk5UVjdkdkk0NE4zMjlPYWxKa3pjZzNISmlvV2ptaEFKdkxTdzRkdWJhblJFVDhYRXppMTAzSC1tRUtxdmc1eUJ0bmRwbEh4cklUYjBubGVHdjBJdDhWYWtOX250elN4TnItVFdUQXd5X05CdXlXc3BVelUzS2NnREtEZGc2WXdIQnptOHRJWFljbGc3QUJjQnMzTnB2d05TMHRYMnhHTUlyU1Z5UFNISGQ1VlZmRGctWTBjMVE0QzQ2eEFNT2JNMGpFUzhockhBU2xKa3NWaFlvaXZJdWdtNGc0aUQyRXRTZ2tiaEtsYmpGNlNwS2NOSG4tY0FGUEVTOGpEUTBEZHBIOGtpWjdTV0xKMGwzeGRpYV9UNk9lYzJnS3cwWWNZaS0wdDVHX3hwWXlHSkNScHYwNA?oc=5",
+   "source": "WPEC"
+  },
+  {
+   "date": "20261204",
+   "title": "Skydiving plane crashes in Missouri, 11 passengers and pilot killed - ABC News - Breaking News, Latest News and Videos",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQ1VkcWxaZ1Q4SmpBM3Roa2xfQ0k4YzluSjBGUXdmQ0NGY2RWX3Q3R1FYWXBOUkdQdHR1MEVYRGJCV3QxeTFrTV85WG9IVE5ZaGxkMHVpcy1tMVFsNjhKSXZYZFVQZXlvcGhCaHg0TmxTcmVkN2UzQV9CS0ZoMzNYYmV5STJoLVpjdnlKMzZnaEpsbjFqamhr0gGcAUFVX3lxTE9LUGx2NTk2OUIzUFlFVHUyU3ppUndVbkthY0YtaV9yeWNVZ0g4cjg1YlRHLW9LOEhWa2lxWk02ZUxGdE0tNzdaSThGNndQUWpYaG1CUzFsbUg1blVVekdEek1nazVrcGtOcGNvaWlUNExja1F2SndLdzZVdTB3U3Y4MW1HMTRQaW1LWE1aT2dxSWNaWURDY3BGMTBXcw?oc=5",
+   "source": "ABC News - Breaking News, Latest News and Videos"
+  },
+  {
+   "date": "20261204",
+   "title": "Pilot killed in plane crash near Bethel identified - KTVF Fairbanks",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPU0xKNERHeE1OUkFySU52ZWV2c3BVcmlxYnlGMnFRSDgxY0w0MVNvYkRoY01CTEV3T1JkYzh6bF9QZ0VhMXhMRm1JcWY5c1NXQkUwcTBrdEJKTlNPbnJNS29TSllXMDl4Rkh3ZG1KZzIzZDVtNk96ajdJbHpaWG0xdU51cHRlcFQyZGl1cHJCVEtnVWV2QnlGbGxLc2lzZml5TVE?oc=5",
+   "source": "KTVF Fairbanks"
+  },
+  {
+   "date": "20261204",
+   "title": "Pilot killed in plane crash near Bethel identified - Alaska's News Source",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNDJwU3RCUEgyWldZOHVUSlhJdDg3TVc1MnoxQXlQMmNuR0d0SXU4SXFyN1dVdk9jZVlLU1ZuQVFhbWFKTXpTQmd0UFZZYmRnamhYQk1JTldGTWY5RUdyaHhRYkNSMGRyTXZHY0F3MVo4WkgxRjdHd2RzVlptazhzZFBPX0RFZ3VOS3dHUEdkS3VnZDRMczRraVN4RmN6MjFs?oc=5",
+   "source": "Alaska's News Source"
+  },
+  {
+   "date": "20261204",
+   "title": "3 dead in plane crash northwest of Flagstaff - azcentral.com and The Arizona Republic",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQY2Exekc4bURKMFVrYlFrZ3hEaVZTSTJmNVNUc0ZfYndrWU9CVmpCTnJDUDVXRUhuOFRSTHFFa0xOVTVkS0h4QkxzdUdUdEsyeVJZQVJ2QlRya055a2lraDEzdVNOX1pjc3diOXhSaFM0d1lRaG91MkMzYWhRRkxYeC1EZ2ptbFBMSmpZbUZhZkV5Ylp3MlB3RmdOOWRnbUFuT1huV0FxazBVUEFfNzhEenBTV0FUcjdDckxtdG5TNm10QVFFOGc?oc=5",
+   "source": "azcentral.com and The Arizona Republic"
+  },
+  {
+   "date": "20261204",
+   "title": "NTSB investigates small plane crash into Texas home - Modern Ghana",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4yaHZFWmZIZWEtTl9DZDduSURoWktENjlpWnM5OWpYN2NpdXNCektpLTgtLTV6WGNlMzc1WUlhUk43NE9RSlpoTzROcU1zVzNvaWtzT3pwM3dyMHhSakZr0gFcQVVfeXFMTmQ0R0V2ZE01WmdLWTZkNHZ5ZFk2LUg1NHA1TDBBM25BVUM4ZjM4VkFfM1lHNkhOWVNOZEVoY1BpR0Z0WEFlYWRsYjVMQW9wVngtNTNxWE9jN2xQVnM?oc=5",
+   "source": "Modern Ghana"
+  },
+  {
+   "date": "20261204",
+   "title": "Piper PA-28-180 Cherokee Crashes Near Valle, Arizona, Killing Three - Avi-Go",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB0R0dMTHBoZm4zeTE4WUtnWEN5Y3lObl95dnRQdmMxWGt0eTQyUnkzaURJTmFHcEZCS3A4azhvMDJTYkZ1YmxXWG9UZzBGZGhkYUVxQXNVT0hZZko3SS1BUVZMTTNHMkVQZGwySVhveFRTS1E?oc=5",
+   "source": "Avi-Go"
+  },
+  {
+   "date": "20261204",
+   "title": "NTSB recovers cockpit voice recorder from Learjet Florida crash - WBMA",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaVhoM3B3aHlXTkdZd0p2ZWF6dEhxQ05WVVpFSkVFVENoZ3ZWX0JWbUoyZ2dzRmxScERXdVZhZXowbkVKLTJWV0U2ZHlVdi1GemV1YU1aYTZQbXU3SVBUektSMEl6dFNyX0dYd0pWdWsta2x0S2dlYzFTUVhFWUFwRjd3dzJVdV9memZUWjQ2bmJSV0hwMklLOXI3aDhqbGdWYUVaaWsxSTY1ckpMTGNXYU5DQ3VUT2w5UmZPTzhR?oc=5",
+   "source": "WBMA"
+  },
+  {
+   "date": "20261204",
+   "title": "No survivors in plane crash northwest of Flagstaff - AOL.com",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWXBkaWtiMlNPRHVmRUdENTBJa1RERVJ1NFd3NGNFaVZMN0psa3VGTlExbFR4dlpVUWN2YVlZd0NTVEJ4alVwSHpGTG9NNWRfMEVubFhrVU1pczZkLU40LWRrald5ZEdXUnpUd3pUOF8wRFBiYnYyMUlyRnBIRHFOaUkyYmk?oc=5",
+   "source": "AOL.com"
+  },
+  {
+   "date": "20261204",
+   "title": "FAA report on helicopter crash, Highland games to end, & more \u2014 Midday Update - cedarnews.net",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPQVBZSFJqbHNLTkJoaUMtUFdqRmxnOElvcmF3Y3UxMWpjWGwwSTRfOEZFT2tOdEc3ajVqWUs0SktOT0x1cWpqZVgwM0JSajM5ajZ5V09ya2RPT3Ayd0Vkcjd5QTdyN2N6YXpPVTU1aGx0TGlXVDBZYldCMkQ0ZF9fS2VhcUljVi00NHJkQ05sWmg?oc=5",
+   "source": "cedarnews.net"
+  },
+  {
+   "date": "20261204",
+   "title": "Midday Update: FAA report on helicopter crash, Highland games to end - NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNM0JOOWJCcUpuVWtVSFZmVVJJVlBjWWE4VWRjS0dzNjIxSFRpeVBGeFRzanlJV3RQYm9DdGlqLXgyZ2FJSFNiWWdySGUyMzhtcG1XNkVjeFc4S3Y3NHhOSDZzR2VtZlM5UDFHelY5V241MXl6bWQzYmNqbml1ZDU1ejloQkFZR3pId2lvUzljQV84eVd2d0RoVkpRNno1RkVUNFRSVGdlTEhmVjlscU9iNF9QTmFZZks0cE9wb0JrV2V4MlJFLWpHQVdR?oc=5",
+   "source": "NewsBreak: Local News & Alerts"
+  },
+  {
+   "date": "20261204",
+   "title": "Texas Plane Crash: Baron Hits Scurry Home, Two Dead - Aviation Nepal",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE10WmI3RjZlWHlRQjhrX2x6OGhfNDhNQXNhYTJ1Zm0zTXMzQzZnM19ha0RpNldLUGp1WF9OMXNPOF9POG1zRnZxWXhwYndSZGZYZWNVRHNoQ0t1dTgtcHNSZw?oc=5",
+   "source": "Aviation Nepal"
+  },
+  {
+   "date": "20261203",
+   "title": "FAA: Helicopter hit trees before fatal crash in Jefferson County - Tallahassee Democrat",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQcTZURkk2WHFHU0s3UVlHWXBSTmNWSkFWRWRKRTJCY1dkOWlGNVk4VVhCd3FKcmZQVGd0V1dwaUZjcVFPWFBoVXZtSk0tVm5mY1pxNzVNaTBRek11WWxERVJhY2FUNEZ6cXowT0gxdDhpVGtHYWNTQ0RhbnR4dVJxd3NPZ0toUndycFNGMzV2bS1IS05kQVBhNE51Zk5lc0Y1cVN3TWMtVHgwUEhYLXJJRDVfbjVtTjIybll5azlWTnVRWS1hX19xZ1AzY0E?oc=5",
+   "source": "Tallahassee Democrat"
+  },
+  {
+   "date": "20261203",
+   "title": "NTSB investigates deadly instructional plane crash near Scurry - NBC 5 Dallas-Fort Worth",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVXprTUdGMEU2T2hWbzB1VnhKeHhmQkdfRFVTclA2dklNVzNNSThmTDhLTGxEeUxjWUFod2liMmlVR1duSHh3bTNIbUR6WDdHcFBxN2RUOFFtRWdtb3N5emFqdlpwT1JiQno4enZraXp2UU92bFJTYWtEbXVzZnRvc01fWnZzZkVMNGpaazJ0bHFZQmVnQlN6U1VfcXl1U05SSFNRc0NuTWpiZDhNLU5ROdIBuAFBVV95cUxPVXlMbEtRWWtmM2lYcm9HZHcxUW5TNnYwUDJveEExV25QVkRLdWE5eDR3TW4tajc1V2Ywa0xKdWJrdncxT3o4VkhBbVUzVXg3WWJvRnIwU2w5cGJ1STl3T3k4YlhpeEhvSzFwRVpoQ3dYMFlJaWpVN2dFdkZVTEprMWNoRVJrTU4wMjEwckoyLUhET3I2MlpnaU11WmJTUmY5Z0N3MzB6blVwTXhpYUJQSkZLRmFiR1lV?oc=5",
+   "source": "NBC 5 Dallas-Fort Worth"
+  },
+  {
+   "date": "20261203",
+   "title": "Two Killed in Texas Beechcraft Baron Accident - AVweb",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQM2J2eFZnOWFMUUN4YXZoV2dVN2Jud3NoZjdfd3hYOTlqb21TNUFUdm1VNXJ6cXdyUDlhLXFkdndDOHBmWjJ6T1Y5MUhhMVN2NjdaOGpwQWhrYlBuVkhoaHlYNlZPWFgwenczUlZIMlVjMk1ObWNlZlNBYzhuYl9Qb0ppanRIalB4T3p2aFJtMVRkOGgx?oc=5",
+   "source": "AVweb"
+  },
+  {
+   "date": "20261203",
+   "title": "NTSB launches investigation into Jefferson County helicopter crash that killed 2 people - wtwcfox",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOejkta1RQQmxta1NlSGRYM19qZGRnaEU2NE15UHNRWVZwMWlmRlZNdGpwU0Z0RjFOOFB4VGN4QTBEQ0FseU1DVG1fMmd6clFtQi0wbi1HVkNUZVFTUEVVXzRHeFRjeXp6X0RLV2VOQWxIZ2JjWnNHbjBzaHFVaFotOGpndE9mQ2hEYVN0djV3MjZuUXJJQzdhcEV1LUNHbWdRRE93NHcyRzQ2VnNvYWlKNUhNTG5CUQ?oc=5",
+   "source": "wtwcfox"
+  },
+  {
+   "date": "20261203",
+   "title": "Boaters near Horn Island asked to watch for crash debris - WAPT",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPelF3VTgzTlNKR2tDVFp5SjZ2R0hFVVJzcGYzRVlqTXVaSFNsT3VOWVcyQzJDS3NINE51eVZ5SGYxR29iOWNPLTZOTjFRS2J0WlVUdDd3RjFHbGw0VTVTaVlwMVRpVTh3dUtWUHphdkNfSEtaVzR2MHlXRTFkYk1mcG1QX21fTVQ2dW5Z?oc=5",
+   "source": "WAPT"
+  },
+  {
+   "date": "20261203",
+   "title": "Texas plane crash kills 2 after aircraft strikes home near Dallas - USA Today",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQOWh5cm9sek9CRVZsLXgtWnkzVHJ2aE5ET2Y0ZFY0U3d2WjJIWXVWaVBSS3V1NEdFLUx0aEVXYWNzODJPSXpQS1R3aGNFdENJckF3RWJPUTZJanJFc2xwdmZtYXZfRUdQdFYtVTF6REZtUGs1cUdKaDdsWlZHTUpSanM0MVNVdmJtNUlhdm93X2hKb0pJcDJDS2pyV2xNZUsyZWlOQTREdi0yd0dTNGhmZ1ZFa1ZsT25uV1AzZ2ZaTmdxcVB3cDY5NE9DRlQxQQ?oc=5",
+   "source": "USA Today"
+  },
+  {
+   "date": "20261203",
+   "title": "Plane Crashes into Home in Texas, Cause of Crash Under Investigation - People.com",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPOFlqbjVuMGFudXBHbU5JRVozNEw1djZVdEtFSzdpY0tlVW5HTnpubW5TSlBDSjFyQmVCXzNiMGVmNXI0azRwZWFJTm9yRE5xcWQwT19MV2RGQk13THZfSEZXWkp0Y19pQ3kwZ2FwMFpabEZqQ0FIeHp2VVc5SnF0ejZQcXZWaFE5VnVFUTZTTlJNRTdxY2I3akRxbw?oc=5",
+   "source": "People.com"
+  },
+  {
+   "date": "20261203",
+   "title": "2 killed in Kaufman County plane crash; family escapes burning home - NBC 5 Dallas-Fort Worth",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWDJIVFRneHpIWXhxbk9lb0VHMjJmbGdaelRQUEM3WVNYRTlCaUx6TlVyN2V1LWtQQWZvRWlsaFJiY2swclNzVjZnREh1TURDMkZfQVJrQTJ6YTRuYTBiMHNjTU5RSGFxVGV1dHNZSjRNaWlqbDRNejIwOGNiOUZZN05vUGltMFliN0Y4LXhlV0FrellkdkpIOEwyVGpVdnB5dEFHeGN1UEl1eWlobXfSAbYBQVVfeXFMUDNEX2cybHIzbU4wRVA3a0dXS2tJblVsb0FhNmVSVEUtYnJBaTJGMFJtelcyVERSSHNPb3lGUVhzaDBndThGU2JVUlhMSG9NMjV2Qms5aTNKNVM4TmN4M21wa2J2TEppS2dWTG9SRDNTRFVxT1VvUG9iUDQ5YWxCUk1uS3hFdDJ4cXV4c3g1aTdmSDZHaE51LWtMeElEdTR3czNtdUs0Unl4QVVYdlhaU1RteWFBT2c?oc=5",
+   "source": "NBC 5 Dallas-Fort Worth"
+  },
+  {
+   "date": "20261203",
+   "title": "Did Learjet break apart midair? NTSB finds critical pieces miles from crash site - KEYE",
+   "url": "https://news.google.com/rss/articles/CBMingNBVV95cUxOb2RDZlg4STVTSlpuVS15SEJkbzYwZGctWnE0aWtzWDFiTnJzNEdGUmNDMEtlZFV2QktZWDkzejRLX2N0akpYSDRaeHNGNWFVRThSajgwTC1NaDJraUFZV29zR0ROdGc1cTd4ZHVBZnM2c25DODQ2YlhTVlpXdUc4M3o2NXVKaVlaSHhKeWRudXZBUkdFczF5RjdVa2VVeWQ0ZlhkY0xmM2RZWngxQ2dPVF9vNlQ0TFRWUU5GZlRMMmtOcVY2VlQ1Y2JLLVhudmlZT3VEYW8yY3U0dHNUMndDYjcyRi12ZUktQlJrVGRUZlpuOHJ2NGJNcUVzRDN0SnhFUkVNelhmN0NvTEJHODE1aTY0Y2dONDBhcGl0QXhxOGQwVGtyZE5zUDN1Y1B1SkNfb0I1LTY2WTE2VXpQSmhSeGVOUlBsY3Y5WXBid05vOGxQcWJBbDViOEZlendzbHh2eTg4MXN3dmdFd3hmV2JxYUNpUnlxMTNOOUZ5U2xHT1REcUx6enptcjVnbVNTcjhNay13bFNQN0pGTmdYNlE?oc=5",
+   "source": "KEYE"
+  },
+  {
+   "date": "20261203",
+   "title": "Small plane crashes into Kaufman County home, killing 2 onboard, FAA says - Dallas News",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTWt1ZjRJY3VETXFseXRmb2s3VFdlNGJSY2hnOEI3SWZ3d2oyOGY1NkhJenhrMkFMVTdSYVhiandfbVN1bEEyMGh6UUFDb0dhQ19TcDNrYUlQYlN0bWQ5ajNMWS1HOU1IcUtuYUIzNTBmclRuVFBsQzJNN044MEpQRFctbHU3aEtReFRPTUhOdXRPRnp4bjBCSA?oc=5",
+   "source": "Dallas News"
+  },
+  {
+   "date": "20261203",
+   "title": "NTSB investigating small plane crash in Northampton County field - The Morning Call",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQYy1NMUdvZFlxbnNkX0RpeG9kR0U0TUdkTmJhM2xiUmd2OVZzX2EyVk14cG5tc1VZa2Y5NldFY2xfS2YzQ3dseFdic215ZHgzT1A4UXVuQS1ueV95OFpZVERhYlJ1anIyUEtSQ01Teko3bFZCWXJFYkZwUHE1dllmNk5wMkU0MWFYSDRr?oc=5",
+   "source": "The Morning Call"
+  },
+  {
+   "date": "20261203",
+   "title": "NEW DETAILS: FAA says helicopter slammed into trees shortly after takeoff, killing two - wtwcfox",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPeEZONmNJNDNfM1pHeC1LTHhiQktoZElDcjJUcDloblItbEtwb1RhUUo1VUtvUVA5VTVOc2ZmODU0ZXh5ZVBneTZ1cWplc3ZQVGx4d2ZXZnJoR3BBOU82a0hvam1KZXhuNzlOVzZZWWozSnJIZjIxT3ZTVnZYcE95YUQyTUVDSWlFTXFnTnpTWE5TZEFUUFlwWlRIdkNydGpTcDU3S0N6R2RoYXBCblFsMFRB?oc=5",
+   "source": "wtwcfox"
+  },
+  {
+   "date": "20261203",
+   "title": "NTSB says excavation at Greenacres Learjet crash site is ongoing; engine section found - WPEC",
+   "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQZWJtaE1nRkRJTUFHdklPMTJKMmU0ZlhEdEtLS1lXQWc1T1RQWndPQnRUQzh3LWQxLUpDSTh5cWtsWTlFbEE5dDVHaXBCemE3Mm1rNzdYbFk2QWRmTE1QZWExa1VCQjVqSWFXQ1R6NkQ5Ym1Dano1SFhpbkdzTVZzTDY0Z0U3SkpBcXJBZnNXYTQ3cEVqM1pfc2xZNmJSN3FfMlhJVS14Q0kxVGF2UnNVQVJ4NE1jNlI2RWozS1QzRTRfY1RpZzRfeUZ5d0lULWMyUE9ZUWQ0QWVuVTlOYTNhdkZwQ1cyQzJkWE5adGRSM2VkMXZRdVZoX3I3UV8wSFJjV0pLdk53ZG13YW1zb21CTHYzVUxhZGoxcXc?oc=5",
+   "source": "WPEC"
+  },
+  {
+   "date": "20261203",
+   "title": "NTSB: Learjet crew reported ice, turbulence before deadly Greenacres crash - WPEC",
+   "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxOWFRZTlBGWF9kU2JCSWhfY2JYMU5EVlJXSXJwdUhHRnlfVHlJbGVhMDNmR2Mtam56eTFzZll1dDhZN1IxckVOY0RSVnVjT2tvLU5FSUZzMXNUZl8tTEdCMEJYN0dqeGJuR05Ub1RYMUdqdzdjS1BqS0VXV2htLS1BSXFvZGRnU1M5UFU2ckpncVZEYTBYYXYyaWphbWdLYi1lQkkxUVpqa2RTQkpENzVyWV93dk9ZZDd0VXhteTVPTnVrV0xYMXR1ei1zV2JMMWRpRnVyNzBFN2RRZHpZWUhpbkI4Q1RkM2RxT2ozc09vb1daeHlVd3JCMUVvaGFKc0VUWldTNEItbFdBUWZYc1NTQWM5MlNMTzV3YXAzem1MY1Y3eG9ZbU9fTmdNQkFlemhvRVZvODRkS3lkNEZJVjYzcktWLVN4Q3k2cFlQZ0ROaUxEVm52a09TUWlPQ1J4bHFyZ25WSnJQUWlzaHlP?oc=5",
+   "source": "WPEC"
+  },
+  {
+   "date": "20261203",
+   "title": "Plane crashes into Texas home, sparking massive blaze and emergency response - New York Post",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNOVI0cWVSb3ZNcTcyT0FjaVhWYkxqeWpTckI5Z2tjTkt3QzFsSU5oMUpCWS00N0FyeG9jM2pSdW9mX0oxdzdmbFc4SVhRSWxWNzlQM0pXU25QeFIycTg4ZDlzRjhhNG1XTUpGUGtHbi15Ni1paWdRRG5TQkFwOG1rQ3lGWXE2WlFyTlhYTjVDNWxERmlUek5mVkZvREU4MElDS1dFcUV1ZFBnemdrRjh5aTd3?oc=5",
+   "source": "New York Post"
+  },
+  {
+   "date": "20261203",
+   "title": "NTSB to brief on deadly Greenacres jet crash as 600 residents remain displaced - KEYE",
+   "url": "https://news.google.com/rss/articles/CBMisANBVV95cUxPa1Q1TDduZERaVzVibTEzMGRnc2lpdGxpUG96MUw5eVVGNjZycHdNSVdQZ2hMU3JBQ0ZXTkQyZzlXXzFtWmdVQ29VMV9DaWtBa3lSdVZ3WXV1bUpOOGo5WVUyVFF3UC11a1RsQXRGM3JzWXlVTC1Yb2JOMUZ4VTRJWENOQ3FNVEhSVG0xalAyTkpEaXppYmV1ODRjYXk0TG5XbXhjMmxGZ0tRWExFd3psRWs4T2ViWVNGWVQ3VlF0cDhwYjYwd3NJNlBZRlRqQjhQcjd2UFJHb1dDY1JsOWxFR1VITklpdS0zSmRZQUJyZ3pVd1BwbFd5VFMwOXpjNjdrdEpBaW9sVElBZTdMTFRVb1VVSHhqcTdndkpsNFBXTTZHTVUzeU1DZjg2VmpOdXFxSlF1WE1xTWxQMmFOVjBiRmY3eUJmWUw4dUs0LXdRNGJPbU9pem9mbkpCRmtVcU1mLUtVOEtjY0pvQ0VfZjBNcUd0T0piV20zXzdkY0R1UlU0WjZ1QjFVZ0FReGl5UkhtbFM1NExYQm1WTlpVMUQwZG5WRFdYaWphSnd6dHU2RkM?oc=5",
+   "source": "KEYE"
+  },
+  {
+   "date": "20261203",
+   "title": "Former fighter pilot breaks down NTSB updates in deadly Learjet crash - KEYE",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPcnhrazViclNxN3hSZkd4RWZhXzdERE5GUFBydHpXZDA4a0JDMUFMa1pFby1lOUV2QUlnTnpWcjdCN3F0WlFJNmZGUnA2STlUZXNKYTl1LTNFQnNlU0tENVZ6MjZ1SldmN2lBcnJfOU9mR1g5d3lLWF9PbWdLTTVnOGtnLU1LVFhTQ2RJalBQVERtSXpvRXp3WHlWbmh5d1RwUkppNmg0UmVCRGVJclB6dUUzcXR3ekxkTW45dmV5VS1oQQ?oc=5",
+   "source": "KEYE"
+  },
+  {
+   "date": "20261203",
+   "title": "Pentagon delays DC helicopter flights amid FAA safety standoff - Washington Examiner",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNc3FoQU02LUE2cXNwdDFGeFJMMzRjU21kaVNLT1pqZmlnQ0Y1RmRxM1plYVFJd0JncDdEU2dUaWEyM1FEb01nY1NZZ0pGZHdEaE8ydERBU2JFeDJyUEY4TkY1TlBWWjllMVdVOFNCcV9BbHBUSGdTdEFvM2tqeWNCNWVJT1o3bUVyM3lMS2tjc0NmUUpCdm1DSkk2WnROb0tw?oc=5",
+   "source": "Washington Examiner"
+  },
+  {
+   "date": "20261203",
+   "title": "NTSB finishes on-scene work at Florida Learjet crash site; impact-site excavation continue - KATU",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQX2ozMjNSWVNTcTVvcE5BM0ltbFFleUVvODUxNVRpcWFrV2pyaEhpdmJHVjk1Y0RqNE9JMHVfSkNWNEdkbHVXTThVNnpTVXpQRUNIQXNaYVFDdzBhaU9faUVPSGItRjE1LTllNHVqWmtURW5TQUtlNXFJbmI0ZHJfQl9YSGdGLVZYUklGVXV6WW83b1ctZ3NoaTBRTFJrdkVSd2loRzZvVG5QYnZ1OTdraUc2WXJYbVFGT1hxX3R1NzRyQ0VQNDEzUGFKd1laRXV4eTJBRkJR?oc=5",
+   "source": "KATU"
+  },
+  {
+   "date": "20261203",
+   "title": "Midday Update: Deadly helicopter crash in Jefferson County, Grady Co. SRO program shift, & more - WTXL ABC 27",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPYm9IcVUyU0ZxN1FMNmJOYXhfa25ZNlNSZUJTd084REc3dW1KR3FBQno5MDhtVXA1ZVVyQUJpbTQxZy1iMHJKUzNOSGk4YjJ1QkI0YzdFT19zdFEyZnpLSW9MMHlRZUpQWURYeUR2MzRQaElKTFFpMDFRSzhCR0F4d2JFRThodm9WZVVJOTJGaXVka1FVR2NXZ2hSVDJ3R3pfVVktNkFJbVRUZWdXMXF3WjZ5SXJ3T1lrZHdubzZ6TFhIQU1G?oc=5",
+   "source": "WTXL ABC 27"
+  },
+  {
+   "date": "20261203",
+   "title": "Plane Crashes into Home in Texas, Cause of Crash Under Investigation - AOL.com",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5vTkFLQUR0eGVrd293bHYya01FcHppdVBYcDEzc2VLRE4tVWpVU1ZYd0JoTUV6aHJ4WGtQYkU0NWlsc2ZmeHh3ZFRFQzFWWE1vQUFaMVlMZDNib0tNX0xXb1pZR3JIU0NUTl95elo2MW5TazMyT29zZEx3TlIybWs?oc=5",
+   "source": "AOL.com"
+  },
+  {
+   "date": "20261202",
+   "title": "FAA: Engine failure led to plane parachuting to ground in Angelina County crash - KLTV.com",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQS05Db2lHdHUzWUI1amlvZmJ2cXN5cFVFbTB4a3lPOGF1eVJzS0hTNHdDY3ljelB0TDFuRnNNY25GLV9hX0txeWJ6Uk1WUnNKZmlOVzQwd0N2YmRjRkEweW93YUlDUGJONUtpbElEaVlyRkd0NGRnZVZxdmxLRTJ6bXJoSEdRUlExamxjX2pNXzFLRERzbEQ4VW1NVFNaN3FnUWpkNQ?oc=5",
+   "source": "KLTV.com"
+  },
+  {
+   "date": "20261202",
+   "title": "NTSB, Coast Guard asking for help related to fatal plane crash off Mississippi Coast - Sun Herald",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPODRRa1k4MTI1Q1J2Q2pvV2ZiLXJLSjJTeTJ5STNVWEJMVU9fWGd0dUU2d0tpTWRQVXFDcnp6TmNHNmo1NDlmSTZUVGJ1dmFDZ1FVODltX295NElDQmZLazBqZExkUHlFeFhFdmZHMzcxX3NxRDFFUWo0WUlsZ3h5SHVDVzJ2R3hBY2fSAYoBQVVfeXFMUEZoOW5NTU9TSEh2ZlJ4VUhYNzQ0OGVlRzBScHBfcVYyV0xwXzZKREE5UjZ1UE1BcTNVY3dwYklVX1c1NHczNTlpc3piWlJ2Ykp4dHdCSEZ6U3B4M0dDZ09uSW5lcWZDa0VpWkVKaUF0Ny12VGVpX1Q2b2NUUE9PNERWOUEwbDc4RUF3?oc=5",
+   "source": "Sun Herald"
+  },
+  {
+   "date": "20261202",
+   "title": "Two dead after plane crashes into house in Kaufman County - WFAA",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTWZLak5wXzFjc3NpQy1RXzNDZWFScm1GN0lkYzh2ZVUzOS1ndW9KQ2ZXMmF1VjRjd09uRjNuYmliZm1sa3RCV3dXeWRldC02VFZybjlUcWRUQ3lqWG0xRDRLUTZqVmFJbTNTNWlic0VwaHd1SmFZNWJpYk96dEhybkhSZHVrNW9za3hkc1BUWXhkd0ZSNExHRVNWdkQ2TXROdW9GcjExaldmckNTVk5wdTYta1ctYzIxa2c?oc=5",
+   "source": "WFAA"
+  },
+  {
+   "date": "20261202",
+   "title": "UPDATE: Helicopter hit trees before deadly crash in Jefferson County, FAA report says - WTXL ABC 27",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbXVxbGx1a3MxZUNNYVlWRjJqV3ZsTDNGSFdWXzlfd25BX2NpLWpLdk1XQWFQeUdILU5VRmlVa2RxMTc2TUMwZ0RTaXgwRnRMTEs0WDlBWDlhcUdxLXQzb2lSNTE0bXBSaG1qczdvQ0dtRmxSNFloYTExOENCblU2cHRHcmNKWTBhc3htZW5Ddkt5eHoySzFDNnI1TUNUU2pycmlXMFI2UFFtbzNp?oc=5",
+   "source": "WTXL ABC 27"
+  },
+  {
+   "date": "20261202",
+   "title": "Amazon drone crash under FAA investigation - Retail Customer Experience",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObWJrMnBnQThmZE9pZ2twQ0ZON1RqVmxZUjllSENKXzJuTjU2NHAxOXZsZF82b1FkdWsyX3BEWktSSVdwa3JxOWctTEdkMTVWMXhncmtndzZfTlJKRV96S05WMHJCMzRKZHJVY1hCTFBiaGdLX2g0M0RzQndMTDlOOHRqcTJHam8tZzFIVEJOeFdfRjg?oc=5",
+   "source": "Retail Customer Experience"
+  },
+  {
+   "date": "20261202",
+   "title": "What we know: Two men killed in Jefferson County helicopter crash as FAA, NTSB launch investigation - WTXL ABC 27",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPemNxMTctRHl2bHdpNTFkR2psRVJsaGhhNXV5ajJRb0hzd2R1MFBtYlhiTkx3ZmZrbmo4b253MG1QQjRqTnQxc1NOMjd3UEhIT21vRXhMZ2JFbkhsbV9zQkhTR2ctNUFtMnA0Y2g2X0VtdkJsRXNTUDNYTXA2V3JwUTV3YlN5bEEyLXdKcjNvaGczZTJhV2R3Um00clk5WVZrTXZBUzh0cVlMdG5wZWY4SWtDOXhyRS1wam1ldFNZZlhSaUViTnhLWGJYU2JheHRyd3ZPdGo4TGQ?oc=5",
+   "source": "WTXL ABC 27"
+  },
+  {
+   "date": "20261202",
+   "title": "Amazon Drone Crash Draws FAA Probe in Michigan - Wisevoter",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQNnhGX1FiSXBrUzVXQkJoc1BGOGl5THpSZ2NVRXZ0U3dHUm5SS1A3RkltZ3pVMjQzVl9ONXNpTmxJeUVLN0dCSzEzeEVQRklISVFvU1VzRDRfelctRlZiS2xmQTB2TUphejdoR0p6QjR3RW5NN0RXVldjUnhwS3VjNDZuUkhfZ1JYdmNCckhRUGJVdnc?oc=5",
+   "source": "Wisevoter"
+  },
+  {
+   "date": "20261201",
+   "title": "NTSB investigation photo, insight into deadly NBC LA chopper crash - The Desert Sun",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTUNncTJEM2JaT1lBQVBUNURYX004WVQtZTdJLS15YTRYd2ZHQUV4VjdNYWZKVjNvZkQtNUtNTklvQ1U4eHZOMUJYS3l1OTJMX19IdGJmcS1VSzhpakdfRDViZmhQY0g1SS01TWgxS29vYUczQXlzRWlVQTU3ekpJZVVzTk5BcHJfeEppLVhseTFCZ3k4U0ZvY2pKSGJHd2hfa2dMS3RkanBINmkwSTh4VDE0RnBmUHBiZGNXMDNFZ2s4SS1MUnc?oc=5",
+   "source": "The Desert Sun"
+  },
+  {
+   "date": "20261201",
+   "title": "List of Major Air India Disasters | Crashes, Death Toll, Tata Group, History, & Accidents - Britannica",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5Nd0lZX0E4VWZYTmJEVHRNTVdUckNnNF9qSFp1UUJIekFIZFBWcWZ5Y0hWakV6cGM4b2MtS1BYWHF0SVFDUGFYQTVnMEQ4TVF4Qm4wUF9JMWl4MlBDeFB3S1RUVWpfbjRKV2xhUUpvMzU3LVNY?oc=5",
+   "source": "Britannica"
+  },
+  {
+   "date": "20261201",
+   "title": "Learjet 60 Crash in Palm Beach County, Florida Kills All Nine Aboard; NTSB Examining Icing and Structural Evidence - Avi-Go",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5QaUlXcFFNT3F6VktCZXB4aFR2ME00Tm9wOU1WbjV2QnkyUWZ1blZNTFBwV1BSWDRWMWg5dUtmRUp4UGJEMmQ1ZExGb3djaXdIcFJwZzBQWEtPb1puUkoxSEllcl9YM1VyZTBtVWRpVWRLS0U?oc=5",
+   "source": "Avi-Go"
+  },
+  {
+   "date": "20261201",
+   "title": "Malaysia Airlines flight 370 disappearance - Britannica",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQ29jN1NfV3ZCOGJSRHZwQUlpZ1ZJZEI2bVZWRm1rMnVURnV6bXBoZ0tTWUZGck5mMlhHdmNUckdTTGJzbW1vczhIbFVZa21BeVlJcXhBTEJ6NWl0cTNLLVV0aFp0Z1FBWmduYVhuX0hhRUxua2M0UEpHdHFLeWllRw?oc=5",
+   "source": "Britannica"
+  },
+  {
+   "date": "20261130",
+   "title": "Some NTSB documents will be allowed in UPS plane crash lawsuit - Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOTy1UY01sRE5RTjBEazlXRE1UMnRLZXJSb25WNUt3QVgwY0NoUmpBWndZYVNRSVdXOFhjVFN6UnlsSFN3MURtWUNvdDRNb0ZhSlluN1I0QUZjWUFOcWI3cEMzeGZyUWZPbHFZU2ROcTRTMTd1N0x1N1F6WURRU0hrTEJVRllIdUxVZlpOZ2RaSQ?oc=5",
+   "source": "Yahoo"
+  },
+  {
+   "date": "20261130",
+   "title": "Who investigates an aircraft crash? What aviation accident investigators study, how they reconstruct an accident and what it takes to enter this unusual profession - Education Times",
+   "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxPWGZNNHBhelBCd2hwRkp6ZVc0WVRQaURtZ0NQamZoQlVuMmdKRzhvX0N4MVQ4WUFncF9NTExGWlpDN0JQcXpwTDBLci00RnRqb2NNMGo0T05RVUlqTnlLcWktV2dra3lVX1FkN0RhMzZfX3BJT3RYTUdDclA3ZlV3ZDBVVC1HZmpTSkhJc0NFSk83R1ZTTWNlU3dDSDNWNmJyYVVTS2VPZms3T0lFbEFDWnZ1TXRQcWNOSGtjMFRoeF9US2N6WnNoWkJEcFluWFZYaVNwZVFLbTA0Y25xNDh2cGk3ZW9Ddk1HWGxycDIwYUNoa0FJcW5tb0hNRDBPTUNsV0RaNGo1elMtY19rWUdIZnVqSXZGY1dkcWN1a0hBb2NJSTFTUktWZWxGZm9SNDlDaVFJRTZZUUtVRm9zRzY1ajFrMU1sNXprb21z?oc=5",
+   "source": "Education Times"
+  },
+  {
+   "date": "20261129",
+   "title": "The Blue Goo Causing Flight School Planes to Lose Power in Midair - WSJ",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQU1NjaVpFcGluTUpweEg3ODVyblMyN3o5S3BzVDJDeUphZUp1WHhqNVViOUdya3kycjh1RG9NcE5lSUM5eC0tOXFzM2xSRGlsWDJaTldzOVBkbUliSzlncHRESGo5ZVNxRkpLdm1RZGQ3Q0lDa3h1aFRwY2p2VDNWbmhnMDNRNm1u?oc=5",
+   "source": "WSJ"
+  }
+ ],
+ "updated": "2026-12-05 23:06 UTC"
 }
