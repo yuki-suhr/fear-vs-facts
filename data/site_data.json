@@ -205,7 +205,7 @@
    "date": "2025-11-04",
    "time": "22:14 UTC",
    "place": "Louisville, KY",
-   "operator": "United Parcel Service",
+   "operator": "UPS",
    "aircraft": "MCDONNELL DOUGLAS MD-11F",
    "deaths": 14,
    "cause": ""
@@ -525,7 +525,7 @@
    "date": "2025-01-10",
    "time": "02:55 UTC",
    "place": "San Bernardino, CA",
-   "operator": "United Parcel Service",
+   "operator": "UPS",
    "aircraft": "BOEING 767",
    "deaths": 0,
    "cause": "Encounter with windshear during landing which resulted in a tailstrike."
@@ -595,7 +595,7 @@
    "date": "2024-10-29",
    "time": "15:55 UTC",
    "place": "Louisville, KY",
-   "operator": "United Parcel Service",
+   "operator": "UPS",
    "aircraft": "AIRBUS A300 F4-622R",
    "deaths": 0,
    "cause": "The pilot\u2019s incorrect pitch attitude during a bounced landing which resulted in a tailstrike."
@@ -835,7 +835,7 @@
    "date": "2023-10-05",
    "time": "03:47 UTC",
    "place": "Chattanooga, TN",
-   "operator": "Federal Express (as FedEx Express)",
+   "operator": "FedEx (as FedEx Express)",
    "aircraft": "BOEING 757-236",
    "deaths": 0,
    "cause": "The failure of the alternate gear extension system, which prevented the landing gear from being lowered. The cause of the system failure was a broken wire, due to tensile overload, between the alternate gear extend switch and the alternate extension power pack (AEPP), preventing the AEPP from energizing and supplying hydraulic fluid to the door lock release actuators for the nose landing gear and main landing gear. Contributing to the accident was the loss of the left hydraulic system due to a ruptured left main gear door actuator hose from fatigue, which prevented normal landing gear operatio"
@@ -1425,7 +1425,7 @@
    "date": "2021-08-12",
    "time": "02:56 UTC",
    "place": "Phoenix, AZ",
-   "operator": "United Parcel Service",
+   "operator": "UPS",
    "aircraft": "MCDONNELL DOUGLAS MD-11F",
    "deaths": 0,
    "cause": "The flight crew\u2019s incorrect pitch attitude during go-around.\n"
@@ -1565,7 +1565,7 @@
    "date": "2020-08-19",
    "time": "11:47 UTC",
    "place": "Los Angeles, CA",
-   "operator": "Federal Express",
+   "operator": "FedEx",
    "aircraft": "Boeing 767",
    "deaths": 0,
    "cause": "The left main landing gear\u2019s failure to extend due to the separation of the brake rod retaining hardware from the aft inboard wheel for reasons that could not be determined based on the available evidence."
@@ -2775,7 +2775,7 @@
    "date": "2016-03-05",
    "time": "12:31 UTC",
    "place": "Albuquerque, NM",
-   "operator": "United Parcel Service",
+   "operator": "UPS",
    "aircraft": "BOEING 767 34AF",
    "deaths": 0,
    "cause": "the pilot flying's failure to maintain airspeed and correct pitch attitude.  Contributing to the accident was the pilot's failure to maintain appropriate thrust after disconnecting the autothrottles.  Also contributing was the first officer's failure to monitor the decaying airspeed and increasing pitch."
@@ -3085,7 +3085,7 @@
    "date": "2015-02-24",
    "time": "12:16 UTC",
    "place": "St. Louis, MO",
-   "operator": "Federal Express (as 3131 Democrat Rd)",
+   "operator": "FedEx (as 3131 Democrat Rd)",
    "aircraft": "MCDONNELL DOUGLAS MD 11F",
    "deaths": 0,
    "cause": "a partial inflation of the 1L escape slide/raft due to undetermined reasons resulting in insufficient capability to support the weight of the crewmember."
@@ -3455,7 +3455,7 @@
    "date": "2013-08-14",
    "time": "09:40 UTC",
    "place": "Birmingham, AL",
-   "operator": "United Parcel Service",
+   "operator": "UPS",
    "aircraft": "AIRBUS A300 - F4 622R",
    "deaths": 2,
    "cause": "the flight crew's continuation of an unstabilized approach and their failure to monitor the aircraft's altitude during the approach, which led to an inadvertent descent below the minimum approach altitude and subsequently into terrain. Contributing to the accident were (1) the flight crew's failure to properly configure and verify the flight management computer for the profile approach; (2) the captain's failure to communicate his intentions to the first officer once it became apparent the vertical profile was not captured; (3) the flight crew's expectation that they would break out of the clo"
@@ -3565,7 +3565,7 @@
    "date": "2013-01-25",
    "time": "11:30 UTC",
    "place": "Denver, CO",
-   "operator": "Federal Express",
+   "operator": "FedEx",
    "aircraft": "MCDONNELL DOUGLAS MD11",
    "deaths": 0,
    "cause": "the flight crews failure to perform a takeoff performance data briefing following the final entries into the Flight Management System, which would have alerted them to the incorrect weight entry and resulting incorrect landing speeds. Contributing to the accident was the failure of the flight crew to recognize and respond to various visual cues indicating the airplane's airspeed was too slow, resulting in a higher than normal pitch during landing and the tail of the airplane striking the runway. "
@@ -3585,7 +3585,7 @@
    "date": "2012-12-26",
    "time": "08:15 UTC",
    "place": "Memphis, TN",
-   "operator": "Federal Express",
+   "operator": "FedEx",
    "aircraft": "MCDONNELL DOUGLAS MD-11F",
    "deaths": 0,
    "cause": "the operator's failure to provide appropriate training and documentation for ground personnel, leading the marshaller to inadvertently guide the airplane into the collision."
@@ -4735,7 +4735,7 @@
    "date": "2008-06-14",
    "time": "18:15 UTC",
    "place": "Raymond, PA",
-   "operator": "Federal Express",
+   "operator": "FedEx",
    "aircraft": "DOUGLAS MD-10",
    "deaths": 0,
    "cause": "The flight crew's failure to adequately monitor the airplane's airspeed during the holding pattern, leading to the onset of an aerodynamic stall and subsequent structural damage to the tail from buffet."
@@ -5195,7 +5195,7 @@
    "date": "2006-07-28",
    "time": "16:25 UTC",
    "place": "Memphis, TN",
-   "operator": "Federal Express",
+   "operator": "FedEx",
    "aircraft": "BOEING MD-10-10F",
    "deaths": 0,
    "cause": "the failure of the left main landing gear due to fatigue cracking in the air filler valve hole on the aft side of the landing gear. The fatigue cracking occurred due to the presence of stray nickel plating in the air filler valve hole. Contributing to this was the inadequate maintenance procedures to prevent nickel plating from entering the air filler valve hole during overhaul."
@@ -5365,7 +5365,7 @@
    "date": "2006-02-08",
    "time": "04:59 UTC",
    "place": "Philadelphia, PA",
-   "operator": "United Parcel Service",
+   "operator": "UPS",
    "aircraft": "Douglas DC-8",
    "deaths": 0,
    "cause": "an in-flight cargo fire that initiated from an unknown source, which was most likely located within cargo container 12, 13, or 14. Contributing to the loss of the aircraft were the inadequate certification test requirements for smoke and fire detection systems and the lack of an on-board fire suppression system."
@@ -6905,7 +6905,7 @@
    "date": "2002-01-03",
    "time": "02:20 UTC",
    "place": "Greenville, SC",
-   "operator": "Federal Express",
+   "operator": "FedEx",
    "aircraft": "Boeing 727-200",
    "deaths": 0,
    "cause": "The tug driver's failure to maintain control of the airplane during pushback resulting in the tug colliding with the airplane.   A factor was ice on the ramp."
@@ -8015,7 +8015,7 @@
    "date": "1999-08-07",
    "time": "18:45 UTC",
    "place": "MEMPHIS, TN",
-   "operator": "Federal Express",
+   "operator": "FedEx",
    "aircraft": "McDonnell Douglas DC-10-10F",
    "deaths": 0,
    "cause": "The inadequate design by the airplane manufacturer for using bolts to secure the inboard trailing edge flap that are susceptible to stress corrosion cracking.  Also, the stress corrosion cracking failure of the four H-11 bolts that secure the left inboard trailing edge flap to the outboard hinge which allowed the separation of the flap and vane while on final approach. "
@@ -8305,7 +8305,7 @@
    "date": "1998-12-22",
    "time": "05:15 UTC",
    "place": "DENVER, CO",
-   "operator": "Federal Express",
+   "operator": "FedEx",
    "aircraft": "Boeing 727-233",
    "deaths": 0,
    "cause": "Snow removal not done by other person. "
@@ -8915,7 +8915,7 @@
    "date": "1997-07-31",
    "time": "05:31 UTC",
    "place": "NEWARK, NJ",
-   "operator": "Federal Express",
+   "operator": "FedEx",
    "aircraft": "McDonnell Douglas MD-11",
    "deaths": 0,
    "cause": "The captain's overcontrol of the airplane during the landing and his failure to execute a go-around from a destabilized flare. Contributing to the accident was the captain's concern with touching down early to ensure adequate stopping distance. "
@@ -9045,7 +9045,7 @@
    "date": "1997-04-09",
    "time": "05:16 UTC",
    "place": "MEMPHIS, TN",
-   "operator": "Federal Express (as FEDEX)",
+   "operator": "FedEx",
    "aircraft": "McDonnell Douglas DC10-30F",
    "deaths": 0,
    "cause": "A stall buffet or a high speed buffet event which occurred at an undetermined time. "
@@ -9265,7 +9265,7 @@
    "date": "1996-09-05",
    "time": "09:54 UTC",
    "place": "NEWBURGH, NY",
-   "operator": "Federal Express",
+   "operator": "FedEx",
    "aircraft": "McDonnell Douglas DC-10-10CF",
    "deaths": 0,
    "cause": "an in-flight cargo fire of undetermined origin. (NTSB Report AAR-98/03) "
@@ -9385,7 +9385,7 @@
    "date": "1996-05-16",
    "time": "14:33 UTC",
    "place": "ANCHORAGE, AK",
-   "operator": "Federal Express",
+   "operator": "FedEx",
    "aircraft": "McDonnell Douglas MD-11-F",
    "deaths": 0,
    "cause": "the pilot's improper in-flight planning/decision, which allowed the airplane (MD-11) to encounter wake turbulence from a larger/heavy jet airplane (Boeing 747), while on a short final approach for landing on a close-by/parallel runway with a staggered threshold. Factors relating to the accident were the staggered/off-set runway thresholds, which positioned the normal approach path of runway 24R below that of runway 24L; the steeper than normal final approach path; and the left crosswind, which resulted in wake turbulence drifting from the Boeing 747's approach path to the MD-11's approach path"
@@ -12007,12 +12007,6 @@
   },
   {
    "date": "20261205",
-   "title": "NTSB: Learjet crew reported ice, turbulence before deadly Greenacres crash - The National News Desk",
-   "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxNSlRtb1lMbFdoNEx3M3p2NFAtSG14VldsNl9ScHNSM0NRYk1udGlRNlRBT2V1TlZGSWtRN19qTVl4Y29zR1JUdEJOOS10Y1JQMEwwdFdpdGk2MUEtUzVfaXBwUVJaUGlRVlF5UzhTOFVMWUIwWW91MGotQTFxSXU2dmtSOTlycG1jSDBqWGNKYktfOEo2NVZmQWQxemlvVldHdmxmd0Q5TnZ3X28zM0pfa1g4MEcwYWtHWHJNeks5TDhJc2hiRHFoTHNRTmxNR2Z2M3R5LVQtYUQ2SEZxaWxNYUFuaHQwOFVhU2haUWcwZUtZWUsza2NFRndnbWk1UFRQWlVJaFRtVkU4WHpMQU56dkZvM21McnI0Vmlsd19md0hQR2Z2NGdaekZnVmhXWmNyLU5wWm5aZHFaYlQtbVFuN3lLNWQ4Qk9HYTZTTldKSkFaeWp5bGZ3VVVmMHd6UXBia0ZkQmY1NGw4QWZoYmpOZzcyWFZpelU?oc=5",
-   "source": "The National News Desk"
-  },
-  {
-   "date": "20261205",
    "title": "NTSB releases initial Grand Canyon plane crash report - NewsBreak: Local News & Alerts",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWW5NMHdTT3lETFZSeFFBOVMzNWhhZ3F1SEFwTjN3c1dLM1ZaTTZQdS1BWlVZaVNCazNEQlo3aDFoM3BfbzdUeWJETlAyN1JZVHl2azJ5V0tOQVVQMjR3RzF4VEg5ODJHaHVyWWpCQmR0NkhOMlo2dUxXc0w4T29zZWxMYkpLMlg3NnNtX2tpYTlHYUVoQWxrSXprYWMwQ1RVNVR1bEtBR2VKcXpHblBIeXhzRkRlckR4?oc=5",
    "source": "NewsBreak: Local News & Alerts"
@@ -12022,6 +12016,12 @@
    "title": "Crash with one injured outside fire station Houston TX - NewsBreak: Local News & Alerts",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZkJiQWQxOGZGcm9ZMUFEU0hmTFlvT2pfUmtCRmF5T05SYjgwakhHTmRUbTF2Wi05Y3NEamhsNHNFNEFPYV85cGJrS2ZiaXJnZkpSeEJqcTZYRzQtS1phbTR1UW4zVFhYYnE1LWhPYW5sQkJvdzMzYXlzdlZ5TW9VTnVPNE9mb2FIZl9PZG1fUExTdGFRTGtkUlZHUWNubVNuakZMZzZWdmdKeUllakEwdVd3?oc=5",
    "source": "NewsBreak: Local News & Alerts"
+  },
+  {
+   "date": "20261205",
+   "title": "NTSB: Learjet crew reported ice, turbulence before deadly Greenacres crash - The National News Desk",
+   "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxNSlRtb1lMbFdoNEx3M3p2NFAtSG14VldsNl9ScHNSM0NRYk1udGlRNlRBT2V1TlZGSWtRN19qTVl4Y29zR1JUdEJOOS10Y1JQMEwwdFdpdGk2MUEtUzVfaXBwUVJaUGlRVlF5UzhTOFVMWUIwWW91MGotQTFxSXU2dmtSOTlycG1jSDBqWGNKYktfOEo2NVZmQWQxemlvVldHdmxmd0Q5TnZ3X28zM0pfa1g4MEcwYWtHWHJNeks5TDhJc2hiRHFoTHNRTmxNR2Z2M3R5LVQtYUQ2SEZxaWxNYUFuaHQwOFVhU2haUWcwZUtZWUsza2NFRndnbWk1UFRQWlVJaFRtVkU4WHpMQU56dkZvM21McnI0Vmlsd19md0hQR2Z2NGdaekZnVmhXWmNyLU5wWm5aZHFaYlQtbVFuN3lLNWQ4Qk9HYTZTTldKSkFaeWp5bGZ3VVVmMHd6UXBia0ZkQmY1NGw4QWZoYmpOZzcyWFZpelU?oc=5",
+   "source": "The National News Desk"
   },
   {
    "date": "20261204",
@@ -12103,6 +12103,12 @@
   },
   {
    "date": "20261204",
+   "title": "Suspect in FlyDubai incident was previously identified as security risk: Officials - ABC News - Breaking News, Latest News and Videos",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPN1N5TlRFVUo5b3RqUm1BZGJfRU5wdHUzaGRNZkRDc0xLZ2tfNnhfeTZjZ01lZXFQVVVXSGFSYVB4OFFzZGV0MWU2U2dJUFpOTl8zc3FKTEVlaXNEYUNLV19NcHFROHh6S1NmVkJQV1QwZzdYTmdrQlR4bkowMm1sMU1uOE1ZNUtvd09lMmpGY2VZaF90dlVvaS1QMXpBMUlWbUhMR3dqQ29ZUi1GQU5QckprRdIBuAFBVV95cUxOSWNIMGs5NjZWNVFfbWdmVVZOQ2lrRHg5dzlLcVFxOHRST3NDY2FkNFAzZ19VVFEtbHhTLTROTHkwNjBUajZlbnpWSjcyZUJPR2x6NmpIUFRpeXhxMnI0VVdnS2Fvd1BHb1lqdndkb2w4cnBrQjdINnhTSy1UWXRLN1R3ejRCdXlfTjRjVGZNaExMdE9MZG95dVBIY2pKbnByVVFBclhnUGpzZEoyaXVwT1NkZEhtRUJy?oc=5",
+   "source": "ABC News - Breaking News, Latest News and Videos"
+  },
+  {
+   "date": "20261204",
    "title": "Piper PA-28-180 Cherokee Crashes Near Valle, Arizona, Killing Three - Avi-Go",
    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB0R0dMTHBoZm4zeTE4WUtnWEN5Y3lObl95dnRQdmMxWGt0eTQyUnkzaURJTmFHcEZCS3A4azhvMDJTYkZ1YmxXWG9UZzBGZGhkYUVxQXNVT0hZZko3SS1BUVZMTTNHMkVQZGwySVhveFRTS1E?oc=5",
    "source": "Avi-Go"
@@ -12138,12 +12144,6 @@
    "source": "NewsBreak: Local News & Alerts"
   },
   {
-   "date": "20261204",
-   "title": "Suspect in FlyDubai incident was previously identified as security risk: Officials - ABC News - Breaking News, Latest News and Videos",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPN1N5TlRFVUo5b3RqUm1BZGJfRU5wdHUzaGRNZkRDc0xLZ2tfNnhfeTZjZ01lZXFQVVVXSGFSYVB4OFFzZGV0MWU2U2dJUFpOTl8zc3FKTEVlaXNEYUNLV19NcHFROHh6S1NmVkJQV1QwZzdYTmdrQlR4bkowMm1sMU1uOE1ZNUtvd09lMmpGY2VZaF90dlVvaS1QMXpBMUlWbUhMR3dqQ29ZUi1GQU5QckprRdIBuAFBVV95cUxOSWNIMGs5NjZWNVFfbWdmVVZOQ2lrRHg5dzlLcVFxOHRST3NDY2FkNFAzZ19VVFEtbHhTLTROTHkwNjBUajZlbnpWSjcyZUJPR2x6NmpIUFRpeXhxMnI0VVdnS2Fvd1BHb1lqdndkb2w4cnBrQjdINnhTSy1UWXRLN1R3ejRCdXlfTjRjVGZNaExMdE9MZG95dVBIY2pKbnByVVFBclhnUGpzZEoyaXVwT1NkZEhtRUJy?oc=5",
-   "source": "ABC News - Breaking News, Latest News and Videos"
-  },
-  {
    "date": "20261203",
    "title": "FAA: Helicopter hit trees before fatal crash in Jefferson County - Tallahassee Democrat",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQcTZURkk2WHFHU0s3UVlHWXBSTmNWSkFWRWRKRTJCY1dkOWlGNVk4VVhCd3FKcmZQVGd0V1dwaUZjcVFPWFBoVXZtSk0tVm5mY1pxNzVNaTBRek11WWxERVJhY2FUNEZ6cXowT0gxdDhpVGtHYWNTQ0RhbnR4dVJxd3NPZ0toUndycFNGMzV2bS1IS05kQVBhNE51Zk5lc0Y1cVN3TWMtVHgwUEhYLXJJRDVfbjVtTjIybll5azlWTnVRWS1hX19xZ1AzY0E?oc=5",
@@ -12157,15 +12157,15 @@
   },
   {
    "date": "20261203",
-   "title": "Two Killed in Texas Beechcraft Baron Accident - AVweb",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQM2J2eFZnOWFMUUN4YXZoV2dVN2Jud3NoZjdfd3hYOTlqb21TNUFUdm1VNXJ6cXdyUDlhLXFkdndDOHBmWjJ6T1Y5MUhhMVN2NjdaOGpwQWhrYlBuVkhoaHlYNlZPWFgwenczUlZIMlVjMk1ObWNlZlNBYzhuYl9Qb0ppanRIalB4T3p2aFJtMVRkOGgx?oc=5",
-   "source": "AVweb"
-  },
-  {
-   "date": "20261203",
    "title": "Texas plane crash kills 2 after aircraft strikes home near Dallas - USA Today",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQOWh5cm9sek9CRVZsLXgtWnkzVHJ2aE5ET2Y0ZFY0U3d2WjJIWXVWaVBSS3V1NEdFLUx0aEVXYWNzODJPSXpQS1R3aGNFdENJckF3RWJPUTZJanJFc2xwdmZtYXZfRUdQdFYtVTF6REZtUGs1cUdKaDdsWlZHTUpSanM0MVNVdmJtNUlhdm93X2hKb0pJcDJDS2pyV2xNZUsyZWlOQTREdi0yd0dTNGhmZ1ZFa1ZsT25uV1AzZ2ZaTmdxcVB3cDY5NE9DRlQxQQ?oc=5",
    "source": "USA Today"
+  },
+  {
+   "date": "20261203",
+   "title": "Two Killed in Texas Beechcraft Baron Accident - AVweb",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQM2J2eFZnOWFMUUN4YXZoV2dVN2Jud3NoZjdfd3hYOTlqb21TNUFUdm1VNXJ6cXdyUDlhLXFkdndDOHBmWjJ6T1Y5MUhhMVN2NjdaOGpwQWhrYlBuVkhoaHlYNlZPWFgwenczUlZIMlVjMk1ObWNlZlNBYzhuYl9Qb0ppanRIalB4T3p2aFJtMVRkOGgx?oc=5",
+   "source": "AVweb"
   },
   {
    "date": "20261203",
@@ -12354,5 +12354,5 @@
    "source": "WSJ"
   }
  ],
- "updated": "2026-12-05 23:31 UTC"
+ "updated": "2026-12-05 23:34 UTC"
 }

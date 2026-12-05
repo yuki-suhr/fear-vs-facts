@@ -1,6 +1,6 @@
 # SQL results
 
-_Auto-generated 2026-12-05 23:31 UTC by scripts/run_sql.py_
+_Auto-generated 2026-12-05 23:34 UTC by scripts/run_sql.py_
 
 
 ## Q1. Is flying getting safer? Average per year by 5-year period
@@ -93,4 +93,4 @@ GROUP BY operator ORDER BY accidents DESC LIMIT 10
 | US Airways              |           8 |        0 |
 | Frontier Airlines       |           8 |        0 |
 | American Eagle Airlines |           7 |        0 |
-| United Parcel Service   |           6 |       16 |
+| Skywest Airlines        |           6 |        0 |
