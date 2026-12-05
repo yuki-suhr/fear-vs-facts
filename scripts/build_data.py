@@ -16,13 +16,14 @@ def is_airline(far):
 # ---------- 1. NTSB accidents ----------
 def nice_name(x):
     """'AMERICAN AIRLINES INC' -> 'American Airlines'"""
+    x = x.strip().rstrip(",. ")
     parts = re.split(r"\s+d/?b/?a\s+", x.strip(), flags=re.I)
     if len(parts) == 2: return nice_name(parts[0]) + " (as " + nice_name(parts[1]) + ")"
     x = re.sub(r"[,.]?\s+(INC|INCORPORATED|LLC|CO|CORP|CORPORATION|LTD|DBA)\.?$", "", x.strip(), flags=re.I)
     if x.isupper() or x.islower():
         x = " ".join(w if w in KEEP_UPPER else w.capitalize() for w in x.upper().split())
     return ALIASES.get(x, x)
-ALIASES = {"United Air Lines": "United Airlines", "Federal Express": "FedEx", "United Parcel Service": "UPS", "Jetblue Airways": "JetBlue Airways", "Delta Airlines": "Delta Air Lines"}
+ALIASES = {"United Air Lines": "United Airlines", "Federal Express": "FedEx", "United Parcel Service": "UPS", "UPS Airlines": "UPS", "Fedex": "FedEx", "Jetblue Airways": "JetBlue Airways", "Delta Airlines": "Delta Air Lines"}
 # Older NTSB records with a blank operator field: filled from the NTSB case reports
 KNOWN_OPERATORS = {"DCA02MA001": "American Airlines (flight 587)", "DCA96MA070": "Trans World Airlines (TWA flight 800)",
     "DCA96MA054": "ValuJet (flight 592)", "DCA99MA060": "American Airlines (flight 1420)", "DCA96MA068": "Delta Air Lines (flight 1288)",

@@ -25,6 +25,8 @@
  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0} .chips button{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:16px;border:1px solid #ccc;background:#fff;cursor:pointer}
  .chips button.on{background:var(--blue);color:#fff;border-color:var(--blue)} .chips button.more{border-style:dashed;color:var(--muted)}
  .morelist{display:block;width:100%;margin:8px 0;padding:10px;font:inherit;border:1px dashed #ccc;border-radius:8px;background:#fff;color:var(--blue);cursor:pointer}
+
+ @media (max-width:600px){.row{grid-template-columns:72px 1fr 44px;gap:8px;padding:10px 4px;font-size:.92rem} .row>span:first-child{font-size:.8rem;color:var(--muted)} h1{font-size:1.6rem} .tile b{font-size:1.4rem}}
  .note{background:#fff7ef;border-left:4px solid var(--orange);padding:10px 14px;border-radius:6px}
 </style>
 </head>
@@ -38,13 +40,13 @@
 
 <h2>1. All US aviation accidents per year</h2>
 <p class="sub">Every civil aircraft (airlines, private planes, helicopters). Source: NTSB.</p>
-<div class="chart"><canvas id="c1"></canvas></div>
+<div class="chart"><canvas id="c1" role="img" aria-label="Line chart: all US aviation accidents and fatal accidents per year since 1996"></canvas></div>
 <details><summary>Show the numbers</summary><div id="t1"></div></details>
 
 <h2>2. US airline (Part 121) deaths per year</h2>
 <p class="sub">Rare, but spiky. 2001 includes the four 9/11 hijacked flights (counts people aboard).</p>
 <p class="sub">👆 <b>Click any bar</b> to see every airline accident that year.</p>
-<div class="chart"><canvas id="c2"></canvas></div>
+<div class="chart"><canvas id="c2" role="img" aria-label="Bar chart: US airline deaths per year since 1996. Click a bar for that year's crashes."></canvas></div>
 <details><summary>Show the numbers</summary><div id="t2"></div></details>
 <h3>US airline crashes since 1996</h3>
 <p class="sub">Filter by airline, then click a row for details: exact time, deaths, NTSB files, news.</p>
@@ -54,23 +56,23 @@
 
 <h2>3. Risk per flight: US airline accidents per million flights</h2>
 <p class="sub">Counts can mislead because flying grows. This divides airline accidents by US airline departures (World Bank / ICAO). Most airline "accidents" are injuries like severe turbulence, not crashes.</p>
-<div class="chart"><canvas id="c4"></canvas></div>
+<div class="chart"><canvas id="c4" role="img" aria-label="Line chart: US airline accidents per million flights"></canvas></div>
 <details><summary>Show the numbers</summary><div id="t4"></div></details>
 
 <h2>4. Attention vs. reality</h2>
 <p class="sub">Orange: monthly views of Wikipedia's airline-accident list (public attention). Blue: US airline accidents + incidents reported to NTSB that month.</p>
-<div class="chart"><canvas id="c3a"></canvas></div>
-<div class="chart" style="height:220px"><canvas id="c3b"></canvas></div>
+<div class="chart"><canvas id="c3a" role="img" aria-label="Line chart: monthly views of Wikipedia's airline-accident list"></canvas></div>
+<div class="chart" style="height:220px"><canvas id="c3b" role="img" aria-label="Bar chart: US airline accidents and incidents per month"></canvas></div>
 
 </div>
 <div id="world" hidden>
 <div class="tiles" id="wtiles"></div>
 <h2>1. Fatal airliner accidents per million flights (worldwide)</h2>
 <p class="sub">Rates, not counts, so growth in flying is accounted for. Source: Aviation Safety Network + ICAO, via Our World in Data.</p>
-<div class="chart"><canvas id="w1"></canvas></div>
+<div class="chart"><canvas id="w1" role="img" aria-label="Line chart: worldwide fatal airliner accidents per million flights"></canvas></div>
 <h2>2. Deaths per million passengers (worldwide)</h2>
 <p class="sub">Spikes = single big crashes (2014: MH370 + MH17).</p>
-<div class="chart"><canvas id="w2"></canvas></div>
+<div class="chart"><canvas id="w2" role="img" aria-label="Bar chart: worldwide deaths per million passengers"></canvas></div>
 <details><summary>Show the numbers</summary><div id="wt"></div></details>
 </div>
 
@@ -169,7 +171,7 @@ fetch("data/site_data.json").then(r=>r.json()).then(d=>{
   const airl=o=>(o||"").split(" / ")[0].split(" (")[0].trim();
   const MAIN=["American Airlines","Delta Air Lines","United Airlines","Southwest Airlines"];
   const counts={}; E.forEach(e=>(e.operator||"").split(" / ").forEach(o=>{const b=airl(o);if(b&&!/army|navy|air force|defense|private/i.test(b))counts[b]=(counts[b]||0)+1}));
-  const others=Object.keys(counts).filter(a=>!MAIN.includes(a)&&counts[a]>=1).sort((a,b)=>counts[b]-counts[a]);
+  const others=Object.keys(counts).filter(a=>!MAIN.includes(a)&&counts[a]>=3).sort((a,b)=>counts[b]-counts[a]);
   let pick="All", more=false, all=false;
   const match=e=>pick==="All"||(e.operator||"").toLowerCase().includes(pick.toLowerCase());
   window.drawList=()=>{const fo=fatalOnly.checked, list=E.map((e,i)=>[e,i]).filter(([e])=>(!fo||e.deaths>0)&&match(e));
