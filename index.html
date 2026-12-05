@@ -24,6 +24,7 @@
  .findings{background:#f4f8fe;border-radius:10px;padding:4px 20px 8px} .findings li{margin:6px 0}
  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0} .chips button{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:16px;border:1px solid #ccc;background:#fff;cursor:pointer}
  .chips button.on{background:var(--blue);color:#fff;border-color:var(--blue)} .chips button.more{border-style:dashed;color:var(--muted)}
+ .morelist{display:block;width:100%;margin:8px 0;padding:10px;font:inherit;border:1px dashed #ccc;border-radius:8px;background:#fff;color:var(--blue);cursor:pointer}
  .note{background:#fff7ef;border-left:4px solid var(--orange);padding:10px 14px;border-radius:6px}
 </style>
 </head>
@@ -96,7 +97,7 @@
 
 <h2>👋 About me</h2>
 <p>I'm Yuki, a former flight attendant moving into data analytics. I built this end-to-end: Python data pipeline, SQL analysis, automated weekly updates, and this interactive site.</p>
-<div class="links"><a href="#" id="resume">📄 Resume</a> <a href="https://www.linkedin.com/" id="linkedin">💼 LinkedIn</a> <a href="https://github.com/yuki-suhr/fear-vs-facts">💻 Code on GitHub</a> <a href="https://github.com/yuki-suhr/fear-vs-facts/blob/main/data/sql_results.md">🧮 SQL analysis</a></div>
+<div class="links"><a href="#" id="resume" hidden>📄 Resume</a> <a href="https://github.com/yuki-suhr/fear-vs-facts">💻 Code on GitHub</a> <a href="https://github.com/yuki-suhr/fear-vs-facts/blob/main/data/sql_results.md">🧮 SQL analysis</a></div>
 
 <footer>Built by Yuki · Python, pandas, GitHub Actions, Chart.js · Data: <a href="https://data.ntsb.gov/avdata/">NTSB</a>, <a href="https://wikimedia.org/api/rest_v1/">Wikimedia</a>, <a href="https://www.gdeltproject.org/">GDELT</a> · Last updated: <span id="upd"></span><br>
 Note: recent months undercount because NTSB adds reports with a delay. Counts, not rates per flight.</footer>
@@ -169,14 +170,15 @@ fetch("data/site_data.json").then(r=>r.json()).then(d=>{
   const MAIN=["American Airlines","Delta Air Lines","United Airlines","Southwest Airlines"];
   const counts={}; E.forEach(e=>(e.operator||"").split(" / ").forEach(o=>{const b=airl(o);if(b&&!/army|navy|air force|defense|private/i.test(b))counts[b]=(counts[b]||0)+1}));
   const others=Object.keys(counts).filter(a=>!MAIN.includes(a)&&counts[a]>=1).sort((a,b)=>counts[b]-counts[a]);
-  let pick="All", more=false;
+  let pick="All", more=false, all=false;
   const match=e=>pick==="All"||(e.operator||"").toLowerCase().includes(pick.toLowerCase());
   window.drawList=()=>{const fo=fatalOnly.checked, list=E.map((e,i)=>[e,i]).filter(([e])=>(!fo||e.deaths>0)&&match(e));
     const chip=a=>`<button class="${a===pick?"on":""}" onclick='setPick(${JSON.stringify(a)})'>${esc(a)}${a!=="All"?` <small>${counts[a]||0}</small>`:""}</button>`;
     chips.innerHTML=["All",...MAIN].map(chip).join("")+(more?others.map(chip).join(""):"")+`<button class="more" onclick="toggleMore()">${more?"Show less":`Show more (${others.length})`}</button>`;
     count.textContent=`· ${list.length} ${fo?"fatal crashes":"accidents"} · ${list.reduce((s,[e])=>s+e.deaths,0)} deaths`;
-    fatalList.innerHTML=list.map(([e,i])=>row(e,i)).join("")||`<p class="sub">No ${fo?"fatal crashes":"accidents"} for ${esc(pick)}. Try unticking "Fatal crashes only".</p>`;};
-  window.setPick=a=>{pick=a;drawList()}; window.toggleMore=()=>{more=!more;drawList()};
+    const shown=all?list:list.slice(0,10);
+    fatalList.innerHTML=(shown.map(([e,i])=>row(e,i)).join("")+(list.length>10?`<button class="morelist" onclick="toggleAll()">${all?"Show less ▲":`Show more ▼ (${list.length-10} more)`}</button>`:""))||`<p class="sub">No ${fo?"fatal crashes":"accidents"} for ${esc(pick)}. Try unticking "Fatal crashes only".</p>`;};
+  window.setPick=a=>{pick=a;all=false;drawList()}; window.toggleAll=()=>{all=!all;drawList();if(!all)chips.scrollIntoView({behavior:"smooth"})}; window.toggleMore=()=>{more=!more;drawList()};
   fatalOnly.onchange=drawList; drawList();
   upd.textContent=d.updated;
 });
