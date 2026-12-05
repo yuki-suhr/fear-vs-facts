@@ -72,6 +72,15 @@ def build_attention():
     items = json.loads(get(url))["items"]
     return [{"month": i["timestamp"][:4] + "-" + i["timestamp"][4:6], "views": i["views"]} for i in items]
 
+# ---------- 2b. Worldwide rates (Our World in Data, from Aviation Safety Network + ICAO) ----------
+def build_world():
+    def owid(slug):
+        t = pd.read_csv(io.BytesIO(get(f"https://ourworldindata.org/grapher/{slug}.csv?v=1&csvType=full&useColumnShortNames=false")))
+        t = t[t["Entity"] == "World"]; return t.set_index("Year")[t.columns[-1]]
+    a, b = owid("fatal-airliner-accidents-per-million-flights"), owid("aviation-fatalities-per-million-passengers")
+    w = pd.DataFrame({"a": a, "b": b}).dropna(); w = w[w.index >= START]
+    return [{"year": int(y), "fatal_accidents_per_m_flights": round(r.a, 3), "deaths_per_m_passengers": round(r.b, 3)} for y, r in w.iterrows()]
+
 # ---------- 3. Latest news headlines (GDELT, free news index) ----------
 def build_news(old):
     q = '(airline OR airliner OR "american airlines" OR "united airlines" OR "delta flight" OR FAA) (crash OR "emergency landing" OR "tire" OR "near miss" OR "midair") sourcecountry:US sourcelang:english'
@@ -89,13 +98,13 @@ if __name__ == "__main__":
     out = {}
     yearly, monthly, last = build_ntsb()
     out["yearly"] = yearly.to_dict("records"); out["monthly"] = monthly.to_dict("records"); out["ntsb_last_event"] = last
-    for name, fn in [("attention", build_attention)]:
+    for name, fn in [("attention", build_attention), ("world", build_world)]:
         try: out[name] = fn()
         except Exception as e: print(name, "failed:", e, file=sys.stderr)
     old = {}
     p = os.path.join(DATA, "site_data.json")
     if os.path.exists(p): old = json.load(open(p))
-    out.setdefault("attention", old.get("attention", []))
+    out.setdefault("attention", old.get("attention", [])); out.setdefault("world", old.get("world", []))
     try: out["news"] = build_news(old.get("news", []))
     except Exception as e: print("news failed:", e, file=sys.stderr); out["news"] = old.get("news", [])
     out["updated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")

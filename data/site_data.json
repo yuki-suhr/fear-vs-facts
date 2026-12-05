@@ -2172,5 +2172,142 @@
   }
  ],
  "news": [],
- "updated": "2026-12-05 08:09 UTC"
+ "updated": "2026-12-05 08:09 UTC",
+ "world": [
+  {
+   "year": 1996,
+   "fatal_accidents_per_m_flights": 2.585,
+   "deaths_per_m_passengers": 1.384
+  },
+  {
+   "year": 1997,
+   "fatal_accidents_per_m_flights": 1.893,
+   "deaths_per_m_passengers": 0.852
+  },
+  {
+   "year": 1998,
+   "fatal_accidents_per_m_flights": 2.391,
+   "deaths_per_m_passengers": 0.907
+  },
+  {
+   "year": 1999,
+   "fatal_accidents_per_m_flights": 2.122,
+   "deaths_per_m_passengers": 0.442
+  },
+  {
+   "year": 2000,
+   "fatal_accidents_per_m_flights": 1.681,
+   "deaths_per_m_passengers": 0.68
+  },
+  {
+   "year": 2001,
+   "fatal_accidents_per_m_flights": 1.617,
+   "deaths_per_m_passengers": 0.68
+  },
+  {
+   "year": 2002,
+   "fatal_accidents_per_m_flights": 1.585,
+   "deaths_per_m_passengers": 0.658
+  },
+  {
+   "year": 2003,
+   "fatal_accidents_per_m_flights": 1.222,
+   "deaths_per_m_passengers": 0.4
+  },
+  {
+   "year": 2004,
+   "fatal_accidents_per_m_flights": 1.347,
+   "deaths_per_m_passengers": 0.286
+  },
+  {
+   "year": 2005,
+   "fatal_accidents_per_m_flights": 1.404,
+   "deaths_per_m_passengers": 0.536
+  },
+  {
+   "year": 2006,
+   "fatal_accidents_per_m_flights": 0.967,
+   "deaths_per_m_passengers": 0.425
+  },
+  {
+   "year": 2007,
+   "fatal_accidents_per_m_flights": 1.153,
+   "deaths_per_m_passengers": 0.349
+  },
+  {
+   "year": 2008,
+   "fatal_accidents_per_m_flights": 1.02,
+   "deaths_per_m_passengers": 0.25
+  },
+  {
+   "year": 2009,
+   "fatal_accidents_per_m_flights": 0.88,
+   "deaths_per_m_passengers": 0.322
+  },
+  {
+   "year": 2010,
+   "fatal_accidents_per_m_flights": 0.893,
+   "deaths_per_m_passengers": 0.311
+  },
+  {
+   "year": 2011,
+   "fatal_accidents_per_m_flights": 1.026,
+   "deaths_per_m_passengers": 0.18
+  },
+  {
+   "year": 2012,
+   "fatal_accidents_per_m_flights": 0.541,
+   "deaths_per_m_passengers": 0.142
+  },
+  {
+   "year": 2013,
+   "fatal_accidents_per_m_flights": 0.715,
+   "deaths_per_m_passengers": 0.083
+  },
+  {
+   "year": 2014,
+   "fatal_accidents_per_m_flights": 0.545,
+   "deaths_per_m_passengers": 0.293
+  },
+  {
+   "year": 2015,
+   "fatal_accidents_per_m_flights": 0.294,
+   "deaths_per_m_passengers": 0.152
+  },
+  {
+   "year": 2016,
+   "fatal_accidents_per_m_flights": 0.453,
+   "deaths_per_m_passengers": 0.081
+  },
+  {
+   "year": 2017,
+   "fatal_accidents_per_m_flights": 0.275,
+   "deaths_per_m_passengers": 0.011
+  },
+  {
+   "year": 2018,
+   "fatal_accidents_per_m_flights": 0.374,
+   "deaths_per_m_passengers": 0.129
+  },
+  {
+   "year": 2019,
+   "fatal_accidents_per_m_flights": 0.525,
+   "deaths_per_m_passengers": 0.064
+  },
+  {
+   "year": 2020,
+   "fatal_accidents_per_m_flights": 0.398,
+   "deaths_per_m_passengers": 0.178
+  },
+  {
+   "year": 2021,
+   "fatal_accidents_per_m_flights": 0.457,
+   "deaths_per_m_passengers": 0.054
+  },
+  {
+   "year": 2022,
+   "fatal_accidents_per_m_flights": 0.478,
+   "deaths_per_m_passengers": 0.07
+  }
+ ]
 }
