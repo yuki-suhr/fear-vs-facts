@@ -81,12 +81,38 @@ def build_world():
     w = pd.DataFrame({"a": a, "b": b}).dropna(); w = w[w.index >= START]
     return [{"year": int(y), "fatal_accidents_per_m_flights": round(r.a, 3), "deaths_per_m_passengers": round(r.b, 3)} for y, r in w.iterrows()]
 
-# ---------- 3. Latest news headlines (GDELT, free news index) ----------
-def build_news(old):
-    q = '(airline OR airliner OR "american airlines" OR "united airlines" OR "delta flight" OR FAA) (crash OR "emergency landing" OR "tire" OR "near miss" OR "midair") sourcecountry:US sourcelang:english'
+# ---------- 3. Latest news headlines ----------
+def gdelt_news():
+    """GDELT free news index. Rate-limited, so retry politely."""
+    import time
+    q = '(airline OR airliner OR FAA OR NTSB) (crash OR "emergency landing" OR "tire" OR "near miss" OR midair) sourcecountry:US sourcelang:english'
     url = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode({"query": q, "mode": "artlist", "format": "json", "maxrecords": 75, "timespan": "7d", "sort": "datedesc"})
-    arts = json.loads(get(url)).get("articles", [])
-    new = [{"date": a["seendate"][:8], "title": a["title"], "url": a["url"], "source": a["domain"]} for a in arts]
+    for wait in (0, 10, 30):
+        time.sleep(wait)
+        try:
+            arts = json.loads(get(url)).get("articles", [])
+            return [{"date": a["seendate"][:8], "title": a["title"], "url": a["url"], "source": a["domain"]} for a in arts]
+        except Exception as e:
+            print("gdelt retry:", e, file=sys.stderr)
+    return []
+
+def google_news():
+    """Google News RSS search (free, no key) as a second source."""
+    import xml.etree.ElementTree as ET, email.utils
+    q = "(airline OR airliner OR FAA OR NTSB) (crash OR \"emergency landing\" OR \"blew tire\" OR \"near miss\") when:7d"
+    xml = get("https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"}))
+    out = []
+    for it in ET.fromstring(xml).iter("item"):
+        d = email.utils.parsedate_to_datetime(it.findtext("pubDate"))
+        src = it.find("source")
+        out.append({"date": d.strftime("%Y%m%d"), "title": it.findtext("title"), "url": it.findtext("link"), "source": src.text if src is not None else ""})
+    return out
+
+def build_news(old):
+    new = []
+    for fn in (gdelt_news, google_news):
+        try: new += fn()
+        except Exception as e: print(fn.__name__, "failed:", e, file=sys.stderr)
     seen, out = set(), []
     for a in new + old:
         k = a["title"].lower()[:80]
