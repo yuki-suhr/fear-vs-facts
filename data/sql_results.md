@@ -1,15 +1,11 @@
 # SQL results
 
-_Auto-generated 2026-12-05 23:16 UTC by scripts/run_sql.py_
+_Auto-generated 2026-12-05 23:24 UTC by scripts/run_sql.py_
 
 
 ## Q1. Is flying getting safer? Average per year by 5-year period
 
 ```sql
--- Fear vs. Facts: SQL analysis (DuckDB). Run: python scripts/run_sql.py
--- Tables: yearly(year, all_accidents, fatal_accidents, airline_accidents, airline_deaths, us_departures, ...)
---         crashes(ntsb_no, date, time, place, operator, aircraft, deaths, cause)   -- US airline (Part 121) accidents
-
 -- Q1. Is flying getting safer? Average per year by 5-year period
 SELECT (year - 1996) // 5 * 5 + 1996                        AS period_start,
        ROUND(AVG(all_accidents))                            AS accidents_per_year,
@@ -22,9 +18,9 @@ GROUP BY 1 ORDER BY 1
 
 |   period_start |   accidents_per_year |   fatal_per_year |   airline_deaths |   airline_accidents_per_m_flights |
 |---------------:|---------------------:|-----------------:|-----------------:|----------------------------------:|
-|           1996 |                 1983 |              362 |              457 |                              4.98 |
-|           2001 |                 1804 |              348 |              589 |                              4.4  |
-|           2006 |                 1605 |              286 |              101 |                              2.67 |
+|           1996 |                 2002 |              369 |              458 |                              5.28 |
+|           2001 |                 1807 |              350 |              589 |                              4.49 |
+|           2006 |                 1606 |              287 |              101 |                              2.67 |
 |           2011 |                 1387 |              251 |                2 |                              2.57 |
 |           2016 |                 1279 |              216 |                5 |                              2.91 |
 |           2021 |                 1199 |              193 |               82 |                              3    |
@@ -39,18 +35,18 @@ FROM crashes WHERE deaths > 0
 ORDER BY deaths DESC LIMIT 10
 ```
 
-| date       | operator                                  | aircraft                                   | place               |   deaths |
-|:-----------|:------------------------------------------|:-------------------------------------------|:--------------------|---------:|
-| 2001-11-12 |                                           | Airbus Industrie A300B4-605R               |                     |      265 |
-| 1996-07-17 |                                           | Boeing 747-131                             |                     |      230 |
-| 1996-05-11 |                                           | Douglas DC-9-32                            |                     |      110 |
-| 2001-09-11 |                                           | Boeing 767-200ER                           |                     |       92 |
-| 2000-01-31 |                                           | Douglas MD-83                              |                     |       88 |
-| 2025-01-30 | PSA Airlines / Army Department of Defense | BOMBARDIER INC CL-600-2C10 / SIKORSKY UH60 | Washington, DC      |       67 |
-| 2001-09-11 |                                           | Boeing 767-200ER                           |                     |       65 |
-| 2001-09-11 |                                           | Boeing 757-200                             |                     |       64 |
-| 2009-02-13 | COLGAN AIR INC                            | BOMBARDIER INC DHC-8-402                   | Clarence Center, NY |       50 |
-| 2006-08-27 |                                           | Bombardier, Inc. CRJ-100                   |                     |       49 |
+| date       | operator                                                                     | aircraft                                   | place               |   deaths |
+|:-----------|:-----------------------------------------------------------------------------|:-------------------------------------------|:--------------------|---------:|
+| 2001-11-12 |                                                                              | Airbus Industrie A300B4-605R               | Belle Harbor, NY    |      265 |
+| 1996-07-18 |                                                                              | Boeing 747-131                             | EAST MORICHES, NY   |      230 |
+| 1996-05-11 |                                                                              | Douglas DC-9-32                            | MIAMI, FL           |      110 |
+| 2001-09-11 | American Airlines                                                            | Boeing 767-200ER                           | New York City, NY   |       92 |
+| 2000-02-01 | Alaska Airlines                                                              | Douglas MD-83                              | Port Hueneme, CA    |       88 |
+| 2025-01-30 | PSA Airlines (as American Airlines flight 5342) / Army Department of Defense | BOMBARDIER INC CL-600-2C10 / SIKORSKY UH60 | Washington, DC      |       67 |
+| 2001-09-11 | United Airlines                                                              | Boeing 767-200ER                           | New York City, NY   |       65 |
+| 2001-09-11 | American Airlines                                                            | Boeing 757-200                             | Arlington, VA       |       64 |
+| 2009-02-13 | Colgan Air (as Continental Connection)                                       | BOMBARDIER INC DHC-8-402                   | Clarence Center, NY |       50 |
+| 2006-08-27 | Comair                                                                       | Bombardier, Inc. CRJ-100                   | Lexington, KY       |       49 |
 
 
 ## Q3. Was 2025 unusual? Compare with the previous 10-year average
@@ -86,15 +82,15 @@ FROM crashes WHERE date >= '2008-01-01' AND operator <> ''
 GROUP BY operator ORDER BY accidents DESC LIMIT 10
 ```
 
-| operator              |   accidents |   deaths |
-|:----------------------|------------:|---------:|
-| SOUTHWEST AIRLINES CO |          47 |        1 |
-| DELTA AIR LINES INC   |          27 |        0 |
-| UNITED AIRLINES INC   |          25 |        0 |
-| AMERICAN AIRLINES INC |          22 |        0 |
-| United Airlines       |          22 |        0 |
-| American Airlines     |          22 |        0 |
-| Delta Air Lines       |          21 |        0 |
-| Southwest Airlines    |          18 |        0 |
-| UNITED AIR LINES INC  |          12 |        0 |
-| JETBLUE AIRWAYS CORP  |           9 |        0 |
+| operator                |   accidents |   deaths |
+|:------------------------|------------:|---------:|
+| Southwest Airlines      |          68 |        1 |
+| Delta Air Lines         |          58 |        0 |
+| American Airlines       |          49 |        0 |
+| United Airlines         |          49 |        0 |
+| United Air Lines        |          13 |        0 |
+| Spirit Airlines         |          10 |        0 |
+| Jetblue Airways         |          10 |        0 |
+| Frontier Airlines       |           8 |        0 |
+| US Airways              |           8 |        0 |
+| American Eagle Airlines |           7 |        0 |
