@@ -10,6 +10,20 @@ UA = {"User-Agent": "fear-vs-facts-portfolio/1.0"}
 def get(url, timeout=120):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
 
+def is_charter(far):
+    return any(x.strip().lstrip("0").upper() == "135" for x in str(far).split(","))
+
+REGIONAL = r"envoy|psa air|skywest|republic|endeavor|piedmont|air wisconsin|mesa air|horizon air|gojet|expressjet|compass air|colgan|pinnacle|comair|american eagle|atlantic southeast|trans states|chautauqua|shuttle america|mesaba|express ?jet|continental express|delta connection|united express|us airways express|air midwest|corporate airlines|cape air"
+CARGO = r"fedex|federal express|\bups\b|atlas air|kalitta|polar air|abx|air transport int|southern air|amerijet|western global|emery|airborne express|evergreen int|national airlines|cargo|freight"
+
+def carrier_type(airline, charter, oper):
+    o = str(oper).lower()
+    if airline:
+        if re.search(CARGO, o): return "Cargo airline"
+        if re.search(REGIONAL, o): return "Regional airline"
+        return "Major airline (big jets)"
+    return "Commuter / charter (Part 135)" if charter else ""
+
 def is_airline(far):
     return any(x.strip().lstrip("0").upper() == "121" for x in str(far).split(","))
 
@@ -90,6 +104,7 @@ def ntsb_from_mdb(zip_id):
         # deaths aboard + deaths on the ground (e.g. UPS 2976 in Louisville)
         "fatal": pd.to_numeric(ev["inj_tot_f"], errors="coerce").fillna(0) + pd.to_numeric(col(ev, "inj_f_grnd"), errors="coerce").fillna(0),
         "airline": ev["ev_id"].map(far).fillna("").map(is_airline),
+        "charter": ev["ev_id"].map(far).fillna("").map(is_charter),
         "ntsb_no": col(ev, "ntsb_no"),
         "time": ((t.str[:2] + ":" + t.str[2:]).where(t.str.match(r"^\d{4}$"), "") + " " + col(ev, "ev_tmzn")).str.strip(),
         "place": (col(ev, "ev_city") + ", " + col(ev, "ev_state")).str.strip(", "),
@@ -138,6 +153,7 @@ def ntsb_from_csv(path):
         "type": d["EventType"].str.upper(),
         "fatal": pd.to_numeric(d["FatalInjuryCount"], errors="coerce").fillna(0),
         "airline": d["FAR"].fillna("").map(is_airline),
+        "charter": d["FAR"].fillna("").map(is_charter),
         "ntsb_no": d["NtsbNo"].fillna(""),
         "time": pd.to_datetime(d["EventDate"], errors="coerce", utc=True).dt.strftime("%H:%M UTC").fillna(""),
         "place": "", "operator": "", "cause": "", "cause_cats": "", "cause_specs": "", "phase": "", "occurrence": "",
@@ -195,7 +211,13 @@ def build_ntsb():
     g = sv.groupby("period").agg(accidents=("ntsb_no", "count"), aboard=("aboard", "sum"), died=("fatal_aboard", "sum"))
     g["survived_pct"] = (100 - g["died"] * 100 / g["aboard"]).round(1)
     survival = [{"period": f"{int(p)}–{int(p) + 4}", **{k: (float(v) if k == "survived_pct" else int(v)) for k, v in r.items()}} for p, r in g.iterrows()]
-    print("phases:", json.dumps(phases)[:1500]); print("survival:", survival)
+    # ---- big jets vs regional vs cargo vs commuter/charter ----
+    ct = acc.assign(ctype=[carrier_type(a, c, o) for a, c, o in zip(acc["airline"], acc["charter"], acc["operator"])])
+    ct = ct[ct["ctype"] != ""].copy()
+    ct["decade"] = ct["year"].map(lambda y: "1996–2005" if y <= 2005 else "2006–2015" if y <= 2015 else "2016–today")
+    carriers = [{"type": t, "decade": dcd, "accidents": int(len(g)), "fatal_accidents": int((g["fatal"] > 0).sum()), "deaths": int(g["fatal"].sum())}
+                for (t, dcd), g in ct.groupby(["ctype", "decade"])]
+    print("phases:", json.dumps(phases)[:1500]); print("survival:", survival); print("carriers:", carriers)
     causes = {}
     has = acc[(acc["cause_cats"] != "") & (acc["date"].dt.year >= 2008)]
     for name, sub in [("airline", has[has["airline"]]), ("all", has)]:
@@ -210,7 +232,7 @@ def build_ntsb():
     events = [{"ntsb_no": r.ntsb_no, "date": r.date.strftime("%Y-%m-%d"), "time": r.time, "place": r.place,
                "operator": r.operator, "aircraft": r.aircraft, "deaths": int(r.fatal), "cause": r.cause, "cause_type": r.cause_cats.replace("|", ", ")}
               for r in ev.itertuples()]
-    return yearly, monthly, df["date"].max().strftime("%Y-%m-%d"), events, causes, phases, survival
+    return yearly, monthly, df["date"].max().strftime("%Y-%m-%d"), events, causes, phases, survival, carriers
 
 # ---------- 1b. US airline flights per year (World Bank / ICAO) for rates ----------
 FALLBACK_DEP = {1996: 8031800, 1997: 7942900, 1998: 7824400, 1999: 8511400, 2000: 8820878, 2001: 8535240, 2002: 8038761,
@@ -283,8 +305,8 @@ def build_news(old):
 import urllib.parse
 if __name__ == "__main__":
     out = {}
-    yearly, monthly, last, events, causes, phases, survival = build_ntsb()
-    out["causes"] = causes; out["phases"] = phases; out["survival"] = survival
+    yearly, monthly, last, events, causes, phases, survival, carriers = build_ntsb()
+    out["causes"] = causes; out["phases"] = phases; out["survival"] = survival; out["carriers"] = carriers
     out["airline_events"] = events
     out["yearly"] = yearly.to_dict("records"); out["monthly"] = monthly.to_dict("records"); out["ntsb_last_event"] = last
     for name, fn in [("attention", build_attention), ("world", build_world)]:
