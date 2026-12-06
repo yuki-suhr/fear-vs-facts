@@ -27,6 +27,8 @@
  .morelist{display:block;width:100%;margin:8px 0;padding:10px;font:inherit;border:1px dashed #ccc;border-radius:8px;background:#fff;color:var(--blue);cursor:pointer}
 
  @media (max-width:600px){.row{grid-template-columns:72px 1fr 44px;gap:8px;padding:10px 4px;font-size:.92rem} .row>span:first-child{font-size:.8rem;color:var(--muted)} h1{font-size:1.6rem} .tile b{font-size:1.4rem}}
+ .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0} .card{background:var(--card);border-radius:10px;padding:12px 16px} .card h4{margin:4px 0} .card p{margin:6px 0;font-size:.92rem} .card small{color:var(--muted)}
+ .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0} .timeline div{border-top:4px solid var(--blue);padding:8px 4px} .timeline b{display:block;font-size:1.05rem} .timeline span{color:var(--muted);font-size:.9rem}
  .note{background:#fff7ef;border-left:4px solid var(--orange);padding:10px 14px;border-radius:6px}
 </style>
 </head>
@@ -67,7 +69,35 @@
 <h2>💡 What should airlines and regulators do?</h2>
 <div class="findings"><ul id="recs"></ul></div>
 
-<h2>5. Attention vs. reality</h2>
+<h2>5. When do accidents happen? Phase of flight (2008–today)</h2>
+<p class="sub">The phase when the NTSB's "defining event" happened. Airlines vs. all US aviation.</p>
+<div class="chart" style="height:380px"><canvas id="c6" role="img" aria-label="Bar chart: share of accidents by phase of flight, airlines versus all US aviation"></canvas></div>
+<details><summary>Most common airline accident types</summary><div id="t6"></div></details>
+
+<h2>6. Close calls: runway incursions, midair collisions and ATC</h2>
+<p class="sub">US airline accidents involving a runway incursion, midair or ground collision, or where the NTSB named air traffic control as a cause.</p>
+<div id="conflicts"></div>
+
+<h2>7. Can you survive a plane crash?</h2>
+<p class="sub">In serious US airline accidents (plane destroyed or someone killed), the share of people on board who survived. 9/11 hijackings excluded.</p>
+<div class="chart"><canvas id="c7" role="img" aria-label="Bar chart: percent of people on board who survived serious US airline accidents, by 5-year period"></canvas></div>
+<details><summary>Show the numbers</summary><div id="t7"></div></details>
+<div class="cards">
+ <div class="card"><h4>⏱️ The 90-second rule</h4><p>Every US airliner with 44+ seats must prove it can be fully evacuated in <b>90 seconds</b>, in the dark, with <b>half the exits blocked</b>. Fire can make a cabin unsurvivable within minutes, so every second counts.</p><small><a href="https://www.law.cornell.edu/cfr/text/14/25.803">14 CFR 25.803</a> · <a href="https://flightglobal.com/how-evacuation-certification-works/82505.article">FlightGlobal</a></small></div>
+ <div class="card"><h4>🙇 Why the brace position changed</h4><p>FAA crash research found that pushing your hands on the seat in front can <b>shove that seat into your head</b>. The newer guidance: hands grab your lower legs (or stay in your lap), feet flat on the floor.</p><small><a href="https://www.fire.tc.faa.gov/2019Conference/files/Cabin_Safety_II_Operations_and_Design/DeWeeseNewBracePosition/DeWeeseBracePositionPresWeb.pdf">FAA (DeWeese, 2019)</a> · <a href="https://www.faa.gov/data_research/research/med_humanfacs/oamtechreports/2010s/2015/201517">FAA AM-15/17</a></small></div>
+ <div class="card"><h4>🧳 Leave your bags</h4><p>An NTSB study found <b>nearly half</b> of evacuating passengers tried to take carry-on bags. Models show that if half the cabin grabs bags, evacuation takes about <b>38% longer</b>. In the 2016 Emirates 521 fire, passengers grabbed bags against crew orders.</p><small><a href="https://metroairportnews.com/why-some-passengers-grab-their-bags-during-an-evacuation/">Metro Airport News</a> (citing NTSB 2000 study)</small></div>
+</div>
+
+<h2>8. After a crash: how long the NTSB takes, and getting your belongings back</h2>
+<div class="timeline">
+ <div><b>Day 0–1</b><span>NTSB "go-team" arrives and controls the wreckage</span></div>
+ <div><b>~2 weeks</b><span>Preliminary report (facts only, no cause)</span></div>
+ <div><b>12–24 months</b><span>Final report with probable cause</span></div>
+ <div><b>End of investigation</b><span>Belongings the NTSB kept as evidence (like phones) are returned to the owner or family</span></div>
+</div>
+<p class="sub">Items the NTSB doesn't keep are handled by the airline, medical examiner or police. By law, airlines must have a family assistance plan that covers returning passengers' possessions. Source: <a href="https://ntsb.gov/tda/family/Pages/tda-aviation.aspx">NTSB Transportation Disaster Assistance</a>.</p>
+
+<h2>9. Attention vs. reality</h2>
 <p class="sub">Orange: monthly views of Wikipedia's airline-accident list (public attention). Blue: US airline accidents + incidents reported to NTSB that month.</p>
 <div class="chart"><canvas id="c3a" role="img" aria-label="Line chart: monthly views of Wikipedia's airline-accident list"></canvas></div>
 <div class="chart" style="height:220px"><canvas id="c3b" role="img" aria-label="Bar chart: US airline accidents and incidents per month"></canvas></div>
@@ -171,6 +201,18 @@ fetch("data/site_data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
       `<b>Talk about risk with numbers.</b> Attention to crashes jumped far more than the real risk in 2025. Airlines and media can calm fear by sharing rates per flight, not just headlines.`
     ].map(t=>`<li>${t}</li>`).join("");
   }
+  // ---- phase of flight ----
+  const P=d.phases||{};
+  if(P.airline&&P.airline.n){const PA=P.airline.pct, PU=P.all.pct, ks=Object.keys(PA).filter(k=>PA[k]||PU[k]);
+    new Chart(c6,{type:"bar",data:{labels:ks,datasets:[{label:`Airlines (${P.airline.n})`,data:ks.map(k=>PA[k]),backgroundColor:B,borderRadius:4},{label:`All US aviation (${P.all.n.toLocaleString()})`,data:ks.map(k=>PU[k]),backgroundColor:O,borderRadius:4}]},
+      options:{maintainAspectRatio:false,indexAxis:"y",scales:{x:{beginAtZero:true,grid,ticks:{callback:v=>v+"%"}},y:{grid:{display:false}}},plugins:{tooltip:{callbacks:{label:it=>`${it.dataset.label}: ${it.raw}%`}}}}});
+    t6.innerHTML=tbl(P.airline_top_events||[],["phase","occurrence","accidents"],["Phase","What happened","Airline accidents"]);
+    const cf=P.conflicts||[];
+    conflicts.innerHTML=cf.length?tbl(cf.slice(0,15).map(r=>({...r,atc:r.atc_cause?"✔":""})),["date","operator","place","event","atc","deaths"],["Date","Airline","Where","What happened","ATC a cause","Deaths"])+(cf.length>15?`<p class="sub">+${cf.length-15} more</p>`:""):"";}
+  // ---- survivability ----
+  const SV=d.survival||[];
+  if(SV.length){new Chart(c7,{type:"bar",data:{labels:SV.map(r=>r.period),datasets:[{label:"% who survived",data:SV.map(r=>r.survived_pct),backgroundColor:B,borderRadius:4}]},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:100,grid,ticks:{callback:v=>v+"%"}},x:{grid:{display:false}}},plugins:{legend:{display:false}}}});
+    t7.innerHTML=tbl(SV,["period","accidents","aboard","died","survived_pct"],["Years","Serious accidents","People on board","Died","Survived %"]);}
   // ---- clickable crashes ----
   const E=d.airline_events||[], esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const title=e=>esc(e.operator||e.aircraft||"Airline accident");
