@@ -13,7 +13,7 @@
  .tile{background:var(--card);border-radius:10px;padding:16px} .tile b{display:block;font-size:1.8rem} .tile span{color:var(--muted);font-size:.9rem}
  .chart{position:relative;height:320px} details{margin:8px 0 0} summary{cursor:pointer;color:var(--blue)}
  table.mys td{text-align:left;vertical-align:top} table.mys td:nth-child(3){text-align:right}
- table{border-collapse:collapse;font-size:.85rem;margin-top:8px} td,th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:right} th{color:var(--muted)}
+ table{border-collapse:collapse;font-size:.85rem;margin-top:8px} td,th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:right} th{color:var(--muted)} .lt td,.lt th{text-align:left} .lt td:first-child{white-space:nowrap}
  .news li{margin:6px 0} .news small{color:var(--muted)} footer{color:var(--muted);font-size:.8rem;margin-top:48px}
  .toggle{display:flex;gap:8px;margin:20px 0 0} .toggle button{font:inherit;padding:8px 16px;border-radius:20px;border:1px solid #ccc;background:#fff;cursor:pointer} .toggle button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
  .row{display:grid;grid-template-columns:100px 1fr 70px;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;align-items:center} .row:hover{background:var(--card)}
@@ -76,11 +76,11 @@
 
 <h2>6. Close calls: runway incursions, midair collisions and ATC</h2>
 <p class="sub">US airline accidents involving a runway incursion, midair or ground collision, or where the NTSB named air traffic control as a cause.</p>
-<div id="conflicts"></div>
+<div id="conflicts" class="lt"></div>
 
 <h2>7. Can you survive a plane crash?</h2>
 <p class="sub">In serious US airline accidents (plane destroyed or someone killed), the share of people on board who survived. 9/11 hijackings excluded.</p>
-<div class="chart"><canvas id="c7" role="img" aria-label="Bar chart: percent of people on board who survived serious US airline accidents, by 5-year period"></canvas></div>
+<div class="chart"><canvas id="c7" role="img" aria-label="Bar chart: percent of people on board who survived serious US airline accidents, by decade"></canvas></div>
 <details><summary>Show the numbers</summary><div id="t7"></div></details>
 <div class="cards">
  <div class="card"><h4>⏱️ The 90-second rule</h4><p>Every US airliner with 44+ seats must prove it can be fully evacuated in <b>90 seconds</b>, in the dark, with <b>half the exits blocked</b>. Fire can make a cabin unsurvivable within minutes, so every second counts.</p><small><a href="https://www.law.cornell.edu/cfr/text/14/25.803">14 CFR 25.803</a> · <a href="https://flightglobal.com/how-evacuation-certification-works/82505.article">FlightGlobal</a></small></div>
@@ -210,7 +210,8 @@ fetch("data/site_data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
     const cf=P.conflicts||[];
     conflicts.innerHTML=cf.length?tbl(cf.slice(0,15).map(r=>({...r,atc:r.atc_cause?"✔":""})),["date","operator","place","event","atc","deaths"],["Date","Airline","Where","What happened","ATC a cause","Deaths"])+(cf.length>15?`<p class="sub">+${cf.length-15} more</p>`:""):"";}
   // ---- survivability ----
-  const SV=d.survival||[];
+  const SV0=d.survival||[], SB=[["1996–2005",1996,2005],["2006–2015",2006,2015],["2016–today",2016,9999]];
+  const SV=SV0.length?SB.map(([period,a,b])=>{const rs=SV0.filter(r=>+r.period.slice(0,4)>=a&&+r.period.slice(0,4)<=b),s=k=>rs.reduce((t,r)=>t+r[k],0),ab=s("aboard"),di=s("died");return{period,accidents:s("accidents"),aboard:ab,died:di,survived_pct:ab?Math.round(1000*(ab-di)/ab)/10:0}}):[];
   if(SV.length){new Chart(c7,{type:"bar",data:{labels:SV.map(r=>r.period),datasets:[{label:"% who survived",data:SV.map(r=>r.survived_pct),backgroundColor:B,borderRadius:4}]},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:100,grid,ticks:{callback:v=>v+"%"}},x:{grid:{display:false}}},plugins:{legend:{display:false}}}});
     t7.innerHTML=tbl(SV,["period","accidents","aboard","died","survived_pct"],["Years","Serious accidents","People on board","Died","Survived %"]);}
   // ---- clickable crashes ----
