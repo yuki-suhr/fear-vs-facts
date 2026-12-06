@@ -10,8 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get -qq update && sudo apt-get -qq install -y mdbtools
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install pandas duckdb tabulate
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
       - run: python scripts/build_data.py && python scripts/validate_data.py && python scripts/run_sql.py && python scripts/update_readme.py
       - run: |
           git config user.name "data-bot"; git config user.email "actions@users.noreply.github.com"
