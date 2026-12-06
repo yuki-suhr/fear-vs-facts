@@ -118,7 +118,8 @@ Note: recent months undercount because NTSB adds reports with a delay. Counts, n
 function view(v){us.hidden=v!=="us";world.hidden=v!=="world";bUS.classList.toggle("on",v==="us");bW.classList.toggle("on",v==="world")}
 const B="#257de0",O="#f47230",grid={color:"#eee"};
 Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.color="#666";
-const tbl=(rows,cols,labels)=>"<table><tr>"+labels.map(l=>`<th>${l}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td>${c==="year"?r[c]:(r[c]??"").toLocaleString()}</td>`).join("")+"</tr>").join("")+"</table>";
+const H=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])), safeUrl=u=>/^https?:\/\//i.test(u||"")?H(u):"#";
+const tbl=(rows,cols,labels)=>"<table><tr>"+labels.map(l=>`<th>${l}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td>${H(c==="year"?r[c]:(r[c]??"").toLocaleString())}</td>`).join("")+"</tr>").join("")+"</table>";
 fetch("data/site_data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   const thisYear=new Date().getFullYear(), y=d.yearly.filter(r=>r.year<thisYear), yrs=y.map(r=>r.year);
   const f=y[0], l=y[y.length-1], pct=(a,b)=>Math.round((b/a-1)*100);
@@ -147,7 +148,7 @@ fetch("data/site_data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   const lastEv=d.ntsb_last_event.slice(0,7);
   new Chart(c3a,{type:"line",data:{labels:months,datasets:[{label:"Wikipedia views",data:a.map(r=>r.views),borderColor:O,backgroundColor:O,borderWidth:2,pointRadius:0}]},options:{...opts,plugins:{legend:{display:false},title:{display:true,text:"Public attention (views / month)",align:"start"}}}});
   new Chart(c3b,{type:"bar",data:{labels:months,datasets:[{label:"Airline events",data:months.map(m=>m<=lastEv?(ev[m]||0):null),backgroundColor:B,borderRadius:2}]},options:{...opts,plugins:{legend:{display:false},title:{display:true,text:"US airline accidents + incidents / month (NTSB)",align:"start"}}}});
-  news.innerHTML=(d.news.length?d.news.slice(0,25).map(n=>`<li><a href="${n.url}" target="_blank" rel="noopener">${n.title.replace(/</g,"&lt;")}</a> <small>${n.source} · ${n.date.slice(0,4)}-${n.date.slice(4,6)}-${n.date.slice(6,8)}</small></li>`).join(""):"<li>Headlines appear after the first weekly update.</li>");
+  news.innerHTML=(d.news.length?d.news.slice(0,25).map(n=>`<li><a href="${safeUrl(n.url)}" target="_blank" rel="noopener">${H(n.title)}</a> <small>${H(n.source)} · ${H(n.date.slice(0,4)+"-"+n.date.slice(4,6)+"-"+n.date.slice(6,8))}</small></li>`).join(""):"<li>Headlines appear after the first weekly update.</li>");
   const w=d.world||[], wy=w.map(r=>r.year);
   if(w.length){const a0=w[0],a1=w[w.length-1];
   wtiles.innerHTML=[[pct(a0.fatal_accidents_per_m_flights,a1.fatal_accidents_per_m_flights)+"%",`fatal crash rate per flight, ${a0.year}→${a1.year}`],[pct(a0.deaths_per_m_passengers,a1.deaths_per_m_passengers)+"%",`deaths per passenger, ${a0.year}→${a1.year}`],[Math.round(1/a1.fatal_accidents_per_m_flights*10)/10+"M",`flights per fatal crash in ${a1.year}`]].map(([a,b])=>`<div class="tile"><b>${a}</b><span>${b}</span></div>`).join("");
@@ -187,7 +188,7 @@ fetch("data/site_data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
     <div class="links"><a target="_blank" rel="noopener" href="https://data.ntsb.gov/Docket/?NTSBNumber=${encodeURIComponent(e.ntsb_no)}">📁 NTSB docket (files, photos)</a>
     ${/MA\d/.test(e.ntsb_no)?`<a target="_blank" rel="noopener" href="https://www.ntsb.gov/investigations/Pages/${encodeURIComponent(e.ntsb_no)}.aspx">🔎 NTSB investigation page</a>`:""}
     <a target="_blank" rel="noopener" href="https://news.google.com/search?q=${q}">📰 News articles</a></div>
-    ${near.length?"<h4>Headlines from that week</h4><ul>"+near.slice(0,5).map(n=>`<li><a target="_blank" rel="noopener" href="${esc(n.url)}">${esc(n.title)}</a></li>`).join("")+"</ul>":""}
+    ${near.length?"<h4>Headlines from that week</h4><ul>"+near.slice(0,5).map(n=>`<li><a target="_blank" rel="noopener" href="${safeUrl(n.url)}">${esc(n.title)}</a></li>`).join("")+"</ul>":""}
     <p class="sub" style="font-size:.8rem">Older cases may not have a docket online.</p>`;
     dlg.showModal();};
   window.showYear=yr=>{const list=E.map((e,i)=>[e,i]).filter(([e])=>e.date.startsWith(yr)).sort((a,b)=>b[0].deaths-a[0].deaths);
@@ -201,12 +202,12 @@ fetch("data/site_data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   let pick="All", more=false, all=false;
   const match=e=>pick==="All"||(e.operator||"").toLowerCase().includes(pick.toLowerCase());
   window.drawList=()=>{const fo=fatalOnly.checked, list=E.map((e,i)=>[e,i]).filter(([e])=>(!fo||e.deaths>0)&&match(e));
-    const chip=a=>`<button class="${a===pick?"on":""}" onclick='setPick(${JSON.stringify(a)})'>${esc(a)}${a!=="All"?` <small>${counts[a]||0}</small>`:""}</button>`;
+    const names=["All",...MAIN,...others], chip=a=>`<button class="${a===pick?"on":""}" onclick="setPick(names_[${names.indexOf(a)}])">${esc(a)}${a!=="All"?` <small>${counts[a]||0}</small>`:""}</button>`;
     chips.innerHTML=["All",...MAIN].map(chip).join("")+(more?others.map(chip).join(""):"")+`<button class="more" onclick="toggleMore()">${more?"Show less":`Show more (${others.length})`}</button>`;
     count.textContent=`· ${list.length} ${fo?"fatal crashes":"accidents"} · ${list.reduce((s,[e])=>s+e.deaths,0)} deaths`;
     const shown=all?list:list.slice(0,10);
     fatalList.innerHTML=(shown.map(([e,i])=>row(e,i)).join("")+(list.length>10?`<button class="morelist" onclick="toggleAll()">${all?"Show less ▲":`Show more ▼ (${list.length-10} more)`}</button>`:""))||`<p class="sub">No ${fo?"fatal crashes":"accidents"} for ${esc(pick)}. Try unticking "Fatal crashes only".</p>`;};
-  window.setPick=a=>{pick=a;all=false;drawList()}; window.toggleAll=()=>{all=!all;drawList();if(!all)chips.scrollIntoView({behavior:"smooth"})}; window.toggleMore=()=>{more=!more;drawList()};
+  window.names_=["All",...MAIN,...others]; window.setPick=a=>{pick=a;all=false;drawList()}; window.toggleAll=()=>{all=!all;drawList();if(!all)chips.scrollIntoView({behavior:"smooth"})}; window.toggleMore=()=>{more=!more;drawList()};
   fatalOnly.onchange=drawList; drawList();
   upd.textContent=d.updated;
 });
