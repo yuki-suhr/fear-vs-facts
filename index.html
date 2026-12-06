@@ -30,101 +30,69 @@
  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0} .card{background:var(--card);border-radius:10px;padding:12px 16px} .card h4{margin:4px 0} .card p{margin:6px 0;font-size:.92rem} .card small{color:var(--muted)}
  .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0} .timeline div{border-top:4px solid var(--blue);padding:8px 4px} .timeline b{display:block;font-size:1.05rem} .timeline span{color:var(--muted);font-size:.9rem}
  .note{background:#fff7ef;border-left:4px solid var(--orange);padding:10px 14px;border-radius:6px}
+ body{background:#f3f5f8}
+ .hero{background:linear-gradient(135deg,#0f2b52,#257de0);color:#fff;border-radius:16px;padding:28px 24px 22px} .hero .sub{color:#d6e6fb} .hero .toggle button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)} .hero .toggle button.on{background:#fff;color:#0f2b52;border-color:#fff}
+ .nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;background:rgba(243,245,248,.95);backdrop-filter:blur(6px);padding:10px 0;margin:8px 0 0;white-space:nowrap} .nav a{padding:6px 12px;border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;font-size:.9rem;box-shadow:0 1px 2px rgba(0,0,0,.08)} .nav a:hover{background:var(--blue);color:#fff}
+ .chapter{margin:28px 0;scroll-margin-top:60px} .chead span{color:var(--blue);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em} h2.ct{font-size:1.6rem;margin:2px 0 4px} .chead p{color:var(--muted);margin:0 0 12px}
+ .card2{background:#fff;border-radius:14px;padding:4px 22px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)} .card2 h2{font-size:1.15rem;margin:18px 0 4px} .card2 .card{background:var(--card)}
+ .chapter .tiles .tile{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)} .chapter .findings{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)} #world .tiles{margin-top:0}
+ @media (max-width:600px){.tiles{grid-template-columns:1fr 1fr;gap:8px} .tile{padding:12px} .card2{padding:2px 14px 16px} h2.ct{font-size:1.3rem} .hero{padding:20px 16px}}
 </style>
 </head>
 <body><main>
+<header class="hero">
 <h1>✈️ Fear vs. Facts</h1>
 <p class="sub">Is US flying actually getting more dangerous, or are we just hearing about it more? 30 years of NTSB data vs. public attention. Updated automatically every week.</p>
 <div class="toggle"><button id="bUS" class="on" onclick="view('us')">🇺🇸 US only</button><button id="bW" onclick="view('world')">🌍 Worldwide</button></div>
+</header>
+<nav class="nav"><a href="#trends">📉 Trends</a><a href="#explore">🔎 Crashes</a><a href="#why">⚙️ Why</a><a href="#survive">🛟 Survival</a><a href="#fear">📣 Fear vs facts</a><a href="#about">👋 About</a></nav>
+<section class="chapter" id="trends">
+<div class="chead"><span>Part 1</span><h2 class="ct">📉 Is flying getting more dangerous?</h2><p>The big picture, in numbers. Use the US / Worldwide switch at the top.</p></div>
 <div id="us">
 <div class="tiles" id="tiles"></div>
 <div class="findings"><h3>🔑 Key findings</h3><ul id="findings"></ul></div>
-
-<h2>1. All US aviation accidents per year</h2>
+<div class="card2">
+<h2>All US aviation accidents per year</h2>
 <p class="sub">Every civil aircraft (airlines, private planes, helicopters). Source: NTSB.</p>
 <div class="chart"><canvas id="c1" role="img" aria-label="Line chart: all US aviation accidents and fatal accidents per year since 1996"></canvas></div>
 <details><summary>Show the numbers</summary><div id="t1"></div></details>
-
-<h2>2. US airline (Part 121) deaths per year</h2>
+</div>
+<div class="card2">
+<h2>Risk per flight: US airline accidents per million flights</h2>
+<p class="sub">Counts can mislead because flying grows. This divides airline accidents by US airline departures (World Bank / ICAO). Most airline "accidents" are injuries like severe turbulence, not crashes.</p>
+<div class="chart"><canvas id="c4" role="img" aria-label="Line chart: US airline accidents per million flights"></canvas></div>
+<details><summary>Show the numbers</summary><div id="t4"></div></details>
+</div>
+<div class="card2">
+<h2>US airline (Part 121) deaths per year</h2>
 <p class="sub">Rare, but spiky. 2001 includes the four 9/11 hijacked flights (counts people aboard).</p>
 <p class="sub">👆 <b>Click any bar</b> to see every airline accident that year.</p>
 <div class="chart"><canvas id="c2" role="img" aria-label="Bar chart: US airline deaths per year since 1996. Click a bar for that year's crashes."></canvas></div>
 <details><summary>Show the numbers</summary><div id="t2"></div></details>
-<h3>US airline crashes since 1996</h3>
-<p class="sub">Filter by airline, then click a row for details: exact time, deaths, NTSB files, news.</p>
-<div class="chips" id="chips"></div>
-<label class="sub"><input type="checkbox" id="fatalOnly" checked> Fatal crashes only</label> <span class="sub" id="count"></span>
-<div id="fatalList"></div>
-
-<h2>3. Risk per flight: US airline accidents per million flights</h2>
-<p class="sub">Counts can mislead because flying grows. This divides airline accidents by US airline departures (World Bank / ICAO). Most airline "accidents" are injuries like severe turbulence, not crashes.</p>
-<div class="chart"><canvas id="c4" role="img" aria-label="Line chart: US airline accidents per million flights"></canvas></div>
-<details><summary>Show the numbers</summary><div id="t4"></div></details>
-
-<h2>4. What causes accidents? (NTSB findings, 2008–today)</h2>
-<p class="sub">Share of accidents where the NTSB named each cause. One accident can have more than one cause, so bars add up to more than 100%.</p>
-<div class="chart" style="height:360px"><canvas id="c5" role="img" aria-label="Bar chart: share of accidents by NTSB cause category, airlines versus all US aviation"></canvas></div>
-<details><summary>Top 8 specific causes for airline accidents</summary><div id="t5"></div></details>
-
-<h2>💡 What should airlines and regulators do?</h2>
-<div class="findings"><ul id="recs"></ul></div>
-
-<h2>5. When do accidents happen? Phase of flight (2008–today)</h2>
-<p class="sub">The phase when the NTSB's "defining event" happened. Airlines vs. all US aviation.</p>
-<div class="chart" style="height:380px"><canvas id="c6" role="img" aria-label="Bar chart: share of accidents by phase of flight, airlines versus all US aviation"></canvas></div>
-<details><summary>Most common airline accident types</summary><div id="t6"></div></details>
-
-<h2>6. Close calls: runway incursions, midair collisions and ATC</h2>
-<p class="sub">US airline accidents involving a runway incursion, midair or ground collision, or where the NTSB named air traffic control as a cause.</p>
-<div id="conflicts" class="lt"></div>
-
-<h2>7. Big jets vs. regional vs. charter</h2>
-<p class="sub">Deaths in US accidents by type of operator. Commuter and charter flights (FAA Part 135: small planes, air taxis, air tours) are far deadlier than airline flights. 9/11 hijackings excluded. These are counts, not rates per flight.</p>
-<div class="chart"><canvas id="c8" role="img" aria-label="Grouped bar chart: deaths by operator type per decade"></canvas></div>
-<details><summary>Show the numbers</summary><div id="t8" class="lt"></div></details>
-<h2>8. Can you survive a plane crash?</h2>
-<p class="sub">In serious US airline accidents (plane destroyed or someone killed), the share of people on board who survived. 9/11 hijackings excluded.</p>
-<div class="chart"><canvas id="c7" role="img" aria-label="Bar chart: percent of people on board who survived serious US airline accidents, by decade"></canvas></div>
-<details><summary>Show the numbers</summary><div id="t7"></div></details>
-<div class="cards">
- <div class="card"><h4>⏱️ The 90-second rule</h4><p>Every US airliner with 44+ seats must prove it can be fully evacuated in <b>90 seconds</b>, in the dark, with <b>half the exits blocked</b>. Fire can make a cabin unsurvivable within minutes, so every second counts.</p><small><a href="https://www.law.cornell.edu/cfr/text/14/25.803">14 CFR 25.803</a> · <a href="https://flightglobal.com/how-evacuation-certification-works/82505.article">FlightGlobal</a></small></div>
- <div class="card"><h4>🙇 Why the brace position changed</h4><p>FAA crash research found that pushing your hands on the seat in front can <b>shove that seat into your head</b>. The newer guidance: hands grab your lower legs (or stay in your lap), feet flat on the floor.</p><small><a href="https://www.fire.tc.faa.gov/2019Conference/files/Cabin_Safety_II_Operations_and_Design/DeWeeseNewBracePosition/DeWeeseBracePositionPresWeb.pdf">FAA (DeWeese, 2019)</a> · <a href="https://www.faa.gov/data_research/research/med_humanfacs/oamtechreports/2010s/2015/201517">FAA AM-15/17</a></small></div>
- <div class="card"><h4>🧳 Leave your bags</h4><p>An NTSB study found <b>nearly half</b> of evacuating passengers tried to take carry-on bags. Models show that if half the cabin grabs bags, evacuation takes about <b>38% longer</b>. In the 2016 Emirates 521 fire, passengers grabbed bags against crew orders.</p><small><a href="https://metroairportnews.com/why-some-passengers-grab-their-bags-during-an-evacuation/">Metro Airport News</a> (citing NTSB 2000 study)</small></div>
 </div>
-
-<h2>9. After a crash: how long the NTSB takes, and getting your belongings back</h2>
-<div class="timeline">
- <div><b>Day 0–1</b><span>NTSB "go-team" arrives and controls the wreckage</span></div>
- <div><b>~2 weeks</b><span>Preliminary report (facts only, no cause)</span></div>
- <div><b>12–24 months</b><span>Final report with probable cause</span></div>
- <div><b>End of investigation</b><span>Belongings the NTSB kept as evidence (like phones) are returned to the owner or family</span></div>
-</div>
-<p class="sub">Items the NTSB doesn't keep are handled by the airline, medical examiner or police. By law, airlines must have a family assistance plan that covers returning passengers' possessions. Source: <a href="https://ntsb.gov/tda/family/Pages/tda-aviation.aspx">NTSB Transportation Disaster Assistance</a>.</p>
-
-<h2>10. Attention vs. reality</h2>
-<p class="sub">Orange: monthly views of Wikipedia's airline-accident list (public attention). Blue: US airline accidents + incidents reported to NTSB that month.</p>
-<div class="chart"><canvas id="c3a" role="img" aria-label="Line chart: monthly views of Wikipedia's airline-accident list"></canvas></div>
-<div class="chart" style="height:220px"><canvas id="c3b" role="img" aria-label="Bar chart: US airline accidents and incidents per month"></canvas></div>
-
 </div>
 <div id="world" hidden>
 <div class="tiles" id="wtiles"></div>
-<h2>1. Fatal airliner accidents per million flights (worldwide)</h2>
+<h2>Fatal airliner accidents per million flights (worldwide)</h2>
 <p class="sub">Rates, not counts, so growth in flying is accounted for. Source: Aviation Safety Network + ICAO, via Our World in Data.</p>
 <div class="chart"><canvas id="w1" role="img" aria-label="Line chart: worldwide fatal airliner accidents per million flights"></canvas></div>
-<h2>2. Deaths per million passengers (worldwide)</h2>
+<h2>Deaths per million passengers (worldwide)</h2>
 <p class="sub" style="font-size:.85rem">Cause breakdowns are US-only (NTSB). Switch to 🇺🇸 US only to see them.</p>
 <p class="sub">Spikes = single big crashes (2014: MH370 + MH17).</p>
 <div class="chart"><canvas id="w2" role="img" aria-label="Bar chart: worldwide deaths per million passengers"></canvas></div>
 <details><summary>Show the numbers</summary><div id="wt"></div></details>
 </div>
-
-<h2>✈️ From the cabin: O'Hare, summer 2026</h2>
-<p class="note" style="border-color:var(--blue);background:#eef5fd">I worked as a flight attendant at Chicago O'Hare this summer, when several American Airlines jets blew tires on the ground (<a href="https://abc7chicago.com/post/emergency-response-seen-chicago-ohare-airport-live/19740311/">ABC7</a>). Every one made national news, and passengers asked me if flying was safe anymore. Events like these are usually NTSB "incidents", not accidents: no one is hurt and they rarely change the safety statistics. What changed was how much coverage they got after the DCA crash. That gap between what people feel and what the data says is why I built this.</p>
-
-<h2>Fact check: the DCA midair collision (Jan 29, 2025)</h2>
-<p class="note">Right after the crash, President Trump blamed FAA diversity (DEI) hiring <a href="https://www.axios.com/2025/01/30/trump-gop-american-airlines-crash-dei">without evidence</a>. The NTSB's final finding (Jan 27, 2026): the helicopter crew was qualified and rested; the probable cause included an FAA helicopter route placed too close to the runway approach and air traffic control failures. NTSB called it "100% preventable." <a href="https://www.cbsnews.com/news/ntsb-finds-series-systemic-failures-led-to-dc-midair-crash-reagan-airport/">CBS News</a></p>
-
+</section>
+<section class="chapter" id="explore">
+<div class="chead"><span>Part 2</span><h2 class="ct">🔎 Explore the crashes</h2><p>Every US airline crash since 1996, plus the world's unsolved cases.</p></div>
+<div class="card2">
+<h2>US airline crashes since 1996</h2>
+<p class="sub">Filter by airline, then click a row for details: exact time, deaths, NTSB files, news.</p>
+<div class="chips" id="chips"></div>
+<label class="sub"><input type="checkbox" id="fatalOnly" checked> Fatal crashes only</label> <span class="sub" id="count"></span>
+<div id="fatalList"></div>
+</div>
+<div class="card2">
 <h2>🌍 Global mysteries and unresolved crashes</h2>
 <p class="sub">Outside the US (NTSB data above is US-only). Cases where the cause is unknown, disputed, or no final report exists.</p>
 <table class="mys"><tr><th>Year</th><th>Flight</th><th>Deaths</th><th>What we know</th><th>Status</th></tr>
@@ -135,15 +103,91 @@
 <tr><td>2025</td><td>Air India 171</td><td>260</td><td>Both fuel switches moved to cutoff 3 seconds after takeoff. No mechanical fault found. Why they moved is unexplained.</td><td>⏳ Final report pending</td></tr>
 </table>
 <p class="sub" style="font-size:.8rem">Sources: <a href="https://www.malaymail.com/news/malaysia/2026/03/09/ocean-infinity-ends-latest-mh370-hunt-after-151-days-at-sea-mapping-140000-sq-km-with-no-new-clues/211959">Malay Mail</a>, <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/05/probe-into-fatal-china-eastern-plane-crash-points-to-deliberate-fuel-cut-off">The Star</a>, <a href="https://en.wikipedia.org/wiki/Air_India_Flight_171">Air India 171</a>, <a href="https://aviation-safety.net/">Aviation Safety Network</a></p>
-
+</div>
+</section>
+<section class="chapter" id="why">
+<div class="chead"><span>Part 3</span><h2 class="ct">⚙️ Why and when crashes happen</h2><p>Causes, phase of flight, close calls and who flies the plane.</p></div>
+<div class="card2">
+<h2>What causes accidents? (NTSB findings, 2008–today)</h2>
+<p class="sub">Share of accidents where the NTSB named each cause. One accident can have more than one cause, so bars add up to more than 100%.</p>
+<div class="chart" style="height:360px"><canvas id="c5" role="img" aria-label="Bar chart: share of accidents by NTSB cause category, airlines versus all US aviation"></canvas></div>
+<details><summary>Top 8 specific causes for airline accidents</summary><div id="t5"></div></details>
+</div>
+<div class="card2">
+<h2>When do accidents happen? Phase of flight (2008–today)</h2>
+<p class="sub">The phase when the NTSB's "defining event" happened. Airlines vs. all US aviation.</p>
+<div class="chart" style="height:380px"><canvas id="c6" role="img" aria-label="Bar chart: share of accidents by phase of flight, airlines versus all US aviation"></canvas></div>
+<details><summary>Most common airline accident types</summary><div id="t6"></div></details>
+</div>
+<div class="card2">
+<h2>Close calls: runway incursions, midair collisions and ATC</h2>
+<p class="sub">US airline accidents involving a runway incursion, midair or ground collision, or where the NTSB named air traffic control as a cause.</p>
+<details><summary>Show the 15 most recent</summary><div id="conflicts" class="lt"></div></details>
+</div>
+<div class="card2">
+<h2>Big jets vs. regional vs. charter</h2>
+<p class="sub">Deaths in US accidents by type of operator. Commuter and charter flights (FAA Part 135: small planes, air taxis, air tours) are far deadlier than airline flights. 9/11 hijackings excluded. These are counts, not rates per flight.</p>
+<div class="chart"><canvas id="c8" role="img" aria-label="Grouped bar chart: deaths by operator type per decade"></canvas></div>
+<details><summary>Show the numbers</summary><div id="t8" class="lt"></div></details>
+</div>
+<div class="card2">
+<h2>💡 What should airlines and regulators do?</h2>
+<div class="findings"><ul id="recs"></ul></div>
+</div>
+</section>
+<section class="chapter" id="survive">
+<div class="chead"><span>Part 4</span><h2 class="ct">🛟 Surviving a crash, and what comes after</h2><p>Your odds, what helps, and how long the investigation takes.</p></div>
+<div class="card2">
+<h2>Can you survive a plane crash?</h2>
+<p class="sub">In serious US airline accidents (plane destroyed or someone killed), the share of people on board who survived. 9/11 hijackings excluded.</p>
+<div class="chart"><canvas id="c7" role="img" aria-label="Bar chart: percent of people on board who survived serious US airline accidents, by decade"></canvas></div>
+<details><summary>Show the numbers</summary><div id="t7"></div></details>
+<div class="cards">
+ <div class="card"><h4>⏱️ The 90-second rule</h4><p>Every US airliner with 44+ seats must prove it can be fully evacuated in <b>90 seconds</b>, in the dark, with <b>half the exits blocked</b>. Fire can make a cabin unsurvivable within minutes, so every second counts.</p><small><a href="https://www.law.cornell.edu/cfr/text/14/25.803">14 CFR 25.803</a> · <a href="https://flightglobal.com/how-evacuation-certification-works/82505.article">FlightGlobal</a></small></div>
+ <div class="card"><h4>🙇 Why the brace position changed</h4><p>FAA crash research found that pushing your hands on the seat in front can <b>shove that seat into your head</b>. The newer guidance: hands grab your lower legs (or stay in your lap), feet flat on the floor.</p><small><a href="https://www.fire.tc.faa.gov/2019Conference/files/Cabin_Safety_II_Operations_and_Design/DeWeeseNewBracePosition/DeWeeseBracePositionPresWeb.pdf">FAA (DeWeese, 2019)</a> · <a href="https://www.faa.gov/data_research/research/med_humanfacs/oamtechreports/2010s/2015/201517">FAA AM-15/17</a></small></div>
+ <div class="card"><h4>🧳 Leave your bags</h4><p>An NTSB study found <b>nearly half</b> of evacuating passengers tried to take carry-on bags. Models show that if half the cabin grabs bags, evacuation takes about <b>38% longer</b>. In the 2016 Emirates 521 fire, passengers grabbed bags against crew orders.</p><small><a href="https://metroairportnews.com/why-some-passengers-grab-their-bags-during-an-evacuation/">Metro Airport News</a> (citing NTSB 2000 study)</small></div>
+</div>
+</div>
+<div class="card2">
+<h2>After a crash: how long the NTSB takes, and getting your belongings back</h2>
+<div class="timeline">
+ <div><b>Day 0–1</b><span>NTSB "go-team" arrives and controls the wreckage</span></div>
+ <div><b>~2 weeks</b><span>Preliminary report (facts only, no cause)</span></div>
+ <div><b>12–24 months</b><span>Final report with probable cause</span></div>
+ <div><b>End of investigation</b><span>Belongings the NTSB kept as evidence (like phones) are returned to the owner or family</span></div>
+</div>
+<p class="sub">Items the NTSB doesn't keep are handled by the airline, medical examiner or police. By law, airlines must have a family assistance plan that covers returning passengers' possessions. Source: <a href="https://ntsb.gov/tda/family/Pages/tda-aviation.aspx">NTSB Transportation Disaster Assistance</a>.</p>
+</div>
+</section>
+<section class="chapter" id="fear">
+<div class="chead"><span>Part 5</span><h2 class="ct">📣 Fear vs. facts</h2><p>How much attention crashes get, compared with how often they happen.</p></div>
+<div class="card2">
+<h2>Attention vs. reality</h2>
+<p class="sub">Orange: monthly views of Wikipedia's airline-accident list (public attention). Blue: US airline accidents + incidents reported to NTSB that month.</p>
+<div class="chart"><canvas id="c3a" role="img" aria-label="Line chart: monthly views of Wikipedia's airline-accident list"></canvas></div>
+<div class="chart" style="height:220px"><canvas id="c3b" role="img" aria-label="Bar chart: US airline accidents and incidents per month"></canvas></div>
+</div>
+<div class="card2">
+<h2>✈️ From the cabin: O'Hare, summer 2026</h2>
+<p class="note" style="border-color:var(--blue);background:#eef5fd">I worked as a flight attendant at Chicago O'Hare this summer, when several American Airlines jets blew tires on the ground (<a href="https://abc7chicago.com/post/emergency-response-seen-chicago-ohare-airport-live/19740311/">ABC7</a>). Every one made national news, and passengers asked me if flying was safe anymore. Events like these are usually NTSB "incidents", not accidents: no one is hurt and they rarely change the safety statistics. What changed was how much coverage they got after the DCA crash. That gap between what people feel and what the data says is why I built this.</p>
+</div>
+<div class="card2">
+<h2>Fact check: the DCA midair collision (Jan 29, 2025)</h2>
+<p class="note">Right after the crash, President Trump blamed FAA diversity (DEI) hiring <a href="https://www.axios.com/2025/01/30/trump-gop-american-airlines-crash-dei">without evidence</a>. The NTSB's final finding (Jan 27, 2026): the helicopter crew was qualified and rested; the probable cause included an FAA helicopter route placed too close to the runway approach and air traffic control failures. NTSB called it "100% preventable." <a href="https://www.cbsnews.com/news/ntsb-finds-series-systemic-failures-led-to-dc-midair-crash-reagan-airport/">CBS News</a></p>
+</div>
+<div class="card2">
 <h2>📰 Latest airline-incident headlines</h2>
 <p class="sub">Pulled weekly from US news (GDELT news index + Google News).</p>
 <ul class="news" id="news"></ul>
-
+</div>
+</section>
+<section class="chapter" id="about">
+<div class="card2">
 <h2>👋 About me</h2>
 <p>I'm Yuki, a former flight attendant moving into data analytics. I built this end-to-end: Python data pipeline, SQL analysis, automated weekly updates, and this interactive site.</p>
 <div class="links"><a href="resume.pdf" id="resume" target="_blank" rel="noopener">📄 Resume</a> <a href="https://github.com/yuki-suhr/fear-vs-facts">💻 Code on GitHub</a> <a href="https://github.com/yuki-suhr/fear-vs-facts/blob/main/data/sql_results.md">🧮 SQL analysis</a></div>
-
+</div>
+</section>
 <footer>Built by Yuki · Python, pandas, GitHub Actions, Chart.js · Data: <a href="https://data.ntsb.gov/avdata/">NTSB</a>, <a href="https://wikimedia.org/api/rest_v1/">Wikimedia</a>, <a href="https://www.gdeltproject.org/">GDELT</a> · Last updated: <span id="upd"></span><br>
 Note: recent months undercount because NTSB adds reports with a delay. Counts, not rates per flight.</footer>
 </main>
