@@ -78,7 +78,11 @@
 <p class="sub">US airline accidents involving a runway incursion, midair or ground collision, or where the NTSB named air traffic control as a cause.</p>
 <div id="conflicts" class="lt"></div>
 
-<h2>7. Can you survive a plane crash?</h2>
+<h2>7. Big jets vs. regional vs. charter</h2>
+<p class="sub">Deaths in US accidents by type of operator. Commuter and charter flights (FAA Part 135: small planes, air taxis, air tours) are far deadlier than airline flights. 9/11 hijackings excluded. These are counts, not rates per flight.</p>
+<div class="chart"><canvas id="c8" role="img" aria-label="Grouped bar chart: deaths by operator type per decade"></canvas></div>
+<details><summary>Show the numbers</summary><div id="t8" class="lt"></div></details>
+<h2>8. Can you survive a plane crash?</h2>
 <p class="sub">In serious US airline accidents (plane destroyed or someone killed), the share of people on board who survived. 9/11 hijackings excluded.</p>
 <div class="chart"><canvas id="c7" role="img" aria-label="Bar chart: percent of people on board who survived serious US airline accidents, by decade"></canvas></div>
 <details><summary>Show the numbers</summary><div id="t7"></div></details>
@@ -88,7 +92,7 @@
  <div class="card"><h4>🧳 Leave your bags</h4><p>An NTSB study found <b>nearly half</b> of evacuating passengers tried to take carry-on bags. Models show that if half the cabin grabs bags, evacuation takes about <b>38% longer</b>. In the 2016 Emirates 521 fire, passengers grabbed bags against crew orders.</p><small><a href="https://metroairportnews.com/why-some-passengers-grab-their-bags-during-an-evacuation/">Metro Airport News</a> (citing NTSB 2000 study)</small></div>
 </div>
 
-<h2>8. After a crash: how long the NTSB takes, and getting your belongings back</h2>
+<h2>9. After a crash: how long the NTSB takes, and getting your belongings back</h2>
 <div class="timeline">
  <div><b>Day 0–1</b><span>NTSB "go-team" arrives and controls the wreckage</span></div>
  <div><b>~2 weeks</b><span>Preliminary report (facts only, no cause)</span></div>
@@ -97,7 +101,7 @@
 </div>
 <p class="sub">Items the NTSB doesn't keep are handled by the airline, medical examiner or police. By law, airlines must have a family assistance plan that covers returning passengers' possessions. Source: <a href="https://ntsb.gov/tda/family/Pages/tda-aviation.aspx">NTSB Transportation Disaster Assistance</a>.</p>
 
-<h2>9. Attention vs. reality</h2>
+<h2>10. Attention vs. reality</h2>
 <p class="sub">Orange: monthly views of Wikipedia's airline-accident list (public attention). Blue: US airline accidents + incidents reported to NTSB that month.</p>
 <div class="chart"><canvas id="c3a" role="img" aria-label="Line chart: monthly views of Wikipedia's airline-accident list"></canvas></div>
 <div class="chart" style="height:220px"><canvas id="c3b" role="img" aria-label="Bar chart: US airline accidents and incidents per month"></canvas></div>
@@ -209,6 +213,12 @@ fetch("data/site_data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
     t6.innerHTML=tbl(P.airline_top_events||[],["phase","occurrence","accidents"],["Phase","What happened","Airline accidents"]);
     const cf=P.conflicts||[];
     conflicts.innerHTML=cf.length?tbl(cf.slice(0,15).map(r=>({...r,atc:r.atc_cause?"✔":""})),["date","operator","place","event","atc","deaths"],["Date","Airline","Where","What happened","ATC a cause","Deaths"])+(cf.length>15?`<p class="sub">+${cf.length-15} more</p>`:""):"";}
+  // ---- carrier types ----
+  const CT=d.carriers||[];
+  if(CT.length){const TY=["Major airline (big jets)","Regional airline","Cargo airline","Commuter / charter (Part 135)"],DC=["1996–2005","2006–2015","2016–today"],CC=[B,"#1a9e74","#8a5cd8",O];
+    const v=(t,dc,k)=>(CT.find(r=>r.type===t&&r.decade===dc)||{})[k]||0;
+    new Chart(c8,{type:"bar",data:{labels:DC,datasets:TY.map((t,i)=>({label:t,data:DC.map(dc=>v(t,dc,"deaths")),backgroundColor:CC[i],borderRadius:4}))},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid,title:{display:true,text:"Deaths"}},x:{grid:{display:false}}}}});
+    t8.innerHTML=tbl(TY.flatMap(t=>DC.map(dc=>({type:t,decade:dc,accidents:v(t,dc,"accidents"),fatal:v(t,dc,"fatal_accidents"),deaths:v(t,dc,"deaths")}))),["type","decade","accidents","fatal","deaths"],["Operator type","Years","Accidents","Fatal accidents","Deaths"]);}
   // ---- survivability ----
   const SV0=d.survival||[], SB=[["1996–2005",1996,2005],["2006–2015",2006,2015],["2016–today",2016,9999]];
   const SV=SV0.length?SB.map(([period,a,b])=>{const rs=SV0.filter(r=>+r.period.slice(0,4)>=a&&+r.period.slice(0,4)<=b),s=k=>rs.reduce((t,r)=>t+r[k],0),ab=s("aboard"),di=s("died");return{period,accidents:s("accidents"),aboard:ab,died:di,survived_pct:ab?Math.round(1000*(ab-di)/ab)/10:0}}):[];

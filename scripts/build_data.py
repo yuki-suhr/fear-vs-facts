@@ -213,7 +213,7 @@ def build_ntsb():
     survival = [{"period": f"{int(p)}–{int(p) + 4}", **{k: (float(v) if k == "survived_pct" else int(v)) for k, v in r.items()}} for p, r in g.iterrows()]
     # ---- big jets vs regional vs cargo vs commuter/charter ----
     ct = acc.assign(ctype=[carrier_type(a, c, o) for a, c, o in zip(acc["airline"], acc["charter"], acc["operator"])])
-    ct = ct[ct["ctype"] != ""].copy()
+    ct = ct[(ct["ctype"] != "") & ~ct["ntsb_no"].isin(NINE_ELEVEN)].copy()
     ct["decade"] = ct["year"].map(lambda y: "1996–2005" if y <= 2005 else "2006–2015" if y <= 2015 else "2016–today")
     carriers = [{"type": t, "decade": dcd, "accidents": int(len(g)), "fatal_accidents": int((g["fatal"] > 0).sum()), "deaths": int(g["fatal"].sum())}
                 for (t, dcd), g in ct.groupby(["ctype", "decade"])]
