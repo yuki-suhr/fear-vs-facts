@@ -5,8 +5,9 @@
    "pct": {
     "Pilot / crew / people": 45.0,
     "Weather / turbulence": 35.6,
-    "Aircraft / mechanical": 18.0,
+    "Aircraft / mechanical": 14.7,
     "Environment (birds, terrain, other)": 9.0,
+    "Plane handling (control, speed)": 3.6,
     "Organization (airline, FAA, maintenance shop)": 1.4,
     "Air traffic control": 1.1,
     "Not determined / other": 0.7
@@ -16,7 +17,8 @@
    "n": 16718,
    "pct": {
     "Pilot / crew / people": 74.3,
-    "Aircraft / mechanical": 73.4,
+    "Plane handling (control, speed)": 49.2,
+    "Aircraft / mechanical": 28.2,
     "Not determined / other": 9.4,
     "Weather / turbulence": 9.2,
     "Environment (birds, terrain, other)": 8.2,
@@ -2060,7 +2062,7 @@
    "aircraft": "DOUGLAS C 118A",
    "deaths": 0,
    "cause": "The pilot's failure to maintain an adequate glidepath during the approach, which resulted in the airplane impacting rocks and dirt at the runway threshold, a separation of the right main landing gear, and a loss of directional control. \n",
-   "cause_type": "Aircraft / mechanical, Pilot / crew / people"
+   "cause_type": "Pilot / crew / people, Plane handling (control, speed)"
   },
   {
    "ntsb_no": "DCA19CA186",
@@ -3446,7 +3448,7 @@
    "aircraft": "MCDONNELL DOUGLAS AIRCRAFT CO MD 88",
    "deaths": 0,
    "cause": "the captain's inability to maintain directional control of the airplane due to his application of excessive reverse thrust, which degraded the effectiveness of the rudder in controlling the airplane's heading. Contributing to the accident were the captain's (1) situational stress resulting from his concerns about stopping performance and (2) attentional limitations due to the high workload during the landing, which prevented him from immediately recognizing the use of excessive reverse thrust.",
-   "cause_type": "Aircraft / mechanical"
+   "cause_type": "Plane handling (control, speed)"
   },
   {
    "ntsb_no": "DCA15FA073",
@@ -3864,7 +3866,7 @@
    "aircraft": "AIRBUS A300 - F4 622R",
    "deaths": 2,
    "cause": "the flight crew's continuation of an unstabilized approach and their failure to monitor the aircraft's altitude during the approach, which led to an inadvertent descent below the minimum approach altitude and subsequently into terrain. Contributing to the accident were (1) the flight crew's failure to properly configure and verify the flight management computer for the profile approach; (2) the captain's failure to communicate his intentions to the first officer once it became apparent the vertical profile was not captured; (3) the flight crew's expectation that they would break out of the clo",
-   "cause_type": "Aircraft / mechanical, Pilot / crew / people"
+   "cause_type": "Pilot / crew / people, Plane handling (control, speed)"
   },
   {
    "ntsb_no": "DCA13FA131",
@@ -4711,7 +4713,7 @@
    "aircraft": "EMBRAER ERJ 170 100 SE",
    "deaths": 0,
    "cause": "the abrupt maneuver that was appropriately initiated to comply with the TCAS resolution advisory caused by the momentary projected loss of separation from converging traffic.  Contributing to the accident was a passenger's decision to disregard the seatbelt sign.",
-   "cause_type": "Aircraft / mechanical"
+   "cause_type": "Plane handling (control, speed)"
   },
   {
    "ntsb_no": "DCA10FA076",
@@ -4777,7 +4779,7 @@
    "aircraft": "BOEING 767",
    "deaths": 0,
    "cause": "The flight crew's inadequate separation from convective activity that resulted in serious injury to an unrestrained flight attendant.",
-   "cause_type": "Aircraft / mechanical, Weather / turbulence"
+   "cause_type": "Aircraft / mechanical, Plane handling (control, speed), Weather / turbulence"
   },
   {
    "ntsb_no": "CEN10LA220",
@@ -4854,7 +4856,7 @@
    "aircraft": "BOEING 737-7H4",
    "deaths": 0,
    "cause": "The pilot\u2019s abrupt airplane pitch change maneuver. Contributing to the accident was the flight crew\u2019s failure to maintain the heading specified by the air traffic controller, which would have avoided the near collision course with an unidentified airplane that triggered the traffic alert and collision avoidance system resolution advisory.",
-   "cause_type": "Aircraft / mechanical, Pilot / crew / people"
+   "cause_type": "Pilot / crew / people, Plane handling (control, speed)"
   },
   {
    "ntsb_no": "DCA10CA018",
@@ -5041,7 +5043,7 @@
    "aircraft": "AIRBUS A320",
    "deaths": 0,
    "cause": "The first officer\u2019s excessive pitch-up of the airplane while landing with a tailwind, which resulted in a tailstrike following a bounced landing. Contributing to the bounced landing were a high descent rate and excessive thrust resulting from the first officer\u2019s delay in retarding the thrust levers to idle, thereby providing residual thrust and preventing spoiler deployment.",
-   "cause_type": "Aircraft / mechanical, Pilot / crew / people"
+   "cause_type": "Pilot / crew / people, Plane handling (control, speed)"
   },
   {
    "ntsb_no": "WPR09LA211",
@@ -5107,7 +5109,7 @@
    "aircraft": "AEROSPATIALE ALENIA ATR 42-320",
    "deaths": 0,
    "cause": "The flight crew's failure to monitor and maintain a minimum safe airspeed while executing an instrument approach in icing conditions, which resulted in an aerodynamic stall at low altitude. Contributing to the accident were 1) the flight crew's failure to follow published standard operating procedures in response to a flap anomaly, 2) the captain's decision to continue with the unstabilized approach, 3) the flight crew's poor crew resource management, and 4) fatigue due to the time of day in which the accident occurred and a cumulative sleep debt, which likely impaired the captain's performanc",
-   "cause_type": "Aircraft / mechanical, Pilot / crew / people"
+   "cause_type": "Pilot / crew / people, Plane handling (control, speed)"
   },
   {
    "ntsb_no": "DCA09MA026",
@@ -5184,7 +5186,7 @@
    "aircraft": "BOEING 737-524",
    "deaths": 0,
    "cause": "The captain\u2019s cessation of right rudder input, which was needed to maintain directional control of the airplane, about 4 seconds before the excursion, when the airplane encountered a strong and gusty crosswind that exceeded the captain\u2019s training and experience. Contributing to the accident were the following factors: 1) an air traffic control system that did not require or facilitate the dissemination of key, available wind information to the air traffic controllers and pilots; and 2) inadequate crosswind training in the airline industry due to deficient simulator wind gust modeling.",
-   "cause_type": "Aircraft / mechanical, Pilot / crew / people, Weather / turbulence"
+   "cause_type": "Pilot / crew / people, Plane handling (control, speed), Weather / turbulence"
   },
   {
    "ntsb_no": "CEN09LA093",
@@ -5239,7 +5241,7 @@
    "aircraft": "EMBRAER EMB-145LR",
    "deaths": 0,
    "cause": "The flying pilot's excessive angle of attack during the landing flare resulting in abnormal runway contact.",
-   "cause_type": "Aircraft / mechanical"
+   "cause_type": "Plane handling (control, speed)"
   },
   {
    "ntsb_no": "NYC08LA234",
@@ -13067,15 +13069,15 @@
   },
   {
    "date": "20261204",
-   "title": "Military helicopter crossed in front of United flight approaching airport: FAA - ABC News - Breaking News, Latest News and Videos",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSEFaVzFNMkxZaTdHeEtLY3VWU3FuYTBrZUFZVlVXclY4a3cyUm1lVzdBb2FBeExtSGdmZ2h0cll0WmZpR1Z5amhjRHVrS0NiZTk4YVNPYVZtVThWU1hHSTg4YnpEa1VzMEQ1ZFhXNm1peVg4WUxTQmoyZ0hBWmpZNl9RSlhObHNYQlFEc1hVOVV2eEJDeFB0OEhRNkV5Q192eVllOU1XSkZBV3V2T2fSAbMBQVVfeXFMTVNLMjNud2haakpsTTNnQXVyZ2NkX3VzX1laU3JjZElPQm5rVXRQZGJvTnNNS1lpLTdjcEp1My1zRmZ1a1liVHFuUGc5ZENVXzFIV0tvaU5MVU14UlUzMDR2aGRlY1h3Y1BqYzQtUGd0VXJsRG9FTms4UFd4NmNjd21rOFlsMTAzYkZJWkpvZDdIckQ3TDBHY2o3ZTNPd0Q5WUdnVlgwN1dTcjRONXAwVHFZM0E?oc=5",
-   "source": "ABC News - Breaking News, Latest News and Videos"
-  },
-  {
-   "date": "20261204",
    "title": "Midday Update: FAA report on helicopter crash, Highland games to end, & more - WTXL ABC 27",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONUhia0VidWFTOHNpa0s5cmh5MllkYVg2bUtXQzVjZy1JdGFkT2RkU0JRWk9XSTFiZ1JPdDdWSWRhaDQwb1A4aGxHb3RPQVZxX0NSTWRpckhIX1N0d0UtQnlSMlFTa2VkcWlzc1I3SGNSUzBpT0tFNlRRVWNDMzM0dFNUbmtLektWNjhUUXZFcTFfLXhNbGRZN2huY0pLZmk2ZTJEQllIdF94YzFs?oc=5",
    "source": "WTXL ABC 27"
+  },
+  {
+   "date": "20261204",
+   "title": "Military helicopter crossed in front of United flight approaching airport: FAA - ABC News - Breaking News, Latest News and Videos",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSEFaVzFNMkxZaTdHeEtLY3VWU3FuYTBrZUFZVlVXclY4a3cyUm1lVzdBb2FBeExtSGdmZ2h0cll0WmZpR1Z5amhjRHVrS0NiZTk4YVNPYVZtVThWU1hHSTg4YnpEa1VzMEQ1ZFhXNm1peVg4WUxTQmoyZ0hBWmpZNl9RSlhObHNYQlFEc1hVOVV2eEJDeFB0OEhRNkV5Q192eVllOU1XSkZBV3V2T2fSAbMBQVVfeXFMTVNLMjNud2haakpsTTNnQXVyZ2NkX3VzX1laU3JjZElPQm5rVXRQZGJvTnNNS1lpLTdjcEp1My1zRmZ1a1liVHFuUGc5ZENVXzFIV0tvaU5MVU14UlUzMDR2aGRlY1h3Y1BqYzQtUGd0VXJsRG9FTms4UFd4NmNjd21rOFlsMTAzYkZJWkpvZDdIckQ3TDBHY2o3ZTNPd0Q5WUdnVlgwN1dTcjRONXAwVHFZM0E?oc=5",
+   "source": "ABC News - Breaking News, Latest News and Videos"
   },
   {
    "date": "20261204",
@@ -13097,15 +13099,15 @@
   },
   {
    "date": "20261204",
-   "title": "Pilot killed in plane crash near Bethel identified - KTVF Fairbanks",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPU0xKNERHeE1OUkFySU52ZWV2c3BVcmlxYnlGMnFRSDgxY0w0MVNvYkRoY01CTEV3T1JkYzh6bF9QZ0VhMXhMRm1JcWY5c1NXQkUwcTBrdEJKTlNPbnJNS29TSllXMDl4Rkh3ZG1KZzIzZDVtNk96ajdJbHpaWG0xdU51cHRlcFQyZGl1cHJCVEtnVWV2QnlGbGxLc2lzZml5TVE?oc=5",
-   "source": "KTVF Fairbanks"
-  },
-  {
-   "date": "20261204",
    "title": "3 dead in plane crash northwest of Flagstaff - azcentral.com and The Arizona Republic",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQY2Exekc4bURKMFVrYlFrZ3hEaVZTSTJmNVNUc0ZfYndrWU9CVmpCTnJDUDVXRUhuOFRSTHFFa0xOVTVkS0h4QkxzdUdUdEsyeVJZQVJ2QlRya055a2lraDEzdVNOX1pjc3diOXhSaFM0d1lRaG91MkMzYWhRRkxYeC1EZ2ptbFBMSmpZbUZhZkV5Ylp3MlB3RmdOOWRnbUFuT1huV0FxazBVUEFfNzhEenBTV0FUcjdDckxtdG5TNm10QVFFOGc?oc=5",
    "source": "azcentral.com and The Arizona Republic"
+  },
+  {
+   "date": "20261204",
+   "title": "Pilot killed in plane crash near Bethel identified - KTVF Fairbanks",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPU0xKNERHeE1OUkFySU52ZWV2c3BVcmlxYnlGMnFRSDgxY0w0MVNvYkRoY01CTEV3T1JkYzh6bF9QZ0VhMXhMRm1JcWY5c1NXQkUwcTBrdEJKTlNPbnJNS29TSllXMDl4Rkh3ZG1KZzIzZDVtNk96ajdJbHpaWG0xdU51cHRlcFQyZGl1cHJCVEtnVWV2QnlGbGxLc2lzZml5TVE?oc=5",
+   "source": "KTVF Fairbanks"
   },
   {
    "date": "20261204",
@@ -13115,15 +13117,15 @@
   },
   {
    "date": "20261204",
-   "title": "NTSB investigates small plane crash into Texas home - Modern Ghana",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4yaHZFWmZIZWEtTl9DZDduSURoWktENjlpWnM5OWpYN2NpdXNCektpLTgtLTV6WGNlMzc1WUlhUk43NE9RSlpoTzROcU1zVzNvaWtzT3pwM3dyMHhSakZr0gFcQVVfeXFMTmQ0R0V2ZE01WmdLWTZkNHZ5ZFk2LUg1NHA1TDBBM25BVUM4ZjM4VkFfM1lHNkhOWVNOZEVoY1BpR0Z0WEFlYWRsYjVMQW9wVngtNTNxWE9jN2xQVnM?oc=5",
-   "source": "Modern Ghana"
-  },
-  {
-   "date": "20261204",
    "title": "Suspect in FlyDubai incident was previously identified as security risk: Officials - ABC News - Breaking News, Latest News and Videos",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPN1N5TlRFVUo5b3RqUm1BZGJfRU5wdHUzaGRNZkRDc0xLZ2tfNnhfeTZjZ01lZXFQVVVXSGFSYVB4OFFzZGV0MWU2U2dJUFpOTl8zc3FKTEVlaXNEYUNLV19NcHFROHh6S1NmVkJQV1QwZzdYTmdrQlR4bkowMm1sMU1uOE1ZNUtvd09lMmpGY2VZaF90dlVvaS1QMXpBMUlWbUhMR3dqQ29ZUi1GQU5QckprRdIBuAFBVV95cUxOSWNIMGs5NjZWNVFfbWdmVVZOQ2lrRHg5dzlLcVFxOHRST3NDY2FkNFAzZ19VVFEtbHhTLTROTHkwNjBUajZlbnpWSjcyZUJPR2x6NmpIUFRpeXhxMnI0VVdnS2Fvd1BHb1lqdndkb2w4cnBrQjdINnhTSy1UWXRLN1R3ejRCdXlfTjRjVGZNaExMdE9MZG95dVBIY2pKbnByVVFBclhnUGpzZEoyaXVwT1NkZEhtRUJy?oc=5",
    "source": "ABC News - Breaking News, Latest News and Videos"
+  },
+  {
+   "date": "20261204",
+   "title": "Piper PA-28-180 Cherokee Crashes Near Valle, Arizona, Killing Three - Avi-Go",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB0R0dMTHBoZm4zeTE4WUtnWEN5Y3lObl95dnRQdmMxWGt0eTQyUnkzaURJTmFHcEZCS3A4azhvMDJTYkZ1YmxXWG9UZzBGZGhkYUVxQXNVT0hZZko3SS1BUVZMTTNHMkVQZGwySVhveFRTS1E?oc=5",
+   "source": "Avi-Go"
   },
   {
    "date": "20261204",
@@ -13133,9 +13135,9 @@
   },
   {
    "date": "20261204",
-   "title": "Piper PA-28-180 Cherokee Crashes Near Valle, Arizona, Killing Three - Avi-Go",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB0R0dMTHBoZm4zeTE4WUtnWEN5Y3lObl95dnRQdmMxWGt0eTQyUnkzaURJTmFHcEZCS3A4azhvMDJTYkZ1YmxXWG9UZzBGZGhkYUVxQXNVT0hZZko3SS1BUVZMTTNHMkVQZGwySVhveFRTS1E?oc=5",
-   "source": "Avi-Go"
+   "title": "NTSB investigates small plane crash into Texas home - Modern Ghana",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1XMzFGR0FXdml6em11UHFETUh3ak1zYU9XLUNtdUY1RWgwT0dwTWtyd05LWWlzLWpsOWxNbGhqVmw1ZTlEZ1VBZUxyOTgwS1ZaQ1R0d2ZqdGpucnFsLUhF0gFcQVVfeXFMTmQ0R0V2ZE01WmdLWTZkNHZ5ZFk2LUg1NHA1TDBBM25BVUM4ZjM4VkFfM1lHNkhOWVNOZEVoY1BpR0Z0WEFlYWRsYjVMQW9wVngtNTNxWE9jN2xQVnM?oc=5",
+   "source": "Modern Ghana"
   },
   {
    "date": "20261204",
@@ -13175,15 +13177,15 @@
   },
   {
    "date": "20261203",
-   "title": "Texas plane crash kills 2 after aircraft strikes home near Dallas - USA Today",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQOWh5cm9sek9CRVZsLXgtWnkzVHJ2aE5ET2Y0ZFY0U3d2WjJIWXVWaVBSS3V1NEdFLUx0aEVXYWNzODJPSXpQS1R3aGNFdENJckF3RWJPUTZJanJFc2xwdmZtYXZfRUdQdFYtVTF6REZtUGs1cUdKaDdsWlZHTUpSanM0MVNVdmJtNUlhdm93X2hKb0pJcDJDS2pyV2xNZUsyZWlOQTREdi0yd0dTNGhmZ1ZFa1ZsT25uV1AzZ2ZaTmdxcVB3cDY5NE9DRlQxQQ?oc=5",
-   "source": "USA Today"
-  },
-  {
-   "date": "20261203",
    "title": "Two Killed in Texas Beechcraft Baron Accident - AVweb",
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQM2J2eFZnOWFMUUN4YXZoV2dVN2Jud3NoZjdfd3hYOTlqb21TNUFUdm1VNXJ6cXdyUDlhLXFkdndDOHBmWjJ6T1Y5MUhhMVN2NjdaOGpwQWhrYlBuVkhoaHlYNlZPWFgwenczUlZIMlVjMk1ObWNlZlNBYzhuYl9Qb0ppanRIalB4T3p2aFJtMVRkOGgx?oc=5",
    "source": "AVweb"
+  },
+  {
+   "date": "20261203",
+   "title": "Texas plane crash kills 2 after aircraft strikes home near Dallas - USA Today",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQOWh5cm9sek9CRVZsLXgtWnkzVHJ2aE5ET2Y0ZFY0U3d2WjJIWXVWaVBSS3V1NEdFLUx0aEVXYWNzODJPSXpQS1R3aGNFdENJckF3RWJPUTZJanJFc2xwdmZtYXZfRUdQdFYtVTF6REZtUGs1cUdKaDdsWlZHTUpSanM0MVNVdmJtNUlhdm93X2hKb0pJcDJDS2pyV2xNZUsyZWlOQTREdi0yd0dTNGhmZ1ZFa1ZsT25uV1AzZ2ZaTmdxcVB3cDY5NE9DRlQxQQ?oc=5",
+   "source": "USA Today"
   },
   {
    "date": "20261203",
@@ -13372,5 +13374,5 @@
    "source": "WSJ"
   }
  ],
- "updated": "2026-12-06 00:26 UTC"
+ "updated": "2026-12-06 03:44 UTC"
 }
