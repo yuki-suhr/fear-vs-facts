@@ -1,5 +1,7 @@
 # ✈️ Fear vs. Facts: Is US flying getting more dangerous?
 
+[![Tests](https://github.com/yuki-suhr/fear-vs-facts/actions/workflows/tests.yml/badge.svg)](https://github.com/yuki-suhr/fear-vs-facts/actions/workflows/tests.yml)
+
 **Live site:** https://yuki-suhr.github.io/fear-vs-facts/ (updates every Monday) · **SQL analysis:** [data/sql_results.md](data/sql_results.md)
 
 After the January 2025 DCA midair collision, air-safety news and public attention exploded. As a former flight attendant at O'Hare, I watched passengers get scared by every tire blowout on the news. This project asks: **did the real risk go up, or just the attention?**
@@ -64,7 +66,7 @@ All queries + live results: [data/sql_results.md](data/sql_results.md)
 
 ## Run it yourself
 ```
-pip install pandas duckdb tabulate && sudo apt-get install mdbtools
+pip install -r requirements.txt && sudo apt-get install mdbtools
 python scripts/build_data.py && python scripts/run_sql.py
 python -m http.server   # open http://localhost:8000
 ```
