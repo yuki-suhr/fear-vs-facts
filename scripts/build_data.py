@@ -56,6 +56,16 @@ def ntsb_from_mdb(zip_id):
         cause = nr.groupby("ev_id")["narr_cause"].apply(lambda s: " ".join(s.dropna().astype(str)))
     except Exception as e:
         print("narratives skipped:", e, file=sys.stderr)
+    cats = pd.Series(dtype=str); top = pd.Series(dtype=str)
+    try:
+        fd = table("findings"); print("findings cols:", list(fd.columns))
+        fd = fd[col(fd, "cause_factor").str.upper() == "C"]
+        desc = col(fd, "finding_description")
+        fd["cat"] = desc.map(cause_category); fd["spec"] = desc
+        cats = fd.groupby("ev_id")["cat"].apply(lambda s: "|".join(sorted(set(s))))
+        top = fd.groupby("ev_id")["spec"].apply(lambda s: "|".join(dict.fromkeys(s)))
+    except Exception as e:
+        print("findings skipped:", e, file=sys.stderr)
     ev = ev[ev["ev_country"].fillna("USA").str.upper().isin(["USA", "US"])]
     t = col(ev, "ev_time").str.zfill(4)
     return pd.DataFrame({
@@ -70,7 +80,20 @@ def ntsb_from_mdb(zip_id):
         "operator": ev["ev_id"].map(oper).fillna("").where(lambda o: o != "", col(ev, "ntsb_no").map(KNOWN_OPERATORS)).fillna(""),
         "aircraft": ev["ev_id"].map(plane).fillna(""),
         "cause": ev["ev_id"].map(cause).fillna("").str.slice(0, 600),
+        "cause_cats": ev["ev_id"].map(cats).fillna(""),
+        "cause_specs": ev["ev_id"].map(top).fillna(""),
     })
+
+def cause_category(desc):
+    """Groups NTSB 'finding' text (e.g. 'Personnel issues-Action/decision-...') into plain categories."""
+    d = desc.lower()
+    if "atc" in d or "air traffic" in d or "controller" in d: return "Air traffic control"
+    if d.startswith("personnel"): return "Pilot / crew / people"
+    if d.startswith("aircraft"): return "Aircraft / mechanical"
+    if d.startswith("environmental"):
+        return "Weather / turbulence" if any(w in d for w in ("weather", "turbulence", "wind", "icing", "convective", "precip", "visib", "thunder", "wind shear")) else "Environment (birds, terrain, other)"
+    if d.startswith("organizational"): return "Organization (airline, FAA, maintenance shop)"
+    return "Not determined / other"
 
 def ntsb_from_csv(path):
     """History file (1962-2026 snapshot of NTSB data) kept in the repo for pre-2008 years."""
@@ -83,7 +106,7 @@ def ntsb_from_csv(path):
         "airline": d["FAR"].fillna("").map(is_airline),
         "ntsb_no": d["NtsbNo"].fillna(""),
         "time": pd.to_datetime(d["EventDate"], errors="coerce", utc=True).dt.strftime("%H:%M UTC").fillna(""),
-        "place": "", "operator": "", "cause": "",
+        "place": "", "operator": "", "cause": "", "cause_cats": "", "cause_specs": "",
         "aircraft": (d["Make"].fillna("") + " " + d["Model"].fillna("")).str.strip(),
     })
 
@@ -119,13 +142,21 @@ def build_ntsb():
     yearly["us_departures"] = yearly["us_departures"].ffill()
     yearly["airline_accidents_per_m_flights"] = (yearly["airline_accidents"] / yearly["us_departures"] * 1e6).round(2)
     yearly["airline_deaths_per_m_flights"] = (yearly["airline_deaths"] / yearly["us_departures"] * 1e6).round(2)
+    causes = {}
+    has = acc[(acc["cause_cats"] != "") & (acc["date"].dt.year >= 2008)]
+    for name, sub in [("airline", has[has["airline"]]), ("all", has)]:
+        c = sub["cause_cats"].str.split("|").explode().value_counts()
+        causes[name] = {"n": int(len(sub)), "pct": {k: round(v * 100 / len(sub), 1) for k, v in c.items()}}
+    spec = has[has["airline"]]["cause_specs"].str.split("|").explode().value_counts().head(8)
+    causes["airline_top_findings"] = [{"finding": k, "accidents": int(v)} for k, v in spec.items()]
+    print("causes:", json.dumps(causes)[:1500])
     al = df[df["airline"]]
     monthly = al.groupby(al["date"].dt.strftime("%Y-%m")).size().rename("airline_events").reset_index().rename(columns={"date": "month"})
     ev = acc[acc["airline"]].sort_values("date", ascending=False)
     events = [{"ntsb_no": r.ntsb_no, "date": r.date.strftime("%Y-%m-%d"), "time": r.time, "place": r.place,
-               "operator": r.operator, "aircraft": r.aircraft, "deaths": int(r.fatal), "cause": r.cause}
+               "operator": r.operator, "aircraft": r.aircraft, "deaths": int(r.fatal), "cause": r.cause, "cause_type": r.cause_cats.replace("|", ", ")}
               for r in ev.itertuples()]
-    return yearly, monthly, df["date"].max().strftime("%Y-%m-%d"), events
+    return yearly, monthly, df["date"].max().strftime("%Y-%m-%d"), events, causes
 
 # ---------- 1b. US airline flights per year (World Bank / ICAO) for rates ----------
 FALLBACK_DEP = {1996: 8031800, 1997: 7942900, 1998: 7824400, 1999: 8511400, 2000: 8820878, 2001: 8535240, 2002: 8038761,
@@ -198,7 +229,8 @@ def build_news(old):
 import urllib.parse
 if __name__ == "__main__":
     out = {}
-    yearly, monthly, last, events = build_ntsb()
+    yearly, monthly, last, events, causes = build_ntsb()
+    out["causes"] = causes
     out["airline_events"] = events
     out["yearly"] = yearly.to_dict("records"); out["monthly"] = monthly.to_dict("records"); out["ntsb_last_event"] = last
     for name, fn in [("attention", build_attention), ("world", build_world)]:
