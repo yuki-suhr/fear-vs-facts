@@ -89,7 +89,9 @@ def cause_category(desc):
     d = desc.lower()
     if "atc" in d or "air traffic" in d or "controller" in d: return "Air traffic control"
     if d.startswith("personnel"): return "Pilot / crew / people"
-    if d.startswith("aircraft"): return "Aircraft / mechanical"
+    if d.startswith("aircraft"):
+        # 'Aircraft oper/perf/capability' = control/speed not maintained (how the plane was flown), not a broken part
+        return "Plane handling (control, speed)" if "oper/perf/capability" in d else "Aircraft / mechanical"
     if d.startswith("environmental"):
         return "Weather / turbulence" if any(w in d for w in ("weather", "turbulence", "wind", "icing", "convective", "precip", "visib", "thunder", "wind shear")) else "Environment (birds, terrain, other)"
     if d.startswith("organizational"): return "Organization (airline, FAA, maintenance shop)"

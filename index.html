@@ -59,7 +59,15 @@
 <div class="chart"><canvas id="c4" role="img" aria-label="Line chart: US airline accidents per million flights"></canvas></div>
 <details><summary>Show the numbers</summary><div id="t4"></div></details>
 
-<h2>4. Attention vs. reality</h2>
+<h2>4. What causes accidents? (NTSB findings, 2008–today)</h2>
+<p class="sub">Share of accidents where the NTSB named each cause. One accident can have more than one cause, so bars add up to more than 100%.</p>
+<div class="chart" style="height:360px"><canvas id="c5" role="img" aria-label="Bar chart: share of accidents by NTSB cause category, airlines versus all US aviation"></canvas></div>
+<details><summary>Top 8 specific causes for airline accidents</summary><div id="t5"></div></details>
+
+<h2>💡 What should airlines and regulators do?</h2>
+<div class="findings"><ul id="recs"></ul></div>
+
+<h2>5. Attention vs. reality</h2>
 <p class="sub">Orange: monthly views of Wikipedia's airline-accident list (public attention). Blue: US airline accidents + incidents reported to NTSB that month.</p>
 <div class="chart"><canvas id="c3a" role="img" aria-label="Line chart: monthly views of Wikipedia's airline-accident list"></canvas></div>
 <div class="chart" style="height:220px"><canvas id="c3b" role="img" aria-label="Bar chart: US airline accidents and incidents per month"></canvas></div>
@@ -71,6 +79,7 @@
 <p class="sub">Rates, not counts, so growth in flying is accounted for. Source: Aviation Safety Network + ICAO, via Our World in Data.</p>
 <div class="chart"><canvas id="w1" role="img" aria-label="Line chart: worldwide fatal airliner accidents per million flights"></canvas></div>
 <h2>2. Deaths per million passengers (worldwide)</h2>
+<p class="sub" style="font-size:.85rem">Cause breakdowns are US-only (NTSB). Switch to 🇺🇸 US only to see them.</p>
 <p class="sub">Spikes = single big crashes (2014: MH370 + MH17).</p>
 <div class="chart"><canvas id="w2" role="img" aria-label="Bar chart: worldwide deaths per million passengers"></canvas></div>
 <details><summary>Show the numbers</summary><div id="wt"></div></details>
@@ -145,6 +154,22 @@ fetch("data/site_data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   new Chart(w1,{type:"line",data:{labels:wy,datasets:[{label:"Fatal accidents per million flights",data:w.map(r=>r.fatal_accidents_per_m_flights),borderColor:B,backgroundColor:B,borderWidth:2,pointRadius:2}]},options:{...opts,plugins:{legend:{display:false}}}});
   new Chart(w2,{type:"bar",data:{labels:wy,datasets:[{label:"Deaths per million passengers",data:w.map(r=>r.deaths_per_m_passengers),backgroundColor:O,borderRadius:4}]},options:{...opts,plugins:{legend:{display:false}}}});
   wt.innerHTML=tbl(w,["year","fatal_accidents_per_m_flights","deaths_per_m_passengers"],["Year","Fatal accidents / M flights","Deaths / M passengers"]);}
+  // ---- causes ----
+  const C=d.causes||{}, A=(C.airline||{}).pct||{}, U=(C.all||{}).pct||{};
+  const order=Object.keys({...U,...A}).sort((a,b)=>(A[b]||0)-(A[a]||0));
+  if(order.length){
+    new Chart(c5,{type:"bar",data:{labels:order,datasets:[{label:`Airlines (${C.airline.n} accidents)`,data:order.map(k=>A[k]||0),backgroundColor:B,borderRadius:4},{label:`All US aviation (${C.all.n.toLocaleString()})`,data:order.map(k=>U[k]||0),backgroundColor:O,borderRadius:4}]},
+      options:{maintainAspectRatio:false,indexAxis:"y",scales:{x:{beginAtZero:true,grid,ticks:{callback:v=>v+"%"}},y:{grid:{display:false}}},plugins:{tooltip:{callbacks:{label:it=>`${it.dataset.label}: ${it.raw}%`}}}}});
+    const clean=f=>f.replace(/ - C$/,"").split("-").slice(-3).join(" → ");
+    t5.innerHTML=tbl((C.airline_top_findings||[]).map(r=>({finding:clean(r.finding),accidents:r.accidents})),["finding","accidents"],["NTSB finding","Airline accidents"]);
+    const turb=(C.airline_top_findings||[]).filter(r=>/turbulence/i.test(r.finding)).reduce((s,r)=>s+r.accidents,0);
+    recs.innerHTML=[
+      `<b>Keep seatbelts on, and protect flight attendants.</b> Weather and turbulence are a cause in ${A["Weather / turbulence"]}% of airline accidents (${turb} turbulence cases in the top findings alone). Earlier seatbelt calls and better turbulence forecasts prevent the most common airline injuries.`,
+      `<b>Separate helicopters and jets near busy airports.</b> The DCA collision was caused by an FAA helicopter route too close to a runway approach. Air traffic control is a named cause in only ${A["Air traffic control"]||0}% of airline accidents, but when it fails, the results are deadly.`,
+      `<b>Keep investing in pilot training and crew workload.</b> People-related causes appear in ${A["Pilot / crew / people"]}% of airline accidents, versus ${U["Pilot / crew / people"]}% across all aviation. Airline training already makes a big difference; the gap shows why it matters.`,
+      `<b>Talk about risk with numbers.</b> Attention to crashes jumped far more than the real risk in 2025. Airlines and media can calm fear by sharing rates per flight, not just headlines.`
+    ].map(t=>`<li>${t}</li>`).join("");
+  }
   // ---- clickable crashes ----
   const E=d.airline_events||[], esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const title=e=>esc(e.operator||e.aircraft||"Airline accident");
@@ -157,6 +182,7 @@ fetch("data/site_data.json?v="+Date.now()).then(r=>r.json()).then(d=>{
     <tr><td>Time</td><td>${esc(e.time)||"—"}</td></tr><tr><td>Where</td><td>${esc(e.place)||"—"}</td></tr>
     <tr><td>Airline</td><td>${esc(e.operator)||"—"}</td></tr><tr><td>Aircraft</td><td>${esc(e.aircraft)||"—"}</td></tr>
     <tr><td>Deaths</td><td><b>${e.deaths}</b> <small>(aboard + on the ground)</small></td></tr><tr><td>NTSB case</td><td>${esc(e.ntsb_no)}</td></tr>
+    ${e.cause_type?`<tr><td>Cause type</td><td>${esc(e.cause_type)}</td></tr>`:""}
     ${e.cause?`<tr><td>NTSB cause</td><td>${esc(e.cause)}</td></tr>`:""}</table>
     <div class="links"><a target="_blank" rel="noopener" href="https://data.ntsb.gov/Docket/?NTSBNumber=${encodeURIComponent(e.ntsb_no)}">📁 NTSB docket (files, photos)</a>
     ${/MA\d/.test(e.ntsb_no)?`<a target="_blank" rel="noopener" href="https://www.ntsb.gov/investigations/Pages/${encodeURIComponent(e.ntsb_no)}.aspx">🔎 NTSB investigation page</a>`:""}
