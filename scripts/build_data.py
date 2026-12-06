@@ -66,6 +66,22 @@ def ntsb_from_mdb(zip_id):
         top = fd.groupby("ev_id")["spec"].apply(lambda s: "|".join(dict.fromkeys(s)))
     except Exception as e:
         print("findings skipped:", e, file=sys.stderr)
+    phase = pd.Series(dtype=str); occ = pd.Series(dtype=str)
+    try:
+        sq = table("events_sequence")
+        sq = sq[col(sq, "defining_ev") == "1"].copy()
+        desc = col(sq, "occurrence_description")
+        # phase label = longest common start of all descriptions with the same phase code
+        import os.path as _p
+        lab = desc.groupby(sq["phase_no"]).agg(lambda s: _p.commonprefix(list(s.unique())).strip())
+        sq["phase"] = sq["phase_no"].map(lab).fillna("").map(phase_group)
+        sq["event"] = [d[len(lab.get(pn, "")):].strip() if lab.get(pn, "") else d for d, pn in zip(desc, sq["phase_no"])]
+        sq = sq.drop_duplicates("ev_id")
+        phase = sq.set_index("ev_id")["phase"]; occ = sq.set_index("ev_id")["event"]
+    except Exception as e:
+        print("events_sequence skipped:", e, file=sys.stderr)
+    destroyed = ac.groupby("ev_id")["damage"].apply(lambda s: (s.fillna("").str.upper() == "DEST").any()) if "damage" in ac.columns else pd.Series(dtype=bool)
+    num = lambda c: pd.to_numeric(col(ev, c), errors="coerce").fillna(0)
     ev = ev[ev["ev_country"].fillna("USA").str.upper().isin(["USA", "US"])]
     t = col(ev, "ev_time").str.zfill(4)
     return pd.DataFrame({
@@ -82,6 +98,11 @@ def ntsb_from_mdb(zip_id):
         "cause": ev["ev_id"].map(cause).fillna("").str.slice(0, 600),
         "cause_cats": ev["ev_id"].map(cats).fillna(""),
         "cause_specs": ev["ev_id"].map(top).fillna(""),
+        "phase": ev["ev_id"].map(phase).fillna(""),
+        "occurrence": ev["ev_id"].map(occ).fillna(""),
+        "aboard": num("inj_tot_f") + num("inj_tot_s") + num("inj_tot_m") + num("inj_tot_n"),
+        "fatal_aboard": num("inj_tot_f"),
+        "destroyed": ev["ev_id"].map(destroyed).fillna(False).astype(bool),
     })
 
 def cause_category(desc):
@@ -97,6 +118,17 @@ def cause_category(desc):
     if d.startswith("organizational"): return "Organization (airline, FAA, maintenance shop)"
     return "Not determined / other"
 
+PHASES = ["Standing / parked", "Taxi", "Takeoff", "Initial climb", "Cruise (enroute)", "Maneuvering", "Approach", "Landing", "Emergency / uncontrolled descent", "Other / unknown"]
+def phase_group(label):
+    l = label.lower()
+    for key, name in [("standing", "Standing / parked"), ("prior to flight", "Standing / parked"), ("pushback", "Taxi"), ("taxi", "Taxi"),
+                      ("takeoff", "Takeoff"), ("initial climb", "Initial climb"), ("enroute", "Cruise (enroute)"), ("maneuvering", "Maneuvering"),
+                      ("approach", "Approach"), ("landing", "Landing"), ("descent", "Emergency / uncontrolled descent")]:
+        if l.startswith(key): return name
+    return "Other / unknown"
+
+NINE_ELEVEN = {"DCA01MA060", "DCA01MA063", "DCA01MA064", "DCA01MA065"}
+
 def ntsb_from_csv(path):
     """History file (1962-2026 snapshot of NTSB data) kept in the repo for pre-2008 years."""
     d = pd.read_csv(path, dtype=str)
@@ -108,7 +140,8 @@ def ntsb_from_csv(path):
         "airline": d["FAR"].fillna("").map(is_airline),
         "ntsb_no": d["NtsbNo"].fillna(""),
         "time": pd.to_datetime(d["EventDate"], errors="coerce", utc=True).dt.strftime("%H:%M UTC").fillna(""),
-        "place": "", "operator": "", "cause": "", "cause_cats": "", "cause_specs": "",
+        "place": "", "operator": "", "cause": "", "cause_cats": "", "cause_specs": "", "phase": "", "occurrence": "",
+        "aboard": 0, "fatal_aboard": 0, "destroyed": False,
         "aircraft": (d["Make"].fillna("") + " " + d["Model"].fillna("")).str.strip(),
     })
 
@@ -144,6 +177,25 @@ def build_ntsb():
     yearly["us_departures"] = yearly["us_departures"].ffill()
     yearly["airline_accidents_per_m_flights"] = (yearly["airline_accidents"] / yearly["us_departures"] * 1e6).round(2)
     yearly["airline_deaths_per_m_flights"] = (yearly["airline_deaths"] / yearly["us_departures"] * 1e6).round(2)
+    # ---- phase of flight (2008+, NTSB 'defining event') ----
+    ph = acc[(acc["date"].dt.year >= 2008) & (acc["phase"] != "")]
+    def shares(sub):
+        c = sub["phase"].value_counts()
+        return {k: round(c.get(k, 0) * 100 / max(len(sub), 1), 1) for k in PHASES}
+    phases = {"airline": {"n": int(ph["airline"].sum()), "pct": shares(ph[ph["airline"]])},
+              "all": {"n": int(len(ph)), "pct": shares(ph)},
+              "airline_fatal_by_phase": ph[ph["airline"] & (ph["fatal"] > 0)]["phase"].value_counts().to_dict(),
+              "airline_top_events": ph[ph["airline"]].groupby(["phase", "occurrence"]).size().sort_values(ascending=False).head(10).reset_index().rename(columns={0: "accidents"}).to_dict("records")}
+    # runway incursions, midair / ground collisions, and ATC-caused accidents
+    ri = acc[acc["airline"] & ((acc["occurrence"].str.contains("incursion|Midair|collision during takeoff/land|Ground collision", case=False, regex=True)) | acc["cause_cats"].str.contains("Air traffic control"))]
+    phases["conflicts"] = [{"date": r.date.strftime("%Y-%m-%d"), "operator": r.operator, "place": r.place, "event": r.occurrence, "atc_cause": "Air traffic control" in r.cause_cats, "deaths": int(r.fatal), "ntsb_no": r.ntsb_no} for r in ri.sort_values("date", ascending=False).itertuples()]
+    # ---- survivability: serious airline accidents (destroyed or fatal), excluding 9/11 hijackings ----
+    sv = acc[acc["airline"] & (acc["destroyed"] | (acc["fatal"] > 0)) & (acc["aboard"] > 0) & ~acc["ntsb_no"].isin(NINE_ELEVEN)].copy()
+    sv["period"] = (sv["date"].dt.year - START) // 5 * 5 + START
+    g = sv.groupby("period").agg(accidents=("ntsb_no", "count"), aboard=("aboard", "sum"), died=("fatal_aboard", "sum"))
+    g["survived_pct"] = (100 - g["died"] * 100 / g["aboard"]).round(1)
+    survival = [{"period": f"{int(p)}–{int(p) + 4}", **{k: (float(v) if k == "survived_pct" else int(v)) for k, v in r.items()}} for p, r in g.iterrows()]
+    print("phases:", json.dumps(phases)[:1500]); print("survival:", survival)
     causes = {}
     has = acc[(acc["cause_cats"] != "") & (acc["date"].dt.year >= 2008)]
     for name, sub in [("airline", has[has["airline"]]), ("all", has)]:
@@ -158,7 +210,7 @@ def build_ntsb():
     events = [{"ntsb_no": r.ntsb_no, "date": r.date.strftime("%Y-%m-%d"), "time": r.time, "place": r.place,
                "operator": r.operator, "aircraft": r.aircraft, "deaths": int(r.fatal), "cause": r.cause, "cause_type": r.cause_cats.replace("|", ", ")}
               for r in ev.itertuples()]
-    return yearly, monthly, df["date"].max().strftime("%Y-%m-%d"), events, causes
+    return yearly, monthly, df["date"].max().strftime("%Y-%m-%d"), events, causes, phases, survival
 
 # ---------- 1b. US airline flights per year (World Bank / ICAO) for rates ----------
 FALLBACK_DEP = {1996: 8031800, 1997: 7942900, 1998: 7824400, 1999: 8511400, 2000: 8820878, 2001: 8535240, 2002: 8038761,
@@ -231,8 +283,8 @@ def build_news(old):
 import urllib.parse
 if __name__ == "__main__":
     out = {}
-    yearly, monthly, last, events, causes = build_ntsb()
-    out["causes"] = causes
+    yearly, monthly, last, events, causes, phases, survival = build_ntsb()
+    out["causes"] = causes; out["phases"] = phases; out["survival"] = survival
     out["airline_events"] = events
     out["yearly"] = yearly.to_dict("records"); out["monthly"] = monthly.to_dict("records"); out["ntsb_last_event"] = last
     for name, fn in [("attention", build_attention), ("world", build_world)]:
