@@ -61,6 +61,744 @@
    }
   ]
  },
+ "phases": {
+  "airline": {
+   "n": 483,
+   "pct": {
+    "Standing / parked": 10.1,
+    "Taxi": 17.0,
+    "Takeoff": 2.9,
+    "Initial climb": 2.7,
+    "Cruise (enroute)": 43.5,
+    "Maneuvering": 0.0,
+    "Approach": 9.5,
+    "Landing": 13.9,
+    "Emergency / uncontrolled descent": 0.0,
+    "Other / unknown": 0.4
+   }
+  },
+  "all": {
+   "n": 25035,
+   "pct": {
+    "Standing / parked": 1.6,
+    "Taxi": 2.9,
+    "Takeoff": 11.8,
+    "Initial climb": 9.6,
+    "Cruise (enroute)": 16.3,
+    "Maneuvering": 12.6,
+    "Approach": 11.1,
+    "Landing": 32.1,
+    "Emergency / uncontrolled descent": 0.0,
+    "Other / unknown": 1.9
+   }
+  },
+  "airline_fatal_by_phase": {
+   "Approach": 3,
+   "Cruise (enroute)": 2,
+   "Landing": 2,
+   "Standing / parked": 1,
+   "Takeoff": 1
+  },
+  "airline_top_events": [
+   {
+    "phase": "Cruise (enroute)",
+    "occurrence": "Turbulence encounter",
+    "accidents": 147
+   },
+   {
+    "phase": "Taxi",
+    "occurrence": "Ground collision",
+    "accidents": 48
+   },
+   {
+    "phase": "Landing",
+    "occurrence": "Tailstrike",
+    "accidents": 31
+   },
+   {
+    "phase": "Approach",
+    "occurrence": "Turbulence encounter",
+    "accidents": 25
+   },
+   {
+    "phase": "Cruise (enroute)",
+    "occurrence": "Cabin safety event",
+    "accidents": 20
+   },
+   {
+    "phase": "Standing / parked",
+    "occurrence": "Ground handling event",
+    "accidents": 13
+   },
+   {
+    "phase": "Taxi",
+    "occurrence": "Ground handling event",
+    "accidents": 13
+   },
+   {
+    "phase": "Cruise (enroute)",
+    "occurrence": "Clear air turbulence encounter",
+    "accidents": 11
+   },
+   {
+    "phase": "Standing / parked",
+    "occurrence": "Ground collision",
+    "accidents": 11
+   },
+   {
+    "phase": "Standing / parked",
+    "occurrence": "Cabin safety event",
+    "accidents": 10
+   }
+  ],
+  "conflicts": [
+   {
+    "date": "2026-11-14",
+    "operator": "Copa Airlines / UPS",
+    "place": "Miami, FL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA27LA042"
+   },
+   {
+    "date": "2026-03-06",
+    "operator": "United Airlines",
+    "place": "Denver, CO",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA26LA150"
+   },
+   {
+    "date": "2025-11-29",
+    "operator": "Envoy Air (as American Eagle - Envoy) / United Airlines",
+    "place": "Chicago, IL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA26LA047"
+   },
+   {
+    "date": "2025-10-02",
+    "operator": "Endeavor Air",
+    "place": "New York, NY",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA26FA001"
+   },
+   {
+    "date": "2025-08-28",
+    "operator": "Delta Air Lines",
+    "place": "Chase City, VA",
+    "event": "Near midair/TCAS alert/loss of separation",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA25LA306"
+   },
+   {
+    "date": "2025-07-19",
+    "operator": "All Nippon Airways Co. / Breeze Airways",
+    "place": "North Charleston, SC",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA25LA267"
+   },
+   {
+    "date": "2025-02-05",
+    "operator": "Delta Air Lines / Japan Air Lines",
+    "place": "Seattle, WA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA25LA117"
+   },
+   {
+    "date": "2025-02-02",
+    "operator": "Air Wisconsin Airlines (as American Eagle)",
+    "place": "Chicago, IL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA25LA120"
+   },
+   {
+    "date": "2025-01-30",
+    "operator": "PSA Airlines (as American Airlines flight 5342) / Army Department of Defense",
+    "place": "Washington, DC",
+    "event": "Midair collision",
+    "atc_cause": false,
+    "deaths": 67,
+    "ntsb_no": "DCA25MA108"
+   },
+   {
+    "date": "2024-09-19",
+    "operator": "United Airlines",
+    "place": "Dunnigan, CA",
+    "event": "Near midair/TCAS alert/loss of separation",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA24LA316"
+   },
+   {
+    "date": "2024-09-10",
+    "operator": "Delta Air Lines / Endeavor Air (as Delta Connection)",
+    "place": "College Park, GA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA24FA299"
+   },
+   {
+    "date": "2024-08-31",
+    "operator": "Delta Air Lines / Virgin Atlantic Airways",
+    "place": "Atlanta, GA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA24LA295"
+   },
+   {
+    "date": "2024-07-27",
+    "operator": "Delta Air Lines",
+    "place": "Salt Lake City, UT",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA24LA245"
+   },
+   {
+    "date": "2024-02-08",
+    "operator": "JetBlue Airways",
+    "place": "Boston, MA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA24LA092"
+   },
+   {
+    "date": "2023-07-23",
+    "operator": "Allegiant Air",
+    "place": "Fort Lauderdale, FL",
+    "event": "Near midair/TCAS alert/loss of separation",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA23LA395"
+   },
+   {
+    "date": "2023-01-02",
+    "operator": "Endeavor Airlines (as Delta Connection) / Italia Trasporto Aereo Spa (as ITA Airways)",
+    "place": "New York, NY",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA23LA114"
+   },
+   {
+    "date": "2022-09-11",
+    "operator": "Southwest Airlines / American Airlines",
+    "place": "Chicago, IL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA22LA201"
+   },
+   {
+    "date": "2021-12-31",
+    "operator": "Turkish Airlines / Republic Airways",
+    "place": "Newark, NJ",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA22LA053"
+   },
+   {
+    "date": "2021-10-02",
+    "operator": "Skywest Airlines / Republic Airways",
+    "place": "Chicago, IL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA22LA005"
+   },
+   {
+    "date": "2021-09-17",
+    "operator": "Air Wisconsin Airlines (as United Express)",
+    "place": "Asheville, NC",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA21LA226"
+   },
+   {
+    "date": "2021-05-28",
+    "operator": "American Airlines",
+    "place": "Dallas/Fort Worth International Airport, TX",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA21LA137"
+   },
+   {
+    "date": "2021-05-21",
+    "operator": "Southwest Airlines",
+    "place": "Chicago, IL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA21LA133"
+   },
+   {
+    "date": "2020-02-03",
+    "operator": "Kalitta Air",
+    "place": "Los Angeles, CA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA20CA077"
+   },
+   {
+    "date": "2020-01-08",
+    "operator": "American Airlines",
+    "place": "New York, NY",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA20CA049"
+   },
+   {
+    "date": "2019-04-05",
+    "operator": "Delta Air Lines",
+    "place": "Atlanta, GA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA19CA146"
+   },
+   {
+    "date": "2019-03-11",
+    "operator": "Delta Air Lines",
+    "place": "Atlanta, GA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA19CA105"
+   },
+   {
+    "date": "2019-03-10",
+    "operator": "PSA Airlines",
+    "place": "Charlotte, NC",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA19CA102"
+   },
+   {
+    "date": "2018-05-07",
+    "operator": "Southwest Airlines",
+    "place": "Baltimore, MD",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA18CA169"
+   },
+   {
+    "date": "2018-05-01",
+    "operator": "Endeavor Air / Delta Air Lines",
+    "place": "Queens, NY",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA18CA165"
+   },
+   {
+    "date": "2017-12-03",
+    "operator": "American Airlines",
+    "place": "Miami, FL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA18CA043"
+   },
+   {
+    "date": "2017-09-30",
+    "operator": "American Airlines",
+    "place": "Arlington, VA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA17CA214"
+   },
+   {
+    "date": "2017-09-13",
+    "operator": "PSA Airlines",
+    "place": "Charlotte, NC",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA17CA197"
+   },
+   {
+    "date": "2017-09-12",
+    "operator": "United Airlines / Air Canada",
+    "place": "Los Angeles, CA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA17CA195"
+   },
+   {
+    "date": "2017-08-15",
+    "operator": "Delta Air Lines / American Airlines",
+    "place": "Queens, NY",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA17CA181"
+   },
+   {
+    "date": "2017-07-01",
+    "operator": "American Airlines / SkyWest Airlines",
+    "place": "Chicago, IL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA17CA147"
+   },
+   {
+    "date": "2016-02-17",
+    "operator": "American Airlines / Southwest Airlines",
+    "place": "Detroit, MI",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA16CA094"
+   },
+   {
+    "date": "2016-01-24",
+    "operator": "Delta Air Lines",
+    "place": "Newark, NJ",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA16CA070"
+   },
+   {
+    "date": "2015-12-15",
+    "operator": "Southwest Airlines",
+    "place": "Nashville, TN",
+    "event": "Landing gear collapse",
+    "atc_cause": true,
+    "deaths": 0,
+    "ntsb_no": "DCA16LA032"
+   },
+   {
+    "date": "2015-05-04",
+    "operator": "Mesa Airlines (as American Eagle)",
+    "place": "Phoenix, AZ",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA15CA118"
+   },
+   {
+    "date": "2014-11-21",
+    "operator": "Southwest Airlines",
+    "place": "Dallas, TX",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA15CA025"
+   },
+   {
+    "date": "2014-10-23",
+    "operator": "Compass Airlines / Delta Air Lines",
+    "place": "Minneapolis, MN",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA15CA012"
+   },
+   {
+    "date": "2014-10-05",
+    "operator": "Chautauqua Airlines (as Delta Connection) / Alia-the Royal Jordanian Airline",
+    "place": "Jamaica, NY",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA15FA004"
+   },
+   {
+    "date": "2014-09-13",
+    "operator": "ExpressJet Airlines (as United Express)",
+    "place": "Chicago, IL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA14CA170"
+   },
+   {
+    "date": "2014-08-09",
+    "operator": "Mesa Airlines (as American Eagle)",
+    "place": "San Antonio, TX",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "CEN14LA430"
+   },
+   {
+    "date": "2013-06-13",
+    "operator": "Delta Air Lines",
+    "place": "Nashville, TN",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA13CA106"
+   },
+   {
+    "date": "2013-05-01",
+    "operator": "Expressjet Airlines / Scandinavian Airlines System",
+    "place": "Newark, NJ",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA13FA082"
+   },
+   {
+    "date": "2012-12-26",
+    "operator": "FedEx",
+    "place": "Memphis, TN",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA13CA035"
+   },
+   {
+    "date": "2012-05-30",
+    "operator": "Eva Airways / American Airlines",
+    "place": "Chicago, IL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA12CA082"
+   },
+   {
+    "date": "2011-12-09",
+    "operator": "Delta Air Lines",
+    "place": "Atlanta, GA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA12CA021"
+   },
+   {
+    "date": "2011-07-14",
+    "operator": "Atlantic Southeast Airlines (as ATLANTIC SOUTHEAST AIRLINES -Delta Connection) / Delta Air Lines",
+    "place": "Boston, MA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA11CA084"
+   },
+   {
+    "date": "2011-05-12",
+    "operator": "Delta Air Lines",
+    "place": "Atlanta, GA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "ERA11CA296"
+   },
+   {
+    "date": "2011-04-12",
+    "operator": "Air France / Comair",
+    "place": "Jamaica, NY",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA11LA045"
+   },
+   {
+    "date": "2010-12-05",
+    "operator": "Atlas Air / Mesa Airlines",
+    "place": "Chicago, IL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "CEN11LA099"
+   },
+   {
+    "date": "2010-11-02",
+    "operator": "Skyway Airlines",
+    "place": "Chicago, IL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "CEN11LA051"
+   },
+   {
+    "date": "2010-06-05",
+    "operator": "US Airways",
+    "place": "Charlotte, NC",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "ERA10LA299"
+   },
+   {
+    "date": "2009-12-18",
+    "operator": "American Eagle",
+    "place": "Dallas, TX",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA10CA018"
+   },
+   {
+    "date": "2009-08-27",
+    "operator": "Airtran Airways",
+    "place": "Inverness, FL",
+    "event": "Turbulence encounter",
+    "atc_cause": true,
+    "deaths": 0,
+    "ntsb_no": "ERA09LA488"
+   },
+   {
+    "date": "2009-05-21",
+    "operator": "American Eagle Airlines",
+    "place": "Los Angeles, CA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "WPR09LA255"
+   },
+   {
+    "date": "2009-04-21",
+    "operator": "Mesa Airlines (as Air Shuttle)",
+    "place": "Phoenix, AZ",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "WPR09LA211"
+   },
+   {
+    "date": "2008-12-28",
+    "operator": "Northwest Airlines / Delta Air Lines",
+    "place": "Seattle, WA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "WPR09FA068"
+   },
+   {
+    "date": "2008-12-26",
+    "operator": "American Airlines",
+    "place": "Los Angeles Intl Airport, CA",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA09FA022"
+   },
+   {
+    "date": "2008-12-23",
+    "operator": "Evergreen International Airlines",
+    "place": "Rockford, IL",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "CEN09LA114"
+   },
+   {
+    "date": "2008-11-13",
+    "operator": "Pinnacle Airlines (as Northwest Airlink)",
+    "place": "Detroit, MI",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA09FA011"
+   },
+   {
+    "date": "2008-09-07",
+    "operator": "",
+    "place": "St. Louis, MO",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DEN08LA151"
+   },
+   {
+    "date": "2008-02-17",
+    "operator": "Republic Airlines / US Airways",
+    "place": "Washington, DC",
+    "event": "Ground collision",
+    "atc_cause": false,
+    "deaths": 0,
+    "ntsb_no": "DCA08CA041"
+   },
+   {
+    "date": "2008-01-14",
+    "operator": "United Express",
+    "place": "San Francisco, CA",
+    "event": "Ground collision",
+    "atc_cause": true,
+    "deaths": 0,
+    "ntsb_no": "SEA08LA061"
+   }
+  ]
+ },
+ "survival": [
+  {
+   "period": "1996\u20132000",
+   "accidents": 16,
+   "aboard": 1655,
+   "died": 454,
+   "survived_pct": 72.6
+  },
+  {
+   "period": "2001\u20132005",
+   "accidents": 12,
+   "aboard": 532,
+   "died": 315,
+   "survived_pct": 40.8
+  },
+  {
+   "period": "2006\u20132010",
+   "accidents": 6,
+   "aboard": 339,
+   "died": 99,
+   "survived_pct": 70.8
+  },
+  {
+   "period": "2011\u20132015",
+   "accidents": 1,
+   "aboard": 2,
+   "died": 2,
+   "survived_pct": 0.0
+  },
+  {
+   "period": "2016\u20132020",
+   "accidents": 3,
+   "aboard": 185,
+   "died": 5,
+   "survived_pct": 97.3
+  },
+  {
+   "period": "2021\u20132025",
+   "accidents": 4,
+   "aboard": 135,
+   "died": 70,
+   "survived_pct": 48.1
+  },
+  {
+   "period": "2026\u20132030",
+   "accidents": 1,
+   "aboard": 2,
+   "died": 0,
+   "survived_pct": 100.0
+  }
+ ],
  "airline_events": [
   {
    "ntsb_no": "DCA27LA042",
@@ -13404,5 +14142,5 @@
    "source": "WSJ"
   }
  ],
- "updated": "2026-12-06 21:31 UTC"
+ "updated": "2026-12-06 21:38 UTC"
 }

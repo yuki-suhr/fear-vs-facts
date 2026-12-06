@@ -1,6 +1,6 @@
 # SQL results
 
-_Auto-generated 2026-12-06 21:31 UTC by scripts/run_sql.py_
+_Auto-generated 2026-12-06 21:38 UTC by scripts/run_sql.py_
 
 
 ## Q1. Is flying getting safer? Average per year by 5-year period
