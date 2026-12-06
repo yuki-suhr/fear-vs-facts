@@ -845,9 +845,9 @@
   {
    "type": "Major airline (big jets)",
    "decade": "1996\u20132005",
-   "accidents": 326,
-   "fatal_accidents": 21,
-   "deaths": 1008
+   "accidents": 322,
+   "fatal_accidents": 17,
+   "deaths": 743
   },
   {
    "type": "Major airline (big jets)",
@@ -14228,5 +14228,5 @@
    "source": "WSJ"
   }
  ],
- "updated": "2026-12-06 22:20 UTC"
+ "updated": "2026-12-06 22:23 UTC"
 }
