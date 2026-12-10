@@ -106,6 +106,49 @@ for f in sorted(glob.glob(f"{tenk_dir}/skyw_*.htm")):
     sky[ye] = rows
 OUT["skywest_fleet"] = sky
 OUT["skywest_note"] = "SkyWest Inc. 10-K fleet tables, as of Dec 31. 2016-2018 tables list in-service aircraft only."
+
+# ---------- 4. FAA registry history: US-registered aircraft at each year end ----------
+# One aircraft = one serial number. Start = airworthiness date; end = cancel date in DEREG (if not valid today).
+def rd(f, **kw):
+    t = pd.read_csv(f"{faa_dir}/{f}", dtype=str, encoding="utf-8-sig", encoding_errors="replace", index_col=False, **kw)
+    t.columns = [c.strip().replace("-", " ") for c in t.columns]; return t
+ref = r.copy(); ref.columns = [c.replace("-", " ") for c in ref.columns]
+ref["htype"] = ref.MODEL.astype(str).str.strip().map(lambda mo: "CRJ-200" if mo.startswith("CL-600-2B19") else "CRJ-700/550" if mo.startswith("CL-600-2C1") else "CRJ-900" if mo.startswith("CL-600-2D24") else "E170" if mo.startswith("ERJ 170-1") else "E175" if mo.startswith("ERJ 170-2") else "ERJ-145" if re.match(r"(EMB|ERJ)-1[34]5", mo) else None)
+ref = ref[ref.htype.notna()][["CODE", "htype"]]
+def span(t, cancel):
+    t = t.merge(ref, left_on="MFR MDL CODE", right_on="CODE")
+    return pd.DataFrame({"sn": t["SERIAL NUMBER"].str.strip(), "type": t.htype,
+        "start": pd.to_datetime(t["AIR WORTH DATE"].str.strip(), format="%Y%m%d", errors="coerce"),
+        "end": pd.to_datetime(t["CANCEL DATE"].str.strip(), format="%Y%m%d", errors="coerce") if cancel else pd.NaT,
+        "valid": (t["STATUS CODE"].str.strip() == "V") if not cancel else False})
+mm = m.copy(); mm.columns = [c.replace("-", " ") for c in mm.columns]
+a = pd.concat([span(mm, False), span(rd("DEREG.txt", on_bad_lines="skip", engine="python"), True)])
+sp = a.groupby(["type", "sn"]).agg(start=("start", "min"), end=("end", "max"), active=("valid", "max"))
+sp.loc[sp.active.astype(bool), "end"] = pd.NaT
+hist = {}
+for y in range(2005, 2026):
+    t = pd.Timestamp(f"{y}-12-31"); on = sp[(sp.start <= t) & (sp.end.isna() | (sp.end > t))]
+    hist[y] = {k: int(v) for k, v in on.groupby(level="type").size().items()}
+OUT["faa_history"] = hist
+
+# ---------- 5. Regional fleets flown for American, Delta, United (10-K "Regional" fleet tables) ----------
+# Transcribed by hand from each 10-K (Item 2, Properties), as of Dec 31. ERJ-145 includes ERJ-140.
+OUT["big3_regional"] = {
+ "2019": {"American Eagle": {"CRJ-200": 19, "CRJ-700/550": 121, "CRJ-900": 126, "E175": 175, "ERJ-145": 164},
+          "Delta Connection": {"CRJ-200": 117, "CRJ-700/550": 34, "CRJ-900": 161, "E170": 22, "E175": 108},
+          "United Express": {"CRJ-200": 133, "CRJ-700/550": 65, "E170": 38, "E175": 170, "ERJ-145": 175}},
+ "2025": {"American Eagle": {"CRJ-700/550": 122, "CRJ-900": 86, "E170": 56, "E175": 232, "ERJ-145": 71},
+          "Delta Connection": {"CRJ-700/550": 24, "CRJ-900": 157, "E170": 11, "E175": 133},
+          "United Express": {"CRJ-200": 30, "CRJ-700/550": 90, "E170": 4, "E175": 241, "ERJ-145": 59}}}
+OUT["big3_operators_2025"] = {  # aircraft by operating company and brand, Dec 31 2025
+ "Envoy": {"American Eagle": 179}, "PSA": {"American Eagle": 146}, "Piedmont": {"American Eagle": 71},
+ "Endeavor": {"Delta Connection": 144},
+ "Republic": {"American Eagle": 89, "Delta Connection": 57, "United Express": 66},
+ "SkyWest": {"American Eagle": 82, "Delta Connection": 124, "United Express": 185},
+ "Mesa": {"United Express": 60}, "CommuteAir": {"United Express": 59}, "GoJet": {"United Express": 54}}
+OUT["big3_owned_by_brand_2025"] = {"American Eagle": [396, 567], "Delta Connection": [205, 325], "United Express": [196, 424]}
+OUT["big3_note"] = "American, Delta and United 10-K filings (FY2019 filed Feb 2020; FY2025 filed Feb 2026), regional fleet tables."
+
 json.dump(OUT, open("data/airline_data.json", "w"), indent=1)
 print(json.dumps({k: (list(v) if isinstance(v, dict) else v) for k, v in OUT.items()}, indent=0)[:1500])
 for y, rws in sky.items(): print(y, {k: (v.get("CRJ200"), v.get("E175")) for k, v in rws.items()})
