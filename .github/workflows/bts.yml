@@ -1,0 +1,18 @@
+name: BTS airline data
+on: {workflow_dispatch: {inputs: {step: {default: discover}}}}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt requests
+      - run: |
+          if [ "${{ inputs.step }}" = discover ]; then python scripts/bts_discover.py; else python scripts/bts_fetch.py; fi
+      - run: |
+          git config user.name "data-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/bts; git diff --cached --quiet || git commit -m "BTS data (${{ inputs.step }})"
+          git pull --rebase -q; git push
