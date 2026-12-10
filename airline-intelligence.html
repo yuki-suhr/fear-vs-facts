@@ -102,33 +102,35 @@ td.n{font-family:"IBM Plex Mono",monospace}.grid{display:grid;grid-template-colu
  <tr><td>Pilots, flight attendants, maintenance</td><td>—</td><td>✅</td></tr><tr><td>Paid by</td><td>Passengers</td><td>Fixed fees per departure, block hour and aircraft</td></tr></table>
  <p class="src"><span class="badge r">REPORTED</span> Regional airline 10-K filings, "Capacity Purchase Agreements". Under a <b>prorate</b> agreement the regional instead keeps a share of ticket revenue and pays its own fuel.</p></div></section>
 
-<section class="page" id="crj"><div class="kicker">Airline Intelligence · First study</div><h1>CRJ-200 vs. E175: is the 50-seater worth it?</h1>
+<section class="page" id="crj"><div class="kicker">Airline Intelligence · First study</div><h1>CRJ vs. Embraer: which regional jets are worth more?</h1>
+ <p class="sub">Bombardier CRJ family (CRJ-200, -550, -700, -900) vs Embraer family (ERJ-145, E170, E175), compared seat class by seat class.</p>
  <div class="kpis" id="ckpi"></div>
- <div class="card"><h2>Regional jets flying for American, Delta and United: 2019 vs 2025</h2><div class="chart"><canvas id="cBig3"></canvas></div>
- <p class="src"><span class="badge r">REPORTED</span> Each airline's 10-K regional fleet table, Dec 31. Together these three brands are most US regional flying.</p></div>
+ <div class="card"><h2>The variants</h2><div style="overflow-x:auto"><table id="vtab"></table></div>
+ <p class="src"><span class="badge r">REPORTED</span> seats = standard US configuration in American and United 10-Ks. <span class="badge v">VERIFIED</span> registered and age = FAA registry. <span class="badge r">REPORTED</span> flying = American + Delta + United regional fleet tables, Dec 31. <span class="badge c">CALCULATED</span> crew = 2 pilots + 1 flight attendant per 50 seats (14 CFR 121.391).</p></div>
+ <div class="card"><h2>Regional jets flying for American, Delta and United, by family</h2><div class="chart"><canvas id="cFam"></canvas></div>
+ <p class="src"><span class="badge r">REPORTED</span> 10-K regional fleet tables, Dec 31 2019 and 2025.</p></div>
+ <div class="card"><h2>Same seat class, head to head (2019 → 2025)</h2><div class="chart"><canvas id="cClass"></canvas></div>
+ <p class="src"><span class="badge c">CALCULATED</span> % change in aircraft flying for American, Delta and United.</p></div>
  <div class="card"><h2>All US-registered regional jets, 2005–2025</h2><div class="chart"><canvas id="cHist"></canvas></div>
- <p class="src"><span class="badge v">VERIFIED</span> FAA Aircraft Registry + deregistration file, counted by serial number at each year end. Includes parked aircraft.</p></div>
+ <p class="src"><span class="badge v">VERIFIED</span> FAA registry + deregistration file, counted by serial number at each year end. Includes parked aircraft. CRJ-550s are rebuilt CRJ-700s, so they're counted with them.</p></div>
+ <div class="verdict"><h2>So, which is worth more?</h2>
+  <p>✅ <b>Seat count matters more than the maker.</b> The 50-seaters from both makers are shrinking: CRJ-200 <span id="v1"></span>, ERJ-145 <span id="v2"></span>. Two pilots for 50 seats is the expensive part, whoever built the plane.</p>
+  <p>✅ <b>In the 76-seat class, airlines are choosing Embraer.</b> E175 <span id="v3"></span> vs CRJ-900 <span id="v4"></span>. Same seats and same crew, so the difference has to come from something else, such as fuel, maintenance, range or availability (still to be tested).</p>
+  <p>✅ <b>The CRJ family's future is limited.</b> CRJ production ended in 2020, while American alone has 80 more E175s on order (2025 10-K). The CRJ-550 is the one CRJ variant that grew, because it's a CRJ-700 rebuilt to 50 seats with first class.</p>
+  <p>❓ <b>Not proven yet:</b> cost per seat for each type. That needs BTS Form 41 data.</p></div>
  <div class="two">
- <div class="card"><h2>Who owns the CRJ-200s still registered</h2><div class="chart s"><canvas id="cOwn"></canvas></div>
- <p class="src"><span class="badge v">VERIFIED</span> FAA registry owner names, grouped by us.</p></div>
- <div class="card"><h2>Average age, US fleet</h2><div class="chart s"><canvas id="cAge"></canvas></div>
- <p class="src"><span class="badge v">VERIFIED</span> FAA registry, years since built.</p></div></div>
- <div class="verdict"><h2>So, is the CRJ-200 worth it?</h2>
-  <p>✅ <b>Across the industry, airlines are moving away from it.</b> CRJ-200s flying for the three biggest brands fell from 269 to 30 between 2019 and 2025. American and Delta no longer use them at all, and only United still does.</p>
-  <p>✅ <b>The E175 replaced it.</b> It's the only regional jet that grew a lot, from 453 to 606. With 76 seats it carries 52% more people with the same two pilots.</p>
-  <p>✅ <b>Its second life is outside the airlines.</b> Of the 376 CRJ-200s still registered in the US, more are held by charter operators, part-out companies and banks than by airlines.</p>
-  <p>❓ <b>Not proven yet:</b> that it loses money. Revenue isn't reported per aircraft, and cost per seat by type still needs BTS data.</p></div>
+ <div class="card"><h2>Average age</h2><div class="chart s"><canvas id="cAge"></canvas></div><p class="src"><span class="badge v">VERIFIED</span> FAA registry.</p></div>
+ <div class="card"><h2>Share owned by an airline</h2><div class="chart s"><canvas id="cOwn"></canvas></div><p class="src"><span class="badge v">VERIFIED</span> FAA registry. The rest are owned by banks and lessors, charter operators or part-out companies.</p></div></div>
  <div class="card"><h2>Still to find out</h2><table><tr><th>Question</th><th>Data needed</th><th>Status</th></tr>
- <tr><td>Cost per block hour and per seat, CRJ-200 vs E175</td><td>BTS Form 41 P-5.2</td><td>📥 next</td></tr>
- <tr><td>Fuel burned per seat-mile</td><td>BTS Form 41 T-2</td><td>📥 next</td></tr>
- <tr><td>Which routes still get CRJ-200s, and how full they are</td><td>BTS T-100</td><td>📥 next</td></tr>
- <tr><td>Are CRJ-200 flights delayed more (same route, same airline)?</td><td>BTS On-Time + tail numbers</td><td>📥 next</td></tr>
- <tr><td><span class="badge h">HYPOTHESIS</span> The pilot shortage pushed airlines toward 76 seats per two pilots</td><td>10-K text + crew math</td><td>🔬 testing</td></tr></table></div>
+ <tr><td>Cost per block hour and per seat, by type</td><td>BTS Form 41 P-5.2</td><td>📥 next</td></tr>
+ <tr><td>Fuel burned per seat-mile, CRJ-900 vs E175</td><td>BTS Form 41 T-2</td><td>📥 next</td></tr>
+ <tr><td>Which routes each type flies, and how full</td><td>BTS T-100</td><td>📥 next</td></tr>
+ <tr><td>Delays by type (same route, same airline)</td><td>BTS On-Time + tail numbers</td><td>📥 next</td></tr></table></div>
 </section>
 <p class="src" style="margin-top:40px">Fear vs. Facts · independent project · sources: SEC EDGAR, FAA Aircraft Registry · <a href="https://github.com/yuki-suhr/fear-vs-facts/blob/main/scripts/build_airline_data.py">code</a></p>
 </main>
 <script>
-const P=[["overview","Overview","Key numbers"],["financials","Airline Financials","Revenue, margin, costs"],["metrics","Revenue Metrics","ASM, RPM, RASM, CASM"],["fleet","Fleet Intelligence","Fleet size, age, owners"],["economics","Aircraft Economics","Crew cost per seat"],["routes","Route Analysis","Coming next"],["ops","Operational Performance","Coming next"],["regional","Regional Airlines","Brands vs operators"],["crj","CRJ-200 vs. E175","Is the 50-seater worth it?"]];
+const P=[["overview","Overview","Key numbers"],["financials","Airline Financials","Revenue, margin, costs"],["metrics","Revenue Metrics","ASM, RPM, RASM, CASM"],["fleet","Fleet Intelligence","Fleet size, age, owners"],["economics","Aircraft Economics","Crew cost per seat"],["routes","Route Analysis","Coming next"],["ops","Operational Performance","Coming next"],["regional","Regional Airlines","Brands vs operators"],["crj","CRJ vs. Embraer","Which regional jets are worth more?"]];
 const nav=document.getElementById("ainav");nav.innerHTML=P.map(p=>`<a href="#${p[0]}">${p[1]}</a>`).join("");
 document.getElementById("tiles").innerHTML=P.slice(1).map(p=>`<a class="tile" href="#${p[0]}" style="text-decoration:none;color:inherit"><b>${p[1]}</b><p>${p[2]}</p></a>`).join("");
 function show(){const id=(location.hash.slice(1)||"overview");document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.id===id));
@@ -144,9 +146,7 @@ fetch("data/airline_data.json").then(r=>r.json()).then(D=>{
  const B=D.big3_regional,BT=["CRJ-200","ERJ-145","CRJ-700/550","CRJ-900","E170","E175"],bt=(y,t)=>Object.values(B[y]).reduce((s,b)=>s+(b[t]||0),0);
  const FH=D.faa_history,HY=Object.keys(FH);
  const ff=D.faa_fleet;document.getElementById("fdate").textContent=D.built;
- kpi("okpi",[["$"+F.Delta.years["2025"].op_income_bn.toFixed(1)+"B","Delta operating profit 2025 (top)"],[bt("2019","CRJ-200")+" → "+bt("2025","CRJ-200"),"CRJ-200s flying for American, Delta, United, 2019 → 2025","o"],[ff["E175"].registered,"E175s registered in the US"],[ff["CRJ-200"].avg_age+" yrs","Average CRJ-200 age"]]);
- const co=ff["CRJ-200"].owners,coA=(co["Mainline airline"]||0)+(co["Regional airline"]||0);
- kpi("ckpi",[[bt("2019","CRJ-200")+" → "+bt("2025","CRJ-200"),"CRJ-200s flying for American, Delta, United","o"],[bt("2019","E175")+" → "+bt("2025","E175"),"E175s flying for the same three brands"],[Math.round(100*coA/ff["CRJ-200"].registered)+"%","of US-registered CRJ-200s are owned by an airline","o"],["50 vs 76","seats per flight, same 2 pilots"]]);
+ kpi("okpi",[["$"+F.Delta.years["2025"].op_income_bn.toFixed(1)+"B","Delta operating profit 2025 (top)"],[bt("2019","E175")+" → "+bt("2025","E175"),"E175s flying for American, Delta, United, 2019 → 2025"],[ff["E175"].registered,"E175s registered in the US"],[ff["CRJ-200"].avg_age+" yrs","Average CRJ-200 age"]]);
  new Chart(oMargin,{type:"bar",data:{labels:names,datasets:[{data:names.map(n=>F[n].years["2025"].op_margin_pct),backgroundColor:names.map(n=>AC[n])}]},options:{indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:"% of revenue"}}}}});
  new Chart(fRev,{type:"bar",data:{labels:names,datasets:[{data:names.map(n=>F[n].years["2025"].revenue_bn),backgroundColor:names.map(n=>AC[n])}]},options:{indexAxis:"y",plugins:{legend:{display:false}}}});
  new Chart(fMargin,{type:"line",data:{labels:Y,datasets:names.map(n=>({label:n,data:Y.map(y=>F[n].years[y]?.op_margin_pct??null),borderColor:AC[n],backgroundColor:AC[n],borderWidth:2,tension:.2}))},options:{scales:{y:{title:{display:true,text:"operating margin %"}}}}});
@@ -156,13 +156,24 @@ fetch("data/airline_data.json").then(r=>r.json()).then(D=>{
  new Chart(flAge,{type:"bar",data:{labels:T,datasets:[{data:T.map(t=>ff[t].avg_age),backgroundColor:T.map(TC)}]},options:{plugins:{legend:{display:false}}}});
  const OK=[["Mainline airline",NAVY],["Regional airline",BLUE],["Bank / trust / lessor",PUR],["Other (charter, private)",GR]];
  new Chart(flOwn,{type:"bar",data:{labels:T,datasets:OK.map(([k,c])=>({label:k,data:T.map(t=>Math.round(100*(ff[t].owners[k]||0)/ff[t].registered)),backgroundColor:c}))},options:{scales:{x:{stacked:true},y:{stacked:true,max:100,title:{display:true,text:"% of registered aircraft"}}}}});
- new Chart(eCrew,{type:"bar",data:{labels:["CRJ-200 (50 seats)","E175 (76 seats)"],datasets:[{label:"Pilots",data:[4.0,2.6],backgroundColor:NAVY},{label:"Flight attendants",data:[2.0,2.6],backgroundColor:BLUE}]},options:{indexAxis:"y",scales:{x:{stacked:true,title:{display:true,text:"crew per 100 seats"}},y:{stacked:true}}}});
- new Chart(cBig3,{type:"bar",data:{labels:BT,datasets:[{label:"2019",data:BT.map(t=>bt("2019",t)),backgroundColor:GR},{label:"2025",data:BT.map(t=>bt("2025",t)),backgroundColor:BT.map(t=>t=="CRJ-200"?OR:t=="E175"?BLUE:NAVY)}]},options:{scales:{y:{title:{display:true,text:"aircraft"}}}}});
- const HC={"CRJ-200":OR,"E175":BLUE,"ERJ-145":"#e9b384","CRJ-900":TEAL,"CRJ-700/550":PUR,"E170":GR};
- new Chart(cHist,{type:"line",data:{labels:HY,datasets:Object.keys(HC).map(t=>({label:t,data:HY.map(y=>FH[y][t]||0),borderColor:HC[t],backgroundColor:HC[t],borderWidth:/CRJ-200|E175/.test(t)?4:2,pointRadius:0,tension:.2}))},options:{scales:{y:{beginAtZero:true,title:{display:true,text:"registered aircraft"}}}}});
- const OKs=[["Mainline airline",NAVY],["Regional airline",BLUE],["Bank / trust / lessor",PUR],["Other (charter, private)",GR]];
- new Chart(cOwn,{type:"doughnut",data:{labels:["Mainline airline","Regional airline","Bank / trust / lessor","Charter, part-out, other"],datasets:[{data:OKs.map(([k])=>co[k]||0),backgroundColor:OKs.map(o=>o[1])}]}});
- new Chart(cAge,{type:"bar",data:{labels:["CRJ-200","CRJ-700","CRJ-900","E175"],datasets:[{data:["CRJ-200","CRJ-700","CRJ-900","E175"].map(t=>ff[t].avg_age),backgroundColor:[OR,GR,GR,BLUE]}]},options:{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:"years"}}}}});
+ new Chart(eCrew,{type:"bar",data:{labels:["50 seats (CRJ-200, CRJ-550, ERJ-145)","70 seats (CRJ-700, E170)","76 seats (CRJ-900, E175)"],datasets:[{label:"Pilots",data:[4.0,2.9,2.6],backgroundColor:NAVY},{label:"Flight attendants",data:[2.0,2.9,2.6],backgroundColor:BLUE}]},options:{indexAxis:"y",scales:{x:{stacked:true,title:{display:true,text:"crew per 100 seats"}},y:{stacked:true}}}});
+ const V=[["CRJ-200","CRJ","50"],["CRJ-550","CRJ","50"],["CRJ-700","CRJ","65–70"],["CRJ-900","CRJ","76"],["ERJ-145","Embraer","50"],["E170","Embraer","65–70"],["E175","Embraer","70–76"]];
+ const FC={"CRJ-200":"#f47230","CRJ-550":"#f8a26f","CRJ-700":"#c45a1f","CRJ-900":"#8f3d10","ERJ-145":"#8fbff0","E170":"#257de0","E175":"#0f2b52"};
+ const chg=t=>{const x=bt("2019",t),y=bt("2025",t);return x?Math.round(100*(y-x)/x):null},pc=v=>(v>0?"+":"")+v+"%";
+ const crew=s=>{const n=+s.split("–").pop();return (100*(2+Math.ceil(n/50))/n).toFixed(1)};
+ const ownA=t=>{const o=ff[t].owners;return Math.round(100*((o["Mainline airline"]||0)+(o["Regional airline"]||0))/ff[t].registered)};
+ document.getElementById("vtab").innerHTML="<tr><th>Type</th><th>Family</th><th>Seats</th><th>US registered</th><th>Avg age</th><th>Flying for AA/DL/UA 2019 → 2025</th><th>Crew per 100 seats</th></tr>"+V.map(([t,f,s])=>`<tr><td><b style="color:${FC[t]}">■</b> ${t}</td><td>${f}</td><td class="n">${s}</td><td class="n">${ff[t].registered}</td><td class="n">${ff[t].avg_age}</td><td class="n">${bt("2019",t)} → ${bt("2025",t)} <b style="color:${chg(t)<0?"#c0392b":"#1d6b35"}">${pc(chg(t))}</b></td><td class="n">${crew(s)}</td></tr>`).join("");
+ const fam=(y,f)=>V.filter(v=>v[1]==f).reduce((s,v)=>s+bt(y,v[0]),0),cr19=fam("2019","CRJ"),cr25=fam("2025","CRJ"),em19=fam("2019","Embraer"),em25=fam("2025","Embraer");
+ kpi("ckpi",[[cr19+" → "+cr25,"CRJs flying for American, Delta, United ("+pc(Math.round(100*(cr25-cr19)/cr19))+")","o"],[em19+" → "+em25,"Embraer jets, same brands ("+pc(Math.round(100*(em25-em19)/em19))+")"],[pc(chg("CRJ-900"))+" vs "+pc(chg("E175")),"76 seats: CRJ-900 vs E175"],[pc(chg("CRJ-200"))+" vs "+pc(chg("ERJ-145")),"50 seats: CRJ-200 vs ERJ-145","o"]]);
+ [["v1","CRJ-200"],["v2","ERJ-145"],["v3","E175"],["v4","CRJ-900"]].forEach(([i,t])=>document.getElementById(i).textContent=pc(chg(t))+" ("+bt("2019",t)+" → "+bt("2025",t)+")");
+ new Chart(cFam,{type:"bar",data:{labels:["CRJ 2019","CRJ 2025","Embraer 2019","Embraer 2025"],datasets:V.map(([t,f])=>({label:t,backgroundColor:FC[t],data:["2019","2025","2019","2025"].map((y,k)=>(k<2)==(f=="CRJ")?bt(y,t):0)}))},options:{scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:"aircraft"}}}}});
+ const CL=[["50 seats","CRJ-200","ERJ-145"],["65–70 seats","CRJ-700","E170"],["76 seats","CRJ-900","E175"]];
+ new Chart(cClass,{type:"bar",data:{labels:CL.map(c=>c[0]),datasets:[{label:"CRJ",data:CL.map(c=>chg(c[1])),backgroundColor:OR},{label:"Embraer",data:CL.map(c=>chg(c[2])),backgroundColor:BLUE}]},options:{plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+" "+CL[c.dataIndex][c.datasetIndex+1]+": "+pc(c.raw)}}},scales:{y:{title:{display:true,text:"% change 2019 → 2025"}}}}});
+ const HC={"CRJ-200":"#f47230","CRJ-700/550":"#c45a1f","CRJ-900":"#8f3d10","ERJ-145":"#8fbff0","E170":"#257de0","E175":"#0f2b52"};
+ new Chart(cHist,{type:"line",data:{labels:HY,datasets:Object.keys(HC).map(t=>({label:t,data:HY.map(y=>FH[y][t]||0),borderColor:HC[t],backgroundColor:HC[t],borderWidth:3,pointRadius:0,tension:.2}))},options:{scales:{y:{beginAtZero:true,title:{display:true,text:"registered aircraft"}}}}});
+ const VT=V.map(v=>v[0]);
+ new Chart(cAge,{type:"bar",data:{labels:VT,datasets:[{data:VT.map(t=>ff[t].avg_age),backgroundColor:VT.map(t=>FC[t])}]},options:{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:"years"}}}}});
+ new Chart(cOwn,{type:"bar",data:{labels:VT,datasets:[{data:VT.map(ownA),backgroundColor:VT.map(t=>FC[t])}]},options:{plugins:{legend:{display:false}},scales:{y:{max:100,title:{display:true,text:"% owned by an airline"}}}}});
  const O=D.big3_operators_2025,ON=Object.keys(O).sort((a,b)=>Object.values(O[b]).reduce((s,v)=>s+v,0)-Object.values(O[a]).reduce((s,v)=>s+v,0)),BR=[["American Eagle","#0aa1d6"],["Delta Connection","#c8102e"],["United Express","#1f4ea1"]];
  new Chart(rOps,{type:"bar",data:{labels:ON,datasets:BR.map(([b,c])=>({label:b,data:ON.map(o=>O[o][b]||0),backgroundColor:c}))},options:{scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:"aircraft"}}}}});
  const W=D.big3_owned_by_brand_2025,WB=Object.keys(W);

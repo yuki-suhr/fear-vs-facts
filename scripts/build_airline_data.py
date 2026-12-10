@@ -132,14 +132,14 @@ for y in range(2005, 2026):
 OUT["faa_history"] = hist
 
 # ---------- 5. Regional fleets flown for American, Delta, United (10-K "Regional" fleet tables) ----------
-# Transcribed by hand from each 10-K (Item 2, Properties), as of Dec 31. ERJ-145 includes ERJ-140.
+# Transcribed by hand from each 10-K (Item 2, Properties), as of Dec 31. ERJ-145 includes ERJ-140 (American 2019: 46). CRJ-550 = CRJ-700 rebuilt with 50 seats.
 OUT["big3_regional"] = {
- "2019": {"American Eagle": {"CRJ-200": 19, "CRJ-700/550": 121, "CRJ-900": 126, "E175": 175, "ERJ-145": 164},
-          "Delta Connection": {"CRJ-200": 117, "CRJ-700/550": 34, "CRJ-900": 161, "E170": 22, "E175": 108},
-          "United Express": {"CRJ-200": 133, "CRJ-700/550": 65, "E170": 38, "E175": 170, "ERJ-145": 175}},
- "2025": {"American Eagle": {"CRJ-700/550": 122, "CRJ-900": 86, "E170": 56, "E175": 232, "ERJ-145": 71},
-          "Delta Connection": {"CRJ-700/550": 24, "CRJ-900": 157, "E170": 11, "E175": 133},
-          "United Express": {"CRJ-200": 30, "CRJ-700/550": 90, "E170": 4, "E175": 241, "ERJ-145": 59}}}
+ "2019": {"American Eagle": {"CRJ-200": 19, "CRJ-700": 121, "CRJ-900": 126, "E175": 175, "ERJ-145": 164},
+          "Delta Connection": {"CRJ-200": 117, "CRJ-700": 34, "CRJ-900": 161, "E170": 22, "E175": 108},
+          "United Express": {"CRJ-200": 133, "CRJ-700": 47, "CRJ-550": 18, "E170": 38, "E175": 170, "ERJ-145": 175}},
+ "2025": {"American Eagle": {"CRJ-700": 122, "CRJ-900": 86, "E170": 56, "E175": 232, "ERJ-145": 71},
+          "Delta Connection": {"CRJ-700": 24, "CRJ-900": 157, "E170": 11, "E175": 133},
+          "United Express": {"CRJ-200": 30, "CRJ-700": 10, "CRJ-550": 80, "E170": 4, "E175": 241, "ERJ-145": 59}}}
 OUT["big3_operators_2025"] = {  # aircraft by operating company and brand, Dec 31 2025
  "Envoy": {"American Eagle": 179}, "PSA": {"American Eagle": 146}, "Piedmont": {"American Eagle": 71},
  "Endeavor": {"Delta Connection": 144},
