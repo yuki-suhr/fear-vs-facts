@@ -1,0 +1,1094 @@
+{
+ "built": "2026-12-10",
+ "faa_fleet": {
+  "737 MAX": {
+   "registered": 931,
+   "avg_age": 2.9,
+   "median_build_year": 2023,
+   "owners": {
+    "Mainline airline": 643,
+    "Bank / trust / lessor": 266,
+    "Other (charter, private)": 22
+   }
+  },
+  "737NG -800/900": {
+   "registered": 1321,
+   "avg_age": 15.9,
+   "median_build_year": 2012,
+   "owners": {
+    "Mainline airline": 910,
+    "Bank / trust / lessor": 374,
+    "Other (charter, private)": 37
+   }
+  },
+  "A220": {
+   "registered": 236,
+   "avg_age": 3.1,
+   "median_build_year": 2023,
+   "owners": {
+    "Mainline airline": 158,
+    "Bank / trust / lessor": 78
+   }
+  },
+  "A320neo fam.": {
+   "registered": 680,
+   "avg_age": 3.7,
+   "median_build_year": 2023,
+   "owners": {
+    "Bank / trust / lessor": 381,
+    "Mainline airline": 290,
+    "Other (charter, private)": 9
+   }
+  },
+  "CRJ-200": {
+   "registered": 402,
+   "avg_age": 23.6,
+   "median_build_year": 2003,
+   "owners": {
+    "Other (charter, private)": 167,
+    "Regional airline": 163,
+    "Bank / trust / lessor": 66,
+    "Mainline airline": 6
+   }
+  },
+  "CRJ-550": {
+   "registered": 113,
+   "avg_age": 20.9,
+   "median_build_year": 2005,
+   "owners": {
+    "Regional airline": 87,
+    "Mainline airline": 14,
+    "Bank / trust / lessor": 8,
+    "Other (charter, private)": 4
+   }
+  },
+  "CRJ-700": {
+   "registered": 176,
+   "avg_age": 21.2,
+   "median_build_year": 2004,
+   "owners": {
+    "Mainline airline": 86,
+    "Regional airline": 78,
+    "Other (charter, private)": 9,
+    "Bank / trust / lessor": 3
+   }
+  },
+  "CRJ-900": {
+   "registered": 309,
+   "avg_age": 14.6,
+   "median_build_year": 2011,
+   "owners": {
+    "Mainline airline": 221,
+    "Regional airline": 46,
+    "Bank / trust / lessor": 40,
+    "Other (charter, private)": 2
+   }
+  },
+  "E170": {
+   "registered": 87,
+   "avg_age": 20.7,
+   "median_build_year": 2005,
+   "owners": {
+    "Bank / trust / lessor": 43,
+    "Regional airline": 28,
+    "Mainline airline": 11,
+    "Other (charter, private)": 5
+   }
+  },
+  "E175": {
+   "registered": 718,
+   "avg_age": 9.6,
+   "median_build_year": 2016,
+   "owners": {
+    "Regional airline": 414,
+    "Mainline airline": 301,
+    "Bank / trust / lessor": 2,
+    "Other (charter, private)": 1
+   }
+  },
+  "ERJ-145": {
+   "registered": 427,
+   "avg_age": 23.4,
+   "median_build_year": 2003,
+   "owners": {
+    "Mainline airline": 192,
+    "Other (charter, private)": 182,
+    "Bank / trust / lessor": 52,
+    "Regional airline": 1
+   }
+  }
+ },
+ "faa_note": "FAA registry download 2026-12-10; valid registrations only. Registered owner is not always the operator (banks/trusts hold title for financiers).",
+ "sec_financials": {
+  "Southwest": {
+   "kind": "Mainline",
+   "years": {
+    "2019": {
+     "revenue_bn": 22.43,
+     "op_income_bn": 2.957,
+     "op_margin_pct": 13.2,
+     "fuel_pct_rev": 19.4,
+     "labor_pct_rev": 37.0,
+     "maint_pct_rev": 5.5
+    },
+    "2020": {
+     "revenue_bn": 9.05,
+     "op_income_bn": -3.816,
+     "op_margin_pct": -42.2,
+     "fuel_pct_rev": 20.4,
+     "labor_pct_rev": 75.3,
+     "maint_pct_rev": 8.3
+    },
+    "2021": {
+     "revenue_bn": 15.79,
+     "op_income_bn": 1.721,
+     "op_margin_pct": 10.9,
+     "fuel_pct_rev": 21.0,
+     "labor_pct_rev": 49.0,
+     "maint_pct_rev": 5.4
+    },
+    "2022": {
+     "revenue_bn": 23.81,
+     "op_income_bn": 1.017,
+     "op_margin_pct": 4.3,
+     "fuel_pct_rev": 25.1,
+     "labor_pct_rev": 39.4,
+     "maint_pct_rev": 3.6
+    },
+    "2023": {
+     "revenue_bn": 26.09,
+     "op_income_bn": 0.224,
+     "op_margin_pct": 0.9,
+     "fuel_pct_rev": 23.8,
+     "labor_pct_rev": 42.7,
+     "maint_pct_rev": 4.6
+    },
+    "2024": {
+     "revenue_bn": 27.48,
+     "op_income_bn": 0.321,
+     "op_margin_pct": 1.2,
+     "fuel_pct_rev": 21.1,
+     "labor_pct_rev": 44.5,
+     "maint_pct_rev": 4.9
+    },
+    "2025": {
+     "revenue_bn": 28.06,
+     "op_income_bn": 0.428,
+     "op_margin_pct": 1.5,
+     "fuel_pct_rev": 18.7,
+     "labor_pct_rev": 46.2,
+     "maint_pct_rev": 4.4
+    }
+   }
+  },
+  "American": {
+   "kind": "Mainline",
+   "years": {
+    "2019": {
+     "revenue_bn": 45.77,
+     "op_income_bn": 3.065,
+     "op_margin_pct": 6.7,
+     "fuel_pct_rev": 20.5,
+     "labor_pct_rev": 28.2,
+     "maint_pct_rev": 5.2
+    },
+    "2020": {
+     "revenue_bn": 17.34,
+     "op_income_bn": -10.421,
+     "op_margin_pct": -60.1,
+     "fuel_pct_rev": 19.6,
+     "labor_pct_rev": 64.8,
+     "maint_pct_rev": 9.1
+    },
+    "2021": {
+     "revenue_bn": 29.88,
+     "op_income_bn": -1.059,
+     "op_margin_pct": -3.5,
+     "fuel_pct_rev": 22.7,
+     "labor_pct_rev": 39.5,
+     "maint_pct_rev": 6.6
+    },
+    "2022": {
+     "revenue_bn": 48.97,
+     "op_income_bn": 1.607,
+     "op_margin_pct": 3.3,
+     "fuel_pct_rev": 28.2,
+     "labor_pct_rev": 26.5,
+     "maint_pct_rev": 5.5
+    },
+    "2023": {
+     "revenue_bn": 52.79,
+     "op_income_bn": 3.034,
+     "op_margin_pct": 5.7,
+     "fuel_pct_rev": 23.2,
+     "labor_pct_rev": 27.6,
+     "maint_pct_rev": 6.2
+    },
+    "2024": {
+     "revenue_bn": 54.21,
+     "op_income_bn": 2.614,
+     "op_margin_pct": 4.8,
+     "fuel_pct_rev": 21.1,
+     "labor_pct_rev": 29.6,
+     "maint_pct_rev": 7.0
+    },
+    "2025": {
+     "revenue_bn": 54.63,
+     "op_income_bn": 1.467,
+     "op_margin_pct": 2.7,
+     "fuel_pct_rev": 19.6,
+     "labor_pct_rev": 32.2,
+     "maint_pct_rev": 7.0
+    }
+   }
+  },
+  "JetBlue": {
+   "kind": "Mainline",
+   "years": {
+    "2019": {
+     "revenue_bn": 8.09,
+     "op_income_bn": 0.8,
+     "op_margin_pct": 9.9,
+     "fuel_pct_rev": 22.8,
+     "labor_pct_rev": 28.7,
+     "maint_pct_rev": 7.6
+    },
+    "2020": {
+     "revenue_bn": 2.96,
+     "op_income_bn": -1.714,
+     "op_margin_pct": -58.0,
+     "fuel_pct_rev": 21.3,
+     "labor_pct_rev": 68.7,
+     "maint_pct_rev": 14.9
+    },
+    "2021": {
+     "revenue_bn": 6.04,
+     "op_income_bn": -0.08,
+     "op_margin_pct": -1.3,
+     "fuel_pct_rev": 23.8,
+     "labor_pct_rev": 39.1,
+     "maint_pct_rev": 10.4
+    },
+    "2022": {
+     "revenue_bn": 9.16,
+     "op_income_bn": -0.298,
+     "op_margin_pct": -3.3,
+     "fuel_pct_rev": 34.8,
+     "labor_pct_rev": 30.0,
+     "maint_pct_rev": 6.5
+    },
+    "2023": {
+     "revenue_bn": 9.62,
+     "op_income_bn": -0.23,
+     "op_margin_pct": -2.4,
+     "fuel_pct_rev": 29.2,
+     "labor_pct_rev": 31.8,
+     "maint_pct_rev": 6.8
+    },
+    "2024": {
+     "revenue_bn": 9.28,
+     "op_income_bn": -0.684,
+     "op_margin_pct": -7.4,
+     "fuel_pct_rev": 25.3,
+     "labor_pct_rev": 35.2,
+     "maint_pct_rev": 6.8
+    },
+    "2025": {
+     "revenue_bn": 9.06,
+     "op_income_bn": -0.368,
+     "op_margin_pct": -4.1,
+     "fuel_pct_rev": 22.7,
+     "labor_pct_rev": 38.1,
+     "maint_pct_rev": 8.7
+    }
+   }
+  },
+  "United": {
+   "kind": "Mainline",
+   "years": {
+    "2019": {
+     "revenue_bn": 43.26,
+     "op_income_bn": 4.301,
+     "op_margin_pct": 9.9,
+     "fuel_pct_rev": 20.7,
+     "labor_pct_rev": 27.9,
+     "maint_pct_rev": 4.1
+    },
+    "2020": {
+     "revenue_bn": 15.36,
+     "op_income_bn": -6.359,
+     "op_margin_pct": -41.4,
+     "fuel_pct_rev": 20.5,
+     "labor_pct_rev": 62.0,
+     "maint_pct_rev": 5.6
+    },
+    "2021": {
+     "revenue_bn": 24.63,
+     "op_income_bn": -1.022,
+     "op_margin_pct": -4.1,
+     "fuel_pct_rev": 23.4,
+     "labor_pct_rev": 38.8,
+     "maint_pct_rev": 5.3
+    },
+    "2022": {
+     "revenue_bn": 44.95,
+     "op_income_bn": 2.337,
+     "op_margin_pct": 5.2,
+     "fuel_pct_rev": 29.2,
+     "labor_pct_rev": 25.5,
+     "maint_pct_rev": 4.8
+    },
+    "2023": {
+     "revenue_bn": 53.72,
+     "op_income_bn": 4.211,
+     "op_margin_pct": 7.8,
+     "fuel_pct_rev": 23.6,
+     "labor_pct_rev": 27.5,
+     "maint_pct_rev": 5.1
+    },
+    "2024": {
+     "revenue_bn": 57.06,
+     "op_income_bn": 5.096,
+     "op_margin_pct": 8.9,
+     "fuel_pct_rev": 20.6,
+     "labor_pct_rev": 29.2,
+     "maint_pct_rev": 5.4
+    },
+    "2025": {
+     "revenue_bn": 59.07,
+     "op_income_bn": 4.713,
+     "op_margin_pct": 8.0,
+     "fuel_pct_rev": 19.3,
+     "labor_pct_rev": 29.9,
+     "maint_pct_rev": 5.6
+    }
+   }
+  },
+  "Alaska": {
+   "kind": "Mainline",
+   "years": {
+    "2019": {
+     "revenue_bn": 8.78,
+     "op_income_bn": 1.063,
+     "op_margin_pct": 12.1,
+     "fuel_pct_rev": 21.4,
+     "labor_pct_rev": 27.0,
+     "maint_pct_rev": 5.0
+    },
+    "2020": {
+     "revenue_bn": 3.57,
+     "op_income_bn": -1.775,
+     "op_margin_pct": -49.8,
+     "fuel_pct_rev": 20.3,
+     "labor_pct_rev": 57.6,
+     "maint_pct_rev": 9.0
+    },
+    "2021": {
+     "revenue_bn": 6.18,
+     "op_income_bn": 0.685,
+     "op_margin_pct": 11.1,
+     "fuel_pct_rev": 20.7,
+     "labor_pct_rev": 35.9,
+     "maint_pct_rev": 5.9
+    },
+    "2022": {
+     "revenue_bn": 9.65,
+     "op_income_bn": 0.07,
+     "op_margin_pct": 0.7,
+     "fuel_pct_rev": 27.7,
+     "labor_pct_rev": 27.4,
+     "maint_pct_rev": 4.4
+    },
+    "2023": {
+     "revenue_bn": 10.43,
+     "op_income_bn": 0.394,
+     "op_margin_pct": 3.8,
+     "fuel_pct_rev": 25.3,
+     "labor_pct_rev": 29.2,
+     "maint_pct_rev": 4.7
+    },
+    "2024": {
+     "revenue_bn": 11.73,
+     "op_income_bn": 0.57,
+     "op_margin_pct": 4.9,
+     "fuel_pct_rev": 21.4,
+     "labor_pct_rev": 30.6,
+     "maint_pct_rev": 5.3
+    },
+    "2025": {
+     "revenue_bn": 14.24,
+     "op_income_bn": 0.303,
+     "op_margin_pct": 2.1,
+     "fuel_pct_rev": 20.2,
+     "labor_pct_rev": 33.5,
+     "maint_pct_rev": 6.4
+    }
+   }
+  },
+  "Delta": {
+   "kind": "Mainline",
+   "years": {
+    "2019": {
+     "revenue_bn": 47.01,
+     "op_income_bn": 6.618,
+     "op_margin_pct": 14.1,
+     "fuel_pct_rev": 18.1,
+     "labor_pct_rev": 24.7,
+     "maint_pct_rev": 3.7
+    },
+    "2020": {
+     "revenue_bn": 17.09,
+     "op_income_bn": -12.469,
+     "op_margin_pct": -72.9,
+     "fuel_pct_rev": 18.6,
+     "labor_pct_rev": 52.7,
+     "maint_pct_rev": 4.8
+    },
+    "2021": {
+     "revenue_bn": 29.9,
+     "op_income_bn": 1.886,
+     "op_margin_pct": 6.3,
+     "fuel_pct_rev": 18.8,
+     "labor_pct_rev": 32.5,
+     "maint_pct_rev": 4.7
+    },
+    "2022": {
+     "revenue_bn": 50.58,
+     "op_income_bn": 3.661,
+     "op_margin_pct": 7.2,
+     "fuel_pct_rev": 22.7,
+     "labor_pct_rev": 23.5,
+     "maint_pct_rev": 3.9
+    },
+    "2023": {
+     "revenue_bn": 58.05,
+     "op_income_bn": 5.521,
+     "op_margin_pct": 9.5,
+     "fuel_pct_rev": 19.1,
+     "labor_pct_rev": 25.2,
+     "maint_pct_rev": 4.2
+    },
+    "2024": {
+     "revenue_bn": 61.64,
+     "op_income_bn": 5.995,
+     "op_margin_pct": 9.7,
+     "fuel_pct_rev": 17.1,
+     "labor_pct_rev": 26.2,
+     "maint_pct_rev": 4.2
+    },
+    "2025": {
+     "revenue_bn": 63.36,
+     "op_income_bn": 5.822,
+     "op_margin_pct": 9.2,
+     "fuel_pct_rev": 15.5,
+     "labor_pct_rev": 27.6,
+     "maint_pct_rev": 3.8
+    }
+   }
+  },
+  "SkyWest": {
+   "kind": "Regional",
+   "years": {
+    "2019": {
+     "revenue_bn": 2.97,
+     "op_income_bn": 0.512,
+     "op_margin_pct": 17.2,
+     "fuel_pct_rev": null,
+     "labor_pct_rev": 33.7,
+     "maint_pct_rev": 17.3
+    },
+    "2020": {
+     "revenue_bn": 2.13,
+     "op_income_bn": 0.109,
+     "op_margin_pct": 5.1,
+     "fuel_pct_rev": null,
+     "labor_pct_rev": 38.8,
+     "maint_pct_rev": 29.1
+    },
+    "2021": {
+     "revenue_bn": 2.71,
+     "op_income_bn": 0.276,
+     "op_margin_pct": 10.2,
+     "fuel_pct_rev": null,
+     "labor_pct_rev": 36.4,
+     "maint_pct_rev": 30.1
+    },
+    "2022": {
+     "revenue_bn": 3.0,
+     "op_income_bn": 0.181,
+     "op_margin_pct": 6.0,
+     "fuel_pct_rev": null,
+     "labor_pct_rev": 40.3,
+     "maint_pct_rev": 21.4
+    },
+    "2023": {
+     "revenue_bn": 2.94,
+     "op_income_bn": 0.104,
+     "op_margin_pct": 3.5,
+     "fuel_pct_rev": null,
+     "labor_pct_rev": 45.1,
+     "maint_pct_rev": 22.9
+    },
+    "2024": {
+     "revenue_bn": 3.53,
+     "op_income_bn": 0.495,
+     "op_margin_pct": 14.0,
+     "fuel_pct_rev": null,
+     "labor_pct_rev": 41.5,
+     "maint_pct_rev": 20.2
+    },
+    "2025": {
+     "revenue_bn": 4.06,
+     "op_income_bn": 0.618,
+     "op_margin_pct": 15.2,
+     "fuel_pct_rev": null,
+     "labor_pct_rev": 38.4,
+     "maint_pct_rev": 23.3
+    }
+   }
+  }
+ },
+ "skywest_fleet": {
+  "2015": {
+   "United": {
+    "CRJ200": 83,
+    "CRJ700/550": 70,
+    "CRJ900": 0,
+    "E175": 40,
+    "Total": 193
+   },
+   "Delta": {
+    "CRJ200": 69,
+    "CRJ700/550": 19,
+    "CRJ900": 36,
+    "E175": 0,
+    "Total": 124
+   },
+   "American": {
+    "CRJ200": 17,
+    "CRJ700/550": 0,
+    "CRJ900": 0,
+    "E175": 0,
+    "Total": 17
+   },
+   "Alaska": {
+    "CRJ200": 0,
+    "CRJ700/550": 9,
+    "CRJ900": 0,
+    "E175": 5,
+    "Total": 14
+   },
+   "Total": {
+    "CRJ200": 169,
+    "CRJ700/550": 98,
+    "CRJ900": 36,
+    "E175": 45,
+    "Total": 348
+   }
+  },
+  "2016": {
+   "United": {
+    "CRJ200": 75,
+    "CRJ700/550": 35,
+    "CRJ900": 0,
+    "E175": 58,
+    "Total": 168
+   },
+   "Delta": {
+    "CRJ200": 71,
+    "CRJ700/550": 27,
+    "CRJ900": 36,
+    "E175": 13,
+    "Total": 147
+   },
+   "American": {
+    "CRJ200": 15,
+    "CRJ700/550": 23,
+    "CRJ900": 0,
+    "E175": 0,
+    "Total": 38
+   },
+   "Alaska": {
+    "CRJ200": 0,
+    "CRJ700/550": 0,
+    "CRJ900": 0,
+    "E175": 15,
+    "Total": 15
+   },
+   "Total": {
+    "CRJ200": 161,
+    "CRJ700/550": 85,
+    "CRJ900": 36,
+    "E175": 86,
+    "Total": 368
+   }
+  },
+  "2017": {
+   "United": {
+    "CRJ200": 81,
+    "CRJ700/550": 20,
+    "CRJ900": 0,
+    "E175": 65,
+    "Total": 166
+   },
+   "Delta": {
+    "CRJ200": 94,
+    "CRJ700/550": 27,
+    "CRJ900": 36,
+    "E175": 19,
+    "Total": 176
+   },
+   "American": {
+    "CRJ200": 16,
+    "CRJ700/550": 37,
+    "CRJ900": 0,
+    "E175": 0,
+    "Total": 53
+   },
+   "Alaska": {
+    "CRJ200": 4,
+    "CRJ700/550": 0,
+    "CRJ900": 0,
+    "E175": 23,
+    "Total": 27
+   },
+   "Total": {
+    "CRJ200": 195,
+    "CRJ700/550": 84,
+    "CRJ900": 36,
+    "E175": 107,
+    "Total": 422
+   }
+  },
+  "2018": {
+   "United": {
+    "CRJ200": 90,
+    "CRJ700/550": 19,
+    "CRJ900": 0,
+    "E175": 65,
+    "Total": 174
+   },
+   "Delta": {
+    "CRJ200": 87,
+    "CRJ700/550": 22,
+    "CRJ900": 41,
+    "E175": 49,
+    "Total": 199
+   },
+   "American": {
+    "CRJ200": 7,
+    "CRJ700/550": 58,
+    "CRJ900": 0,
+    "E175": 0,
+    "Total": 65
+   },
+   "Alaska": {
+    "CRJ200": 0,
+    "CRJ700/550": 0,
+    "CRJ900": 0,
+    "E175": 32,
+    "Total": 32
+   },
+   "Total": {
+    "CRJ200": 184,
+    "CRJ700/550": 99,
+    "CRJ900": 41,
+    "E175": 146,
+    "Total": 470
+   }
+  },
+  "2019": {
+   "Delta": {
+    "CRJ200": 84,
+    "CRJ700/550": 13,
+    "CRJ900": 43,
+    "E175": 59,
+    "Total": 199
+   },
+   "United": {
+    "CRJ200": 99,
+    "CRJ700/550": 19,
+    "CRJ900": 0,
+    "E175": 65,
+    "Total": 183
+   },
+   "American": {
+    "CRJ200": 7,
+    "CRJ700/550": 62,
+    "CRJ900": 0,
+    "E175": 0,
+    "Total": 69
+   },
+   "Alaska": {
+    "CRJ200": 0,
+    "CRJ700/550": 0,
+    "CRJ900": 0,
+    "E175": 32,
+    "Total": 32
+   },
+   "Aircraft in scheduled service": {
+    "CRJ200": 190,
+    "CRJ700/550": 94,
+    "CRJ900": 43,
+    "E175": 156,
+    "Total": 483
+   },
+   "Subleased to an un-affiliated entity": {
+    "CRJ200": 4,
+    "CRJ700/550": 10,
+    "CRJ900": 5,
+    "E175": 0,
+    "Total": 19
+   },
+   "Total Fleet": {
+    "CRJ200": 214,
+    "CRJ700/550": 126,
+    "CRJ900": 48,
+    "E175": 156,
+    "Total": 544
+   }
+  },
+  "2020": {
+   "Delta": {
+    "CRJ200": 26,
+    "CRJ700/550": 6,
+    "CRJ900": 39,
+    "E175": 71,
+    "Total": 142
+   },
+   "United": {
+    "CRJ200": 104,
+    "CRJ700/550": 19,
+    "CRJ900": 0,
+    "E175": 90,
+    "Total": 213
+   },
+   "American": {
+    "CRJ200": 0,
+    "CRJ700/550": 65,
+    "CRJ900": 0,
+    "E175": 0,
+    "Total": 65
+   },
+   "Alaska": {
+    "CRJ200": 0,
+    "CRJ700/550": 0,
+    "CRJ900": 0,
+    "E175": 32,
+    "Total": 32
+   },
+   "Aircraft in scheduled service": {
+    "CRJ200": 130,
+    "CRJ700/550": 90,
+    "CRJ900": 39,
+    "E175": 193,
+    "Total": 452
+   },
+   "Leased to third parties": {
+    "CRJ200": 2,
+    "CRJ700/550": 34,
+    "CRJ900": 5,
+    "E175": 0,
+    "Total": 41
+   },
+   "Total Fleet": {
+    "CRJ200": 206,
+    "CRJ700/550": 154,
+    "CRJ900": 48,
+    "E175": 193,
+    "Total": 601
+   }
+  },
+  "2021": {
+   "United": {
+    "E175": 90,
+    "CRJ900": 0,
+    "CRJ700/550": 19,
+    "CRJ200": 111,
+    "Total": 220
+   },
+   "Delta": {
+    "E175": 71,
+    "CRJ900": 44,
+    "CRJ700/550": 5,
+    "CRJ200": 29,
+    "Total": 149
+   },
+   "Alaska": {
+    "E175": 32,
+    "CRJ900": 0,
+    "CRJ700/550": 0,
+    "CRJ200": 0,
+    "Total": 32
+   },
+   "Aircraft in scheduled service or under contract": {
+    "E175": 211,
+    "CRJ900": 44,
+    "CRJ700/550": 114,
+    "CRJ200": 140,
+    "Total": 509
+   },
+   "Leased to third parties": {
+    "E175": 0,
+    "CRJ900": 5,
+    "CRJ700/550": 34,
+    "CRJ200": 0,
+    "Total": 39
+   },
+   "Total Fleet": {
+    "E175": 211,
+    "CRJ900": 49,
+    "CRJ700/550": 166,
+    "CRJ200": 203,
+    "Total": 629
+   }
+  },
+  "2022": {
+   "United": {
+    "E175": 90,
+    "CRJ900": 0,
+    "CRJ700/550": 19,
+    "CRJ200": 111,
+    "Total": 220
+   },
+   "Delta": {
+    "E175": 84,
+    "CRJ900": 41,
+    "CRJ700/550": 5,
+    "CRJ200": 25,
+    "Total": 155
+   },
+   "American": {
+    "E175": 20,
+    "CRJ900": 0,
+    "CRJ700/550": 80,
+    "CRJ200": 0,
+    "Total": 100
+   },
+   "Alaska": {
+    "E175": 42,
+    "CRJ900": 0,
+    "CRJ700/550": 0,
+    "CRJ200": 0,
+    "Total": 42
+   },
+   "Aircraft in scheduled service or under contract": {
+    "E175": 236,
+    "CRJ900": 41,
+    "CRJ700/550": 104,
+    "CRJ200": 136,
+    "Total": 517
+   },
+   "Leased to third parties": {
+    "E175": 0,
+    "CRJ900": 5,
+    "CRJ700/550": 35,
+    "CRJ200": 0,
+    "Total": 40
+   },
+   "Total Fleet": {
+    "E175": 236,
+    "CRJ900": 49,
+    "CRJ700/550": 167,
+    "CRJ200": 173,
+    "Total": 625
+   }
+  },
+  "2023": {
+   "United": {
+    "E175": 90,
+    "CRJ900": 0,
+    "CRJ700/550": 19,
+    "CRJ200": 89,
+    "Total": 198
+   },
+   "Delta": {
+    "E175": 85,
+    "CRJ900": 41,
+    "CRJ700/550": 9,
+    "CRJ200": 0,
+    "Total": 135
+   },
+   "American": {
+    "E175": 20,
+    "CRJ900": 0,
+    "CRJ700/550": 90,
+    "CRJ200": 0,
+    "Total": 110
+   },
+   "Alaska": {
+    "E175": 42,
+    "CRJ900": 0,
+    "CRJ700/550": 0,
+    "CRJ200": 0,
+    "Total": 42
+   },
+   "Aircraft in scheduled service or under contract": {
+    "E175": 237,
+    "CRJ900": 41,
+    "CRJ700/550": 118,
+    "CRJ200": 89,
+    "Total": 485
+   },
+   "SWC": {
+    "E175": 0,
+    "CRJ900": 0,
+    "CRJ700/550": 0,
+    "CRJ200": 16,
+    "Total": 16
+   },
+   "Leased to third parties": {
+    "E175": 0,
+    "CRJ900": 5,
+    "CRJ700/550": 35,
+    "CRJ200": 0,
+    "Total": 40
+   },
+   "Other": {
+    "E175": 0,
+    "CRJ900": 3,
+    "CRJ700/550": 14,
+    "CRJ200": 45,
+    "Total": 62
+   },
+   "Total Fleet": {
+    "E175": 237,
+    "CRJ900": 49,
+    "CRJ700/550": 167,
+    "CRJ200": 150,
+    "Total": 603
+   }
+  },
+  "2024": {
+   "United": {
+    "E175": 114,
+    "CRJ900": 0,
+    "CRJ700/550": 27,
+    "CRJ200": 75,
+    "Total": 216
+   },
+   "Delta": {
+    "E175": 86,
+    "CRJ900": 36,
+    "CRJ700/550": 21,
+    "CRJ200": 0,
+    "Total": 143
+   },
+   "American": {
+    "E175": 20,
+    "CRJ900": 0,
+    "CRJ700/550": 71,
+    "CRJ200": 0,
+    "Total": 91
+   },
+   "Alaska": {
+    "E175": 42,
+    "CRJ900": 0,
+    "CRJ700/550": 0,
+    "CRJ200": 0,
+    "Total": 42
+   },
+   "Aircraft in scheduled service or under contract": {
+    "E175": 262,
+    "CRJ900": 36,
+    "CRJ700/550": 119,
+    "CRJ200": 75,
+    "Total": 492
+   },
+   "SWC": {
+    "E175": 0,
+    "CRJ900": 0,
+    "CRJ700/550": 0,
+    "CRJ200": 18,
+    "Total": 18
+   },
+   "Leased to third parties": {
+    "E175": 0,
+    "CRJ900": 5,
+    "CRJ700/550": 35,
+    "CRJ200": 0,
+    "Total": 40
+   },
+   "Other": {
+    "E175": 0,
+    "CRJ900": 8,
+    "CRJ700/550": 20,
+    "CRJ200": 46,
+    "Total": 74
+   },
+   "Total Fleet": {
+    "E175": 262,
+    "CRJ900": 49,
+    "CRJ700/550": 174,
+    "CRJ200": 139,
+    "Total": 624
+   }
+  },
+  "2025": {
+   "United": {
+    "E175": 121,
+    "CRJ900": 0,
+    "CRJ700/550": 37,
+    "CRJ200": 58,
+    "Total": 216
+   },
+   "Delta": {
+    "E175": 87,
+    "CRJ900": 32,
+    "CRJ700/550": 18,
+    "CRJ200": 0,
+    "Total": 137
+   },
+   "American": {
+    "E175": 20,
+    "CRJ900": 4,
+    "CRJ700/550": 68,
+    "CRJ200": 0,
+    "Total": 92
+   },
+   "Alaska": {
+    "E175": 42,
+    "CRJ900": 0,
+    "CRJ700/550": 0,
+    "CRJ200": 0,
+    "Total": 42
+   },
+   "Aircraft in scheduled service or under contract": {
+    "E175": 270,
+    "CRJ900": 36,
+    "CRJ700/550": 123,
+    "CRJ200": 58,
+    "Total": 487
+   },
+   "SWC": {
+    "E175": 0,
+    "CRJ900": 0,
+    "CRJ700/550": 0,
+    "CRJ200": 11,
+    "Total": 11
+   },
+   "Leased to third parties": {
+    "E175": 0,
+    "CRJ900": 5,
+    "CRJ700/550": 40,
+    "CRJ200": 0,
+    "Total": 45
+   },
+   "Other": {
+    "E175": 0,
+    "CRJ900": 10,
+    "CRJ700/550": 15,
+    "CRJ200": 69,
+    "Total": 94
+   },
+   "Total Fleet": {
+    "E175": 270,
+    "CRJ900": 51,
+    "CRJ700/550": 178,
+    "CRJ200": 138,
+    "Total": 637
+   }
+  }
+ },
+ "skywest_note": "SkyWest Inc. 10-K fleet tables, as of Dec 31. 2016-2018 tables list in-service aircraft only."
+}

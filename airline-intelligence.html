@@ -24,7 +24,15 @@ td.n{font-family:"IBM Plex Mono",monospace}.grid{display:grid;grid-template-colu
 @media(max-width:820px){aside{transform:translateX(-100%)}aside.show{transform:none;box-shadow:0 0 40px rgba(0,0,0,.4)}main{margin:0;padding:72px 16px 32px}
 .top{display:flex;align-items:center;gap:12px;position:fixed;top:0;left:0;right:0;height:56px;background:var(--navy);color:#fff;padding:0 14px;z-index:9;font-weight:700}
 .top button{background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}table{font-size:.8rem}th,td{padding:6px}}
-</style></head><body>
+
+.chart{position:relative;height:300px;margin:8px 0}.chart.s{height:240px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.kpi{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.kpi b{display:block;font:700 1.7rem "IBM Plex Mono",monospace;color:var(--navy)}.kpi span{color:var(--muted);font-size:.85rem}
+.kpi.o b{color:var(--orange)}.verdict{background:var(--navy);color:#fff;border-radius:12px;padding:16px 22px;margin:16px 0}.verdict h2{margin:4px 0 8px;font-size:1.15rem}.verdict p{margin:6px 0;color:#dbe6f5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head><body>
 <div class="top"><button aria-label="Menu" onclick="document.querySelector('aside').classList.toggle('show')">☰</button>Fear vs. Facts</div>
 <aside>
  <div class="brand">✈️ Fear vs. Facts<small>Aviation safety + airline economics</small></div>
@@ -39,98 +47,115 @@ td.n{font-family:"IBM Plex Mono",monospace}.grid{display:grid;grid-template-colu
 <main>
 
 <section class="page" id="overview">
- <div class="kicker">Airline Intelligence · Preview</div><h1>How US airlines make money, fly, and choose aircraft</h1>
- <p class="sub">A business look at the US airline industry using public government data (BTS, DOT, FAA) and company filings (SEC).</p>
- <div class="soon">🚧 <b>In progress.</b> This page shows the structure and research plan. The charts will appear once the data pipeline is built. No numbers on this page are made up.</div>
- <div class="card"><h2>How to read every number on this site</h2><table>
-  <tr><th>Badge</th><th>Meaning</th></tr>
-  <tr><td><span class="badge v">VERIFIED</span></td><td>Taken unchanged from a primary record (e.g. BTS T-100 departures)</td></tr>
-  <tr><td><span class="badge r">REPORTED</span></td><td>A financial figure the airline or company reported (Form 41, SEC filing)</td></tr>
-  <tr><td><span class="badge c">CALCULATED</span></td><td>Our formula applied to verified or reported data (e.g. CASM)</td></tr>
-  <tr><td><span class="badge e">ESTIMATE</span></td><td>A model with stated assumptions</td></tr>
-  <tr><td><span class="badge h">HYPOTHESIS</span></td><td>A claim we're testing, not yet shown</td></tr></table></div>
+ <div class="kicker">Airline Intelligence</div><h1>How US airlines make money and choose aircraft</h1>
+ <p class="sub">Real numbers from SEC filings and the FAA aircraft registry.</p>
+ <div class="kpis" id="okpi"></div>
+ <div class="card"><h2>Operating margin, 2025</h2><div class="chart s"><canvas id="oMargin"></canvas></div>
+ <p class="src"><span class="badge c">CALCULATED</span> operating income ÷ revenue, from each airline's 10-K (SEC XBRL).</p></div>
+ <div class="card"><h2>Badges used on every number</h2><p>
+  <span class="badge v">VERIFIED</span> primary record · <span class="badge r">REPORTED</span> company-reported · <span class="badge c">CALCULATED</span> our formula · <span class="badge e">ESTIMATE</span> · <span class="badge h">HYPOTHESIS</span> not yet tested</p></div>
  <div class="grid" id="tiles"></div>
 </section>
 
-<section class="page" id="financials"><div class="kicker">Airline Intelligence</div><h1>Airline Financials</h1><p class="sub">Revenue, operating costs and operating margin by airline, quarter by quarter.</p>
- <div class="card"><h2>Planned</h2><table><tr><th>View</th><th>Source</th></tr>
- <tr><td>Operating revenue, expense, profit by carrier</td><td>BTS Form 41 (P-1.2, P-12)</td></tr>
- <tr><td>Mainline vs regional margin</td><td>Form 41 + SEC 10-K</td></tr></table>
- <p class="src">⚠️ A regional's "revenue" is mostly contract fees paid by its partner airline, not ticket sales, so the two aren't compared directly.</p></div></section>
+<section class="page" id="financials"><div class="kicker">Airline Intelligence</div><h1>Airline Financials</h1><p class="sub">Mainline airlines vs a regional airline, 2019–2025.</p>
+ <div class="card"><h2>Revenue, 2025 ($ billions)</h2><div class="chart s"><canvas id="fRev"></canvas></div></div>
+ <div class="card"><h2>Operating margin by year (%)</h2><div class="chart"><canvas id="fMargin"></canvas></div>
+ <p class="src"><span class="badge c">CALCULATED</span> from 10-K filings. 2020–21 = pandemic. SkyWest is a regional airline: most of its revenue is contract fees from its partners, so its margin is not directly comparable to a mainline airline's.</p></div>
+ <div class="card"><h2>Where the money goes, 2025 (% of revenue)</h2><div class="chart"><canvas id="fCost"></canvas></div>
+ <p class="src"><span class="badge c">CALCULATED</span> fuel, labor and maintenance ÷ revenue. SkyWest doesn't report fuel separately: under capacity purchase agreements the partner airline pays most of the fuel.</p></div></section>
 
-<section class="page" id="metrics"><div class="kicker">Airline Intelligence</div><h1>Revenue Metrics</h1><p class="sub">The numbers airlines use to run the business, explained.</p>
- <div class="card"><table><tr><th>Metric</th><th>Formula</th><th>What it tells you</th></tr>
- <tr><td><b>ASM</b> Available Seat Miles</td><td><code>seats × miles flown</code></td><td>How much capacity the airline sold</td></tr>
- <tr><td><b>RPM</b> Revenue Passenger Miles</td><td><code>paying passengers × miles</code></td><td>How much of the capacity was used</td></tr>
+<section class="page" id="metrics"><div class="kicker">Airline Intelligence</div><h1>Revenue Metrics</h1><p class="sub">The numbers airlines run on.</p>
+ <div class="card"><table><tr><th>Metric</th><th>Formula</th><th>Tells you</th></tr>
+ <tr><td><b>ASM</b></td><td><code>seats × miles</code></td><td>Capacity flown</td></tr>
+ <tr><td><b>RPM</b></td><td><code>paying passengers × miles</code></td><td>Capacity sold</td></tr>
  <tr><td><b>Load factor</b></td><td><code>RPM ÷ ASM</code></td><td>Share of seats filled</td></tr>
- <tr><td><b>Yield</b></td><td><code>passenger revenue ÷ RPM</code></td><td>Average fare per mile flown</td></tr>
- <tr><td><b>RASM</b></td><td><code>operating revenue ÷ ASM</code></td><td>Revenue per seat flown, one mile</td></tr>
- <tr><td><b>CASM</b></td><td><code>operating expense ÷ ASM</code></td><td>Cost per seat flown, one mile; RASM − CASM = margin per seat-mile</td></tr>
- <tr><td><b>CASM-ex</b></td><td><code>(expense − fuel − special items) ÷ ASM</code></td><td>Cost the airline controls; compares airlines fairly</td></tr></table>
- <p class="src">Longer flights have a lower CASM, so we compare airlines at similar trip lengths ("stage-length adjusted").</p></div></section>
+ <tr><td><b>Yield</b></td><td><code>passenger revenue ÷ RPM</code></td><td>Average fare per mile</td></tr>
+ <tr><td><b>RASM</b></td><td><code>revenue ÷ ASM</code></td><td>Revenue per seat-mile</td></tr>
+ <tr><td><b>CASM</b></td><td><code>operating cost ÷ ASM</code></td><td>Cost per seat-mile (RASM − CASM = margin)</td></tr></table>
+ <p class="src">ASM and RPM per airline come from BTS T-100 (next data step).</p></div></section>
 
-<section class="page" id="fleet"><div class="kicker">Airline Intelligence</div><h1>Fleet Intelligence</h1><p class="sub">Which aircraft each airline flies, how old they are, and who owns them.</p>
- <div class="card"><h2>Planned</h2><table><tr><th>View</th><th>Source</th></tr>
- <tr><td>Fleet size and age by operator and type</td><td>BTS Form 41 B-43 aircraft inventory</td></tr>
- <tr><td>Registered owner vs operator (leasing)</td><td>FAA Aircraft Registry</td></tr>
- <tr><td>Retirements over time (e.g. 50-seat jets)</td><td>B-43, year over year</td></tr></table></div></section>
+<section class="page" id="fleet"><div class="kicker">Airline Intelligence</div><h1>Fleet Intelligence</h1><p class="sub">Every US-registered jet of these types, from the FAA registry.</p>
+ <div class="card"><h2>How many are registered</h2><div class="chart"><canvas id="flCount"></canvas></div></div>
+ <div class="card"><h2>Average age (years)</h2><div class="chart"><canvas id="flAge"></canvas></div>
+ <p class="src"><span class="badge v">VERIFIED</span> FAA Aircraft Registry, valid registrations, <span id="fdate"></span>. Includes parked and charter aircraft.</p></div>
+ <div class="card"><h2>Who holds the title</h2><div class="chart"><canvas id="flOwn"></canvas></div>
+ <p class="src"><span class="badge v">VERIFIED</span> registered owner name, grouped by us. Banks and trusts usually hold title for a lessor or lender, so they don't tell you who flies the plane.</p></div></section>
 
-<section class="page" id="economics"><div class="kicker">Airline Intelligence</div><h1>Aircraft Economics</h1><p class="sub">Cost per block hour and per seat, by aircraft type, for the same airline.</p>
- <div class="card"><h2>Key public source</h2><p>BTS Form 41 <b>Schedule P-5.2</b> reports operating costs <i>by aircraft type</i>: crew, fuel, maintenance, and ownership (depreciation and rent), with block hours.</p>
- <p class="src">⚠️ Under capacity purchase agreements the partner airline often pays for fuel, so a regional's fuel cost can show as near zero. We flag this instead of filling it in.</p></div></section>
+<section class="page" id="economics"><div class="kicker">Airline Intelligence</div><h1>Aircraft Economics</h1><p class="sub">Crew needed per 100 seats is a big, fixed cost difference.</p>
+ <div class="card"><h2>Crew per 100 seats</h2><div class="chart s"><canvas id="eCrew"></canvas></div>
+ <p class="src"><span class="badge c">CALCULATED</span> 2 pilots per jet. Flight attendants: 1 per 50 seats (14 CFR 121.391). Seats: typical US configuration.</p></div>
+ <div class="soon">Next: cost per block hour by aircraft type (BTS Form 41 P-5.2).</div></section>
 
-<section class="page" id="routes"><div class="kicker">Airline Intelligence</div><h1>Route Analysis</h1><p class="sub">Demand, capacity and which aircraft fly each route.</p>
- <div class="card"><table><tr><th>View</th><th>Source</th></tr>
- <tr><td>Departures, seats, passengers, load factor by route × aircraft type</td><td>BTS T-100 Domestic Segment</td></tr>
- <tr><td>Average fares and yield by market</td><td>BTS DB1B (10% ticket sample)</td></tr>
- <tr><td>Competing carriers on the same route</td><td>T-100</td></tr></table></div></section>
+<section class="page" id="routes"><div class="kicker">Airline Intelligence</div><h1>Route Analysis</h1><p class="sub">Which aircraft fly which routes.</p>
+ <div class="soon">📥 Waiting on BTS T-100 data (departures, seats, passengers by route × aircraft type). BTS blocks automated cloud downloads, so this needs a different download path.</div></section>
 
-<section class="page" id="ops"><div class="kicker">Airline Intelligence</div><h1>Operational Performance</h1><p class="sub">Delays, cancellations and diversions by operating carrier and aircraft type.</p>
- <div class="card"><table><tr><th>View</th><th>Source</th></tr>
- <tr><td>On-time %, delay causes, cancellations</td><td>BTS On-Time Reporting (flight level)</td></tr>
- <tr><td>Aircraft type per flight</td><td>Tail number → FAA Registry / B-43</td></tr></table>
- <p class="src">⚠️ A delay is only tied to an aircraft type after controlling for airline, route, month and time of day. Weather, crews and hubs cause most differences.</p></div></section>
+<section class="page" id="ops"><div class="kicker">Airline Intelligence</div><h1>Operational Performance</h1><p class="sub">Delays and cancellations by airline and aircraft type.</p>
+ <div class="soon">📥 Waiting on BTS On-Time data (same download issue as Route Analysis).</div></section>
 
 <section class="page" id="regional"><div class="kicker">Airline Intelligence</div><h1>Regional Airlines</h1><p class="sub">The brand on the plane is often not the company flying it.</p>
- <div class="card"><h2>Brand vs operator (examples)</h2><table><tr><th>Brand (marketing carrier)</th><th>Owned by the brand airline</th><th>Independent contractors (examples)</th></tr>
- <tr><td>American Eagle</td><td>Envoy, PSA, Piedmont</td><td>SkyWest, Republic</td></tr>
- <tr><td>Delta Connection</td><td>Endeavor</td><td>SkyWest, Republic</td></tr>
- <tr><td>United Express</td><td>—</td><td>SkyWest, Republic, others</td></tr></table>
- <p class="src"><span class="badge h">TO VERIFY</span> Every pairing gets checked against current SEC 10-K filings and DOT data before the charts go live.</p></div>
- <div class="card"><h2>How a capacity purchase agreement (CPA) works</h2><table><tr><th></th><th>Partner airline (e.g. United)</th><th>Regional operator</th></tr>
- <tr><td>Sells tickets, sets fares</td><td>✅</td><td>—</td></tr><tr><td>Chooses routes and schedule</td><td>✅</td><td>—</td></tr>
- <tr><td>Supplies crews and maintenance</td><td>—</td><td>✅</td></tr><tr><td>Fuel and airport costs</td><td>Usually ✅ (pass-through)</td><td>—</td></tr>
- <tr><td>Gets paid</td><td>Ticket revenue</td><td>Fixed fee per departure / block hour + incentives</td></tr></table>
- <p class="src">General structure as described in regional airline 10-K filings. Exact contract terms are confidential.</p></div></section>
+ <div class="card"><h2>SkyWest's jets in service, by partner brand (Dec 31, 2025)</h2><div class="chart"><canvas id="rPartner"></canvas></div>
+ <p class="src"><span class="badge r">REPORTED</span> SkyWest Inc. 2025 10-K. SkyWest is the largest US regional and flies for four mainline brands.</p></div>
+ <div class="card"><h2>Who pays what under a capacity purchase agreement</h2><table><tr><th></th><th>Mainline (e.g. United)</th><th>Regional</th></tr>
+ <tr><td>Sells tickets, sets fares and routes</td><td>✅</td><td>—</td></tr><tr><td>Fuel</td><td>✅ mostly</td><td>—</td></tr>
+ <tr><td>Pilots, flight attendants, maintenance</td><td>—</td><td>✅</td></tr><tr><td>Paid by</td><td>Passengers</td><td>Fixed fees per departure, block hour and aircraft</td></tr></table>
+ <p class="src"><span class="badge r">REPORTED</span> SkyWest 2025 10-K, "Capacity Purchase Agreements". Under a <b>prorate</b> agreement the regional instead keeps a share of ticket revenue and pays its own fuel.</p></div></section>
 
-<section class="page" id="crj"><div class="kicker">Airline Intelligence · First study</div><h1>CRJ-200 vs. E175</h1><p class="sub">Is the older 50-seat jet really less economic? We let the data decide.</p>
- <div class="card"><h2>The aircraft</h2><table><tr><th></th><th>CRJ-200</th><th>CRJ-550</th><th>CRJ-700</th><th>CRJ-900</th><th>E175</th></tr>
- <tr><td>Maker</td><td>Bombardier</td><td>Bombardier (CRJ-700 converted)</td><td>Bombardier</td><td>Bombardier</td><td>Embraer</td></tr>
- <tr><td>Typical US seats</td><td class="n">50</td><td class="n">50</td><td class="n">65–70</td><td class="n">76</td><td class="n">76</td></tr>
- <tr><td>Entered service</td><td class="n">1992</td><td class="n">2019</td><td class="n">2001</td><td class="n">2003</td><td class="n">2005</td></tr>
- <tr><td>Engines</td><td>GE CF34-3</td><td>GE CF34-8C</td><td>GE CF34-8C</td><td>GE CF34-8C</td><td>GE CF34-8E</td></tr></table>
- <p class="src"><span class="badge r">REPORTED</span> Manufacturer and airline fleet data. US seat counts are capped at 76 by pilot union "scope clauses".</p></div>
- <div class="card"><h2>What the public data can and can't tell us</h2><table><tr><th>Question</th><th>Data</th><th>✅ Can conclude</th><th>❌ Can't conclude</th></tr>
- <tr><td>Capacity</td><td>T-100</td><td>Seats per departure, per route</td><td>—</td></tr>
- <tr><td>Where each flies</td><td>T-100</td><td>Distance, demand, hubs, seasons</td><td>Why the airline chose it</td></tr>
- <tr><td>Utilization</td><td>T-100, B-43</td><td>Block hours per aircraft per day</td><td>—</td></tr>
- <tr><td>Cost per seat / block hour</td><td>Form 41 P-5.2</td><td>Crew, maintenance, ownership cost by type, same airline</td><td>Profit per aircraft (revenue isn't split by type)</td></tr>
- <tr><td>Fuel</td><td>Form 41 T-2</td><td>Gallons per block hour / per seat-mile</td><td>Fuel $ when the partner pays it</td></tr>
- <tr><td>Delays</td><td>On-Time + tail no.</td><td>Differences after controls</td><td>That the plane itself causes delay</td></tr>
- <tr><td>Age</td><td>B-43</td><td>Cost trend vs age within one fleet</td><td>A causal age effect</td></tr></table></div>
- <div class="card"><h2>Hypotheses to test</h2><ul>
-  <li><span class="badge h">HYPOTHESIS</span> The CRJ-200 costs less per trip but more per seat than the E175.</li>
-  <li><span class="badge h">HYPOTHESIS</span> CRJ-200s are kept on thinner, shorter routes where 76 seats can't be filled.</li>
-  <li><span class="badge h">HYPOTHESIS</span> CRJ-200 maintenance cost per block hour rises with fleet age.</li></ul></div>
+<section class="page" id="crj"><div class="kicker">Airline Intelligence · First study</div><h1>CRJ-200 vs. E175: is the 50-seater worth it?</h1>
+ <div class="kpis" id="ckpi"></div>
+ <div class="card"><h2>SkyWest jets in scheduled service</h2><div class="chart"><canvas id="cTrend"></canvas></div>
+ <p class="src"><span class="badge r">REPORTED</span> SkyWest 10-K fleet tables, Dec 31 each year. Before 2019 the table covers SkyWest Airlines only.</p></div>
+ <div class="two">
+ <div class="card"><h2>What SkyWest's CRJ-200s are doing (2025)</h2><div class="chart s"><canvas id="cStatus"></canvas></div>
+ <p class="src"><span class="badge r">REPORTED</span> 2025 10-K. "Charter" = SkyWest Charter, 30-seat on-demand. "Other" = spares, parked or being parted out.</p></div>
+ <div class="card"><h2>Age of the whole US fleet</h2><div class="chart s"><canvas id="cAge"></canvas></div>
+ <p class="src"><span class="badge v">VERIFIED</span> FAA registry, average years since built.</p></div></div>
+ <div class="verdict"><h2>So, is the CRJ-200 worth it?</h2>
+  <p>✅ <b>For scheduled flying, airlines are choosing it less.</b> Partners cut it by about 70% since 2019, while the E175 grew by about 70%. Delta dropped it entirely by the end of 2023.</p>
+  <p>✅ <b>It's not worthless.</b> United still flies 58 of them, and SkyWest turned some into 30-seat charter jets.</p>
+  <p>❓ <b>Not proven yet:</b> that it loses money. Revenue isn't reported per aircraft, and cost per seat by type still needs BTS data.</p></div>
+ <div class="card"><h2>Still to find out</h2><table><tr><th>Question</th><th>Data needed</th><th>Status</th></tr>
+ <tr><td>Cost per block hour and per seat, CRJ-200 vs E175</td><td>BTS Form 41 P-5.2</td><td>📥 next</td></tr>
+ <tr><td>Fuel burned per seat-mile</td><td>BTS Form 41 T-2</td><td>📥 next</td></tr>
+ <tr><td>Which routes still get CRJ-200s, and how full they are</td><td>BTS T-100</td><td>📥 next</td></tr>
+ <tr><td>Are CRJ-200 flights delayed more (same route, same airline)?</td><td>BTS On-Time + tail numbers</td><td>📥 next</td></tr>
+ <tr><td><span class="badge h">HYPOTHESIS</span> The pilot shortage pushed airlines toward 76 seats per two pilots</td><td>10-K text + crew math</td><td>🔬 testing</td></tr></table></div>
 </section>
-<p class="src" style="margin-top:40px">Fear vs. Facts · independent project · data: BTS, DOT, FAA, NTSB, SEC</p>
+<p class="src" style="margin-top:40px">Fear vs. Facts · independent project · sources: SEC EDGAR, FAA Aircraft Registry · <a href="https://github.com/yuki-suhr/fear-vs-facts/blob/main/scripts/build_airline_data.py">code</a></p>
 </main>
 <script>
-const P=[["overview","Overview","What this section covers"],["financials","Airline Financials","Revenue, costs, margin by airline"],["metrics","Revenue Metrics","ASM, RPM, load factor, RASM, CASM"],["fleet","Fleet Intelligence","Who flies what, how old, who owns it"],["economics","Aircraft Economics","Cost per block hour by aircraft type"],["routes","Route Analysis","Demand, capacity, aircraft per route"],["ops","Operational Performance","Delays and cancellations"],["regional","Regional Airlines","Brands vs the companies flying"],["crj","CRJ-200 vs. E175","First study: is the 50-seater worth it?"]];
+const P=[["overview","Overview","Key numbers"],["financials","Airline Financials","Revenue, margin, costs"],["metrics","Revenue Metrics","ASM, RPM, RASM, CASM"],["fleet","Fleet Intelligence","Fleet size, age, owners"],["economics","Aircraft Economics","Crew cost per seat"],["routes","Route Analysis","Coming next"],["ops","Operational Performance","Coming next"],["regional","Regional Airlines","Brands vs operators"],["crj","CRJ-200 vs. E175","Is the 50-seater worth it?"]];
 const nav=document.getElementById("ainav");nav.innerHTML=P.map(p=>`<a href="#${p[0]}">${p[1]}</a>`).join("");
 document.getElementById("tiles").innerHTML=P.slice(1).map(p=>`<a class="tile" href="#${p[0]}" style="text-decoration:none;color:inherit"><b>${p[1]}</b><p>${p[2]}</p></a>`).join("");
 function show(){const id=(location.hash.slice(1)||"overview");document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.id===id));
  nav.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.hash==="#"+id));document.querySelector("aside").classList.remove("show");scrollTo(0,0)}
 addEventListener("hashchange",show);show();
 document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{b.classList.toggle("open");b.nextElementSibling.classList.toggle("open")});
+const NAVY="#0f2b52",BLUE="#257de0",OR="#f47230",GR="#9aa5b5",TEAL="#2a9d8f",PUR="#7b5ea7";
+const AC={"Delta":"#c8102e","United":"#1f4ea1","American":"#0aa1d6","Southwest":"#e8a33d","Alaska":"#01426a","JetBlue":"#4f7fd9","SkyWest":OR};
+Chart.defaults.font.family="Inter,-apple-system,Segoe UI,Roboto,Arial,sans-serif";Chart.defaults.maintainAspectRatio=false;Chart.defaults.plugins.legend.position="bottom";
+const kpi=(el,a)=>document.getElementById(el).innerHTML=a.map(([v,t,o])=>`<div class="kpi ${o||""}"><b>${v}</b><span>${t}</span></div>`).join("");
+fetch("data/airline_data.json").then(r=>r.json()).then(D=>{
+ const F=D.sec_financials,names=Object.keys(F).sort((a,b)=>F[b].years["2025"].revenue_bn-F[a].years["2025"].revenue_bn),Y=["2019","2020","2021","2022","2023","2024","2025"];
+ const sky=D.skywest_fleet,yrs=Object.keys(sky).map(Number).filter(y=>y>=2016).sort();
+ const ins=(y,t)=>{const r=sky[y];const k=Object.keys(r).find(k=>/scheduled service/.test(k))||"Total";return r[k][t]};
+ const c19=ins(2019,"CRJ200"),c25=ins(2025,"CRJ200"),e19=ins(2019,"E175"),e25=ins(2025,"E175"),tf=sky[2025]["Total Fleet"].CRJ200;
+ const ff=D.faa_fleet;document.getElementById("fdate").textContent=D.built;
+ kpi("okpi",[["$"+F.Delta.years["2025"].op_income_bn.toFixed(1)+"B","Delta operating profit 2025 (top)"],[F.SkyWest.years["2025"].op_margin_pct+"%","SkyWest (regional) operating margin 2025"],[ff["E175"].registered,"E175s registered in the US"],[ff["CRJ-200"].avg_age+" yrs","Average CRJ-200 age","o"]]);
+ kpi("ckpi",[[c19+" → "+c25,"SkyWest CRJ-200s in scheduled service, 2019 → 2025","o"],[e19+" → "+e25,"SkyWest E175s in scheduled service, 2019 → 2025"],[Math.round(100*c25/tf)+"%","of SkyWest's "+tf+" CRJ-200s fly scheduled routes (E175: 100%)","o"],["50 vs 76","seats per flight, same 2 pilots"]]);
+ new Chart(oMargin,{type:"bar",data:{labels:names,datasets:[{data:names.map(n=>F[n].years["2025"].op_margin_pct),backgroundColor:names.map(n=>AC[n])}]},options:{indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:"% of revenue"}}}}});
+ new Chart(fRev,{type:"bar",data:{labels:names,datasets:[{data:names.map(n=>F[n].years["2025"].revenue_bn),backgroundColor:names.map(n=>AC[n])}]},options:{indexAxis:"y",plugins:{legend:{display:false}}}});
+ new Chart(fMargin,{type:"line",data:{labels:Y,datasets:names.map(n=>({label:n,data:Y.map(y=>F[n].years[y]?.op_margin_pct??null),borderColor:AC[n],backgroundColor:AC[n],borderWidth:n=="SkyWest"?4:2,tension:.2}))},options:{scales:{y:{title:{display:true,text:"operating margin %"}}}}});
+ new Chart(fCost,{type:"bar",data:{labels:names,datasets:[["Fuel","fuel_pct_rev",OR],["Labor","labor_pct_rev",BLUE],["Maintenance","maint_pct_rev",TEAL]].map(([l,k,c])=>({label:l,data:names.map(n=>F[n].years["2025"][k]),backgroundColor:c}))},options:{scales:{y:{title:{display:true,text:"% of revenue"}}}}});
+ const T=["CRJ-200","CRJ-550","CRJ-700","CRJ-900","E170","E175","ERJ-145","A220","737 MAX","A320neo fam."],TC=t=>/CRJ-200|ERJ-145/.test(t)?OR:/E175|A220|MAX|neo/.test(t)?BLUE:GR;
+ new Chart(flCount,{type:"bar",data:{labels:T,datasets:[{data:T.map(t=>ff[t].registered),backgroundColor:T.map(TC)}]},options:{plugins:{legend:{display:false}}}});
+ new Chart(flAge,{type:"bar",data:{labels:T,datasets:[{data:T.map(t=>ff[t].avg_age),backgroundColor:T.map(TC)}]},options:{plugins:{legend:{display:false}}}});
+ const OK=[["Mainline airline",NAVY],["Regional airline",BLUE],["Bank / trust / lessor",PUR],["Other (charter, private)",GR]];
+ new Chart(flOwn,{type:"bar",data:{labels:T,datasets:OK.map(([k,c])=>({label:k,data:T.map(t=>Math.round(100*(ff[t].owners[k]||0)/ff[t].registered)),backgroundColor:c}))},options:{scales:{x:{stacked:true},y:{stacked:true,max:100,title:{display:true,text:"% of registered aircraft"}}}}});
+ new Chart(eCrew,{type:"bar",data:{labels:["CRJ-200 (50 seats)","E175 (76 seats)"],datasets:[{label:"Pilots",data:[4.0,2.6],backgroundColor:NAVY},{label:"Flight attendants",data:[2.0,2.6],backgroundColor:BLUE}]},options:{indexAxis:"y",scales:{x:{stacked:true,title:{display:true,text:"crew per 100 seats"}},y:{stacked:true}}}});
+ const PT=["United","Delta","American","Alaska"],TY=[["E175",BLUE],["CRJ900",TEAL],["CRJ700/550",PUR],["CRJ200",OR]];
+ new Chart(rPartner,{type:"bar",data:{labels:PT.map(p=>({United:"United Express",Delta:"Delta Connection",American:"American Eagle",Alaska:"Alaska"})[p]),datasets:TY.map(([t,c])=>({label:t,data:PT.map(p=>sky[2025][p][t]),backgroundColor:c}))},options:{scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:"aircraft"}}}}});
+ new Chart(cTrend,{type:"line",data:{labels:yrs,datasets:[{label:"CRJ-200 (50 seats)",data:yrs.map(y=>ins(y,"CRJ200")),borderColor:OR,backgroundColor:OR,borderWidth:3},{label:"E175 (76 seats)",data:yrs.map(y=>ins(y,"E175")),borderColor:BLUE,backgroundColor:BLUE,borderWidth:3}]},options:{scales:{y:{beginAtZero:true,title:{display:true,text:"aircraft"}}}}});
+ const s=sky[2025];new Chart(cStatus,{type:"doughnut",data:{labels:["Scheduled (United)","Charter (30 seats)","Other / parked"],datasets:[{data:[s.United.CRJ200,s.SWC.CRJ200,s.Other.CRJ200],backgroundColor:[OR,BLUE,GR]}]}});
+ new Chart(cAge,{type:"bar",data:{labels:["CRJ-200","CRJ-700","CRJ-900","E175"],datasets:[{data:["CRJ-200","CRJ-700","CRJ-900","E175"].map(t=>ff[t].avg_age),backgroundColor:[OR,GR,GR,BLUE]}]},options:{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:"years"}}}}});
+});
 </script></body></html>
